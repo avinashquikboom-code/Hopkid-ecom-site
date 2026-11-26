@@ -5,6 +5,7 @@ import { AccountPage } from './pages/AccountPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { HomePage } from './pages/HomePage';
+import { LoginPage } from './pages/LoginPage';
 import { OffersPage } from './pages/OffersPage';
 import { OrderSuccessPage } from './pages/OrderSuccessPage';
 import { OrdersPage } from './pages/OrdersPage';
@@ -30,6 +31,7 @@ export function App() {
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/offers" element={<OffersPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/login" element={<LoginPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

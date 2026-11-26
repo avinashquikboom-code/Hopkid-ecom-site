@@ -1,10 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { HopkidIcon, type HopkidWebIconName } from '../components/HopkidIcon';
 import { useStore } from '../context/StoreContext';
 
 export const AccountPage: React.FC = () => {
-  const { profile, orders, wishlist, addresses } = useStore();
+  const {
+    profile,
+    orders,
+    wishlist,
+    addresses,
+    isAuthenticated,
+    logoutCustomer,
+  } = useStore();
+  const navigate = useNavigate();
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,17 +44,41 @@ export const AccountPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex flex-wrap items-center gap-4 rounded-3xl border border-[#E8E5EF] bg-gradient-to-r from-[#F4EAFE] to-[#FCE7F3] p-6">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#6A0DAD] text-xl font-extrabold text-white">
-          PS
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E8E5EF] bg-gradient-to-r from-[#F4EAFE] to-[#FCE7F3] p-6">
+        <div className="flex items-center gap-4">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#6A0DAD] text-xl font-extrabold text-white">
+            PS
+          </div>
+          <div>
+            <h1 className="text-xl font-extrabold text-[#171322]">
+              {profile.name}
+            </h1>
+            <p className="text-sm font-semibold text-[#6B7280]">{profile.phone}</p>
+            <p className="text-xs text-[#6B7280]">{profile.email}</p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-xl font-extrabold text-[#171322]">
-            {profile.name}
-          </h1>
-          <p className="text-sm font-semibold text-[#6B7280]">{profile.phone}</p>
-          <p className="text-xs text-[#6B7280]">{profile.email}</p>
-        </div>
+
+        {isAuthenticated ? (
+          <button
+            type="button"
+            onClick={() => {
+              logoutCustomer();
+              navigate('/login');
+            }}
+            className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50"
+          >
+            <HopkidIcon name="logout" className="h-4 w-4" />
+            Logout
+          </button>
+        ) : (
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#6A0DAD] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4B087E]"
+          >
+            <HopkidIcon name="user" className="h-4 w-4" />
+            Login / Sign Up
+          </Link>
+        )}
       </div>
 
       {notice && (

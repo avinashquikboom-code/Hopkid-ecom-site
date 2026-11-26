@@ -50,6 +50,12 @@ import {
   RiZoomInLine,
   RiErrorWarningLine,
   RiFileList3Line,
+  RiMailLine,
+  RiLockLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiGoogleFill,
+  RiAppleFill,
   type RemixiconComponentType,
 } from '@remixicon/react';
 
@@ -101,7 +107,13 @@ export type HopkidWebIconName =
   | 'check'
   | 'zoomIn'
   | 'error'
-  | 'orders';
+  | 'orders'
+  | 'mail'
+  | 'lock'
+  | 'eye'
+  | 'eyeOff'
+  | 'google'
+  | 'apple';
 
 const LINE_ICONS: Record<HopkidWebIconName, RemixiconComponentType> = {
   crown: RiVipCrown2Fill,
@@ -152,6 +164,12 @@ const LINE_ICONS: Record<HopkidWebIconName, RemixiconComponentType> = {
   zoomIn: RiZoomInLine,
   error: RiErrorWarningLine,
   orders: RiFileList3Line,
+  mail: RiMailLine,
+  lock: RiLockLine,
+  eye: RiEyeLine,
+  eyeOff: RiEyeOffLine,
+  google: RiGoogleFill,
+  apple: RiAppleFill,
 };
 
 const FILL_ICONS: Partial<Record<HopkidWebIconName, RemixiconComponentType>> = {

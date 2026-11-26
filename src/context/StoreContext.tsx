@@ -23,6 +23,7 @@ interface StoreContextValue {
   orders: CustomerOrder[];
   addresses: Address[];
   profile: CustomerProfile;
+  isAuthenticated: boolean;
   appliedCoupon: StoreCoupon | null;
   cartCount: number;
   itemTotal: number;
@@ -41,6 +42,10 @@ interface StoreContextValue {
   removeCoupon: () => void;
   addAddress: (address: Omit<Address, 'id'>) => void;
   placeOrder: (params: { address: string; paymentMethod: string; deliveryFee: number }) => CustomerOrder;
+  loginCustomer: (identifier: string, password: string) => { ok: boolean; error?: string };
+  signupCustomer: (name: string, identifier: string, password: string) => { ok: boolean; error?: string };
+  loginSocial: () => void;
+  logoutCustomer: () => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -81,6 +86,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
   const [orders, setOrders] = useState<CustomerOrder[]>(DEMO_ORDERS);
   const [addresses, setAddresses] = useState<Address[]>(DEMO_ADDRESSES);
   const [appliedCoupon, setAppliedCoupon] = useState<StoreCoupon | null>(null);
+  const [profile, setProfile] = useState<CustomerProfile>(DEMO_PROFILE);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('hopkid_web_auth') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     try {
@@ -234,6 +247,62 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     return newOrder;
   };
 
+  const loginCustomer = (identifier: string, password: string) => {
+    if (!identifier.trim() || password.length < 6) {
+      return {
+        ok: false,
+        error: 'Enter a valid mobile/email and password (min 6 characters).',
+      };
+    }
+    setIsAuthenticated(true);
+    try {
+      localStorage.setItem('hopkid_web_auth', '1');
+    } catch {
+      // ignore
+    }
+    return { ok: true };
+  };
+
+  const signupCustomer = (name: string, identifier: string, password: string) => {
+    if (!name.trim() || !identifier.trim() || password.length < 6) {
+      return {
+        ok: false,
+        error: 'Please fill in all fields (password min 6 characters).',
+      };
+    }
+    setProfile((prev) => ({
+      ...prev,
+      name: name.trim(),
+      email: identifier.includes('@') ? identifier.trim() : prev.email,
+      phone: !identifier.includes('@') ? identifier.trim() : prev.phone,
+    }));
+    setIsAuthenticated(true);
+    try {
+      localStorage.setItem('hopkid_web_auth', '1');
+    } catch {
+      // ignore
+    }
+    return { ok: true };
+  };
+
+  const loginSocial = () => {
+    setIsAuthenticated(true);
+    try {
+      localStorage.setItem('hopkid_web_auth', '1');
+    } catch {
+      // ignore
+    }
+  };
+
+  const logoutCustomer = () => {
+    setIsAuthenticated(false);
+    try {
+      localStorage.removeItem('hopkid_web_auth');
+    } catch {
+      // ignore
+    }
+  };
+
   return (
     <StoreContext.Provider
       value={{
@@ -243,7 +312,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
         recentSearches,
         orders,
         addresses,
-        profile: DEMO_PROFILE,
+        profile,
+        isAuthenticated,
         appliedCoupon,
         cartCount,
         itemTotal,
@@ -262,6 +332,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
         removeCoupon,
         addAddress,
         placeOrder,
+        loginCustomer,
+        signupCustomer,
+        loginSocial,
+        logoutCustomer,
       }}
     >
       {children}
