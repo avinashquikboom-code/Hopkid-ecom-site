@@ -90,7 +90,10 @@ export const CheckoutPage: React.FC = () => {
           {/* Address */}
           <section className="rounded-2xl border border-[#E8E5EF] bg-white p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-[#171322]">
+              <h2 className="flex items-center gap-2.5 text-base font-extrabold text-[#171322]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0DAD] text-xs font-extrabold text-white">
+                  1
+                </span>
                 Delivery Address
               </h2>
               <button
@@ -174,7 +177,10 @@ export const CheckoutPage: React.FC = () => {
 
           {/* Delivery */}
           <section className="rounded-2xl border border-[#E8E5EF] bg-white p-5">
-            <h2 className="mb-3 text-base font-extrabold text-[#171322]">
+            <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-[#171322]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0DAD] text-xs font-extrabold text-white">
+                2
+              </span>
               Delivery Options
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -217,7 +223,10 @@ export const CheckoutPage: React.FC = () => {
 
           {/* Payment */}
           <section className="rounded-2xl border border-[#E8E5EF] bg-white p-5">
-            <h2 className="mb-3 text-base font-extrabold text-[#171322]">
+            <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-[#171322]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0DAD] text-xs font-extrabold text-white">
+                3
+              </span>
               Payment Method
             </h2>
             <div className="grid gap-2.5 sm:grid-cols-2">

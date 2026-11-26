@@ -3,6 +3,7 @@ import { EcommerceLayout } from './components/layout/EcommerceLayout';
 import { StoreProvider } from './context/StoreContext';
 import { AccountPage } from './pages/AccountPage';
 import { CartPage } from './pages/CartPage';
+import { CategoriesPage } from './pages/CategoriesPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
@@ -19,8 +20,10 @@ export function App() {
   return (
     <StoreProvider>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
         <Route element={<EcommerceLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/shop" element={<ProductListingPage />} />
           <Route path="/product/:id" element={<ProductDetailsPage />} />
           <Route path="/cart" element={<CartPage />} />
@@ -31,7 +34,6 @@ export function App() {
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/offers" element={<OffersPage />} />
           <Route path="/account" element={<AccountPage />} />
-          <Route path="/login" element={<LoginPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

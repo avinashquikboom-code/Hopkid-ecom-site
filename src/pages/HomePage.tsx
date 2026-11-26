@@ -1,29 +1,43 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HopkidIcon } from '../components/HopkidIcon';
+import { HopkidIcon, type HopkidWebIconName } from '../components/HopkidIcon';
 import { CategoryCard } from '../components/common/CategoryCard';
 import { ProductGrid } from '../components/common/ProductGrid';
 import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '../services/storeService';
 
 const HERO_SLIDES = [
   {
-    badge: 'New Collection • Up to 40% OFF',
-    title: 'Every Moment is a Celebration',
-    subtitle: 'Discover colorful styles for your little ones.',
+    eyebrow: 'New',
+    title: 'Kids Collection',
+    badge: 'Up to 40% OFF',
     cta: 'Shop Now',
     to: '/shop',
     image: '/images/hero-kids.jpg',
-    bg: 'from-[#F4EAFE] via-[#F7ECFF] to-[#FCE7F3]',
+    bg: 'from-[#EDE0FA] via-[#F4EAFE] to-[#FCE7F3]',
   },
   {
-    badge: 'Festive & Party Edit',
-    title: 'Trendy Looks for Little Stars',
-    subtitle: 'Soft breathable cotton, playful prints, and party dresses.',
-    cta: 'Explore Girls & Boys',
+    eyebrow: 'Festive',
+    title: 'Party & Celebration',
+    badge: 'Flat 30% OFF',
+    cta: 'Explore Now',
     to: '/shop?category=girls',
     image: '/images/offers-clothes.jpg',
     bg: 'from-[#F0E5FC] via-[#FCE7F3] to-[#FFF3DF]',
   },
+];
+
+const SHORTCUTS: { label: string; to: string; bg: string; icon: HopkidWebIconName }[] = [
+  { label: 'Boys', to: '/shop?category=boys', bg: 'bg-[#E8F2FF]', icon: 'boys' },
+  { label: 'Girls', to: '/shop?category=girls', bg: 'bg-[#FCE7F3]', icon: 'girls' },
+  { label: 'Baby', to: '/shop?category=baby', bg: 'bg-[#F4EAFE]', icon: 'baby' },
+  { label: 'Toys', to: '/shop?category=toys', bg: 'bg-[#FFF3DF]', icon: 'toys' },
+];
+
+const SERVICES: { label: string; icon: HopkidWebIconName }[] = [
+  { label: 'Free Shipping', icon: 'shipping' },
+  { label: 'Easy Returns', icon: 'returns' },
+  { label: 'Secure Payment', icon: 'shield' },
+  { label: 'Genuine Products', icon: 'award' },
 ];
 
 const AGE_GROUPS = [
@@ -72,69 +86,99 @@ export const HomePage: React.FC = () => {
   const bestSellers = DEMO_PRODUCTS.filter((p) => p.isBestSeller).slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-6 sm:px-6">
-      {/* Hero Banner Slider */}
+    <div className="mx-auto max-w-[1440px] space-y-7 px-4 py-4 sm:space-y-10 sm:px-6 sm:py-6">
+      {/* Hero Banner matching Reference (Image Left, Copy + Yellow Badge + Shop Now Right) */}
       <section
-        className={`relative overflow-hidden rounded-3xl border border-[#E8E5EF] bg-gradient-to-r p-6 sm:p-10 lg:p-12 ${slide.bg}`}
+        className={`relative overflow-hidden rounded-3xl border border-[#E8E5EF] bg-gradient-to-r p-4 sm:p-8 lg:p-10 ${slide.bg}`}
       >
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-xs font-extrabold text-[#6A0DAD] shadow-2xs">
-              <HopkidIcon name="crown" className="h-4 w-4" />
-              {slide.badge}
-            </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-[#171322] sm:text-5xl">
-              {slide.title}
-            </h1>
-            <p className="max-w-xl text-sm font-medium text-[#6B7280] sm:text-base">
-              {slide.subtitle}
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to={slide.to}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6A0DAD] to-[#4B087E] px-6 py-3 text-sm font-bold text-white shadow-md hover:opacity-95"
-              >
-                {slide.cta}
-                <HopkidIcon name="arrowRight" className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/offers"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#6A0DAD] bg-white/80 px-5 py-3 text-sm font-bold text-[#6A0DAD] hover:bg-white"
-              >
-                View Offers
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-12 items-center gap-3 sm:gap-8">
+          <div className="col-span-5 sm:col-span-5">
             <img
               src={slide.image}
               alt={slide.title}
-              className="h-64 w-full rounded-2xl object-cover object-top shadow-md sm:h-80"
+              className="h-36 w-full rounded-2xl object-cover object-top shadow-xs sm:h-64 lg:h-72"
             />
+          </div>
+
+          <div className="col-span-7 flex flex-col items-start space-y-1.5 sm:space-y-3 sm:col-span-7">
+            <span className="text-xs font-extrabold text-[#6A0DAD] sm:text-sm">
+              {slide.eyebrow}
+            </span>
+            <h1 className="text-xl font-extrabold leading-tight tracking-tight text-[#171322] sm:text-4xl lg:text-5xl">
+              {slide.title}
+            </h1>
+            <span className="inline-flex rounded-full bg-[#FDE047] px-3 py-1 text-[11px] font-extrabold text-[#171322] sm:text-xs">
+              {slide.badge}
+            </span>
+            <div className="pt-1">
+              <Link
+                to={slide.to}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#6A0DAD] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#4B087E] sm:px-6 sm:py-2.5 sm:text-sm"
+              >
+                {slide.cta}
+                <HopkidIcon name="arrowRight" className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-3 flex justify-center gap-1.5 sm:mt-5">
           {HERO_SLIDES.map((s, idx) => (
             <button
               key={s.title}
               type="button"
               aria-label={`Slide ${idx + 1}`}
               onClick={() => setSlideIdx(idx)}
-              className={`h-2 rounded-full transition-all ${
-                idx === slideIdx ? 'w-7 bg-[#6A0DAD]' : 'w-2 bg-[#6A0DAD]/25'
+              className={`h-1.5 rounded-full transition-all ${
+                idx === slideIdx ? 'w-5 bg-[#6A0DAD]' : 'w-1.5 bg-[#6A0DAD]/25'
               }`}
             />
           ))}
         </div>
       </section>
 
-      {/* Categories */}
+      {/* 4 Category Shortcuts Row (Boys, Girls, Baby, Toys) */}
+      <section className="grid grid-cols-4 gap-2.5 sm:gap-4">
+        {SHORTCUTS.map((sc) => (
+          <Link
+            key={sc.label}
+            to={sc.to}
+            className="flex flex-col items-center gap-1.5 text-center"
+          >
+            <div
+              className={`flex h-15 w-full items-center justify-center rounded-2xl border border-[#E8E5EF]/70 ${sc.bg} text-[#6A0DAD] transition-transform hover:-translate-y-0.5 sm:h-20`}
+            >
+              <HopkidIcon name={sc.icon} className="h-7 w-7 sm:h-8 sm:w-8" />
+            </div>
+            <span className="text-xs font-bold text-[#171322] sm:text-sm">
+              {sc.label}
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      {/* 4 Service Pills Row */}
+      <section className="grid grid-cols-4 gap-2 rounded-2xl border border-[#E8E5EF] bg-white p-3 sm:p-4">
+        {SERVICES.map((srv) => (
+          <div
+            key={srv.label}
+            className="flex flex-col items-center gap-1.5 text-center sm:flex-row sm:justify-center sm:gap-2.5 sm:text-left"
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F4EAFE] text-[#6A0DAD]">
+              <HopkidIcon name={srv.icon} className="h-4 w-4" />
+            </div>
+            <span className="text-[10.5px] font-bold text-[#171322] leading-tight sm:text-xs">
+              {srv.label}
+            </span>
+          </div>
+        ))}
+      </section>
+
+      {/* Trending Now */}
       <section>
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-extrabold text-[#171322] sm:text-2xl">
-            Shop by Category
+        <div className="mb-3.5 flex items-center justify-between">
+          <h2 className="text-lg font-extrabold text-[#171322] sm:text-2xl">
+            Trending Now
           </h2>
           <Link
             to="/shop"
@@ -143,89 +187,36 @@ export const HomePage: React.FC = () => {
             View All
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-8">
-          {DEMO_CATEGORIES.map((cat) => (
-            <CategoryCard key={cat.id} category={cat} />
-          ))}
-        </div>
-      </section>
-
-      {/* Trending Products */}
-      <section>
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-extrabold text-[#171322] sm:text-2xl">
-            Trending Now
-          </h2>
-          <Link
-            to="/shop"
-            className="text-xs font-bold text-[#6A0DAD] hover:underline sm:text-sm"
-          >
-            Shop All
-          </Link>
-        </div>
         <ProductGrid
           products={trending}
           columnsClass="grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         />
       </section>
 
-      {/* Promotional Banners */}
-      <section className="grid gap-5 md:grid-cols-2">
-        <div className="flex items-center justify-between gap-4 rounded-3xl border border-[#E8E5EF] bg-[#F4EAFE] p-6">
-          <div>
-            <span className="rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[#6A0DAD]">
-              SEASONAL OFFER
-            </span>
-            <h3 className="mt-3 text-xl font-extrabold text-[#171322]">
-              Flat 20% OFF Above ₹1,999
-            </h3>
-            <p className="mt-1 text-xs font-medium text-[#6B7280]">
-              Use code <span className="font-extrabold text-[#6A0DAD]">HOPKID20</span> at checkout.
-            </p>
-            <Link
-              to="/offers"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#6A0DAD] hover:underline"
-            >
-              Claim Coupon <HopkidIcon name="arrowRight" className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-          <img
-            src="/images/offers-clothes.jpg"
-            alt="Seasonal offer kids clothing"
-            className="h-28 w-28 shrink-0 rounded-2xl object-cover shadow-xs"
-          />
+      {/* Full Categories (Desktop / Scroll) */}
+      <section>
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-extrabold text-[#171322] sm:text-2xl">
+            All Categories
+          </h2>
+          <Link
+            to="/categories"
+            className="text-xs font-bold text-[#6A0DAD] hover:underline sm:text-sm"
+          >
+            See All
+          </Link>
         </div>
-
-        <div className="flex items-center justify-between gap-4 rounded-3xl border border-[#E8E5EF] bg-[#FCE7F3] p-6">
-          <div>
-            <span className="rounded-full bg-white px-3 py-1 text-[11px] font-extrabold text-[#DB2777]">
-              NEW COLLECTION
-            </span>
-            <h3 className="mt-3 text-xl font-extrabold text-[#171322]">
-              Playful Everyday Styles
-            </h3>
-            <p className="mt-1 text-xs font-medium text-[#6B7280]">
-              100% combed cotton tees, hoodies & party dresses.
-            </p>
-            <Link
-              to="/shop?tag=new"
-              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#6A0DAD] hover:underline"
-            >
-              Explore Now <HopkidIcon name="arrowRight" className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-          <img
-            src="/images/frill-dress.jpg"
-            alt="Girls frill party dress"
-            className="h-28 w-28 shrink-0 rounded-2xl object-cover shadow-xs"
-          />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+          {DEMO_CATEGORIES.map((cat) => (
+            <CategoryCard key={cat.id} category={cat} />
+          ))}
         </div>
       </section>
 
       {/* New Arrivals */}
       <section>
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-extrabold text-[#171322] sm:text-2xl">
+        <div className="mb-3.5 flex items-center justify-between">
+          <h2 className="text-lg font-extrabold text-[#171322] sm:text-2xl">
             New Arrivals
           </h2>
           <Link
@@ -243,18 +234,20 @@ export const HomePage: React.FC = () => {
 
       {/* Shop by Age */}
       <section>
-        <h2 className="mb-5 text-xl font-extrabold text-[#171322] sm:text-2xl">
+        <h2 className="mb-3.5 text-lg font-extrabold text-[#171322] sm:text-2xl">
           Shop by Age
         </h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {AGE_GROUPS.map((age) => (
             <Link
               key={age.label}
               to={age.to}
-              className={`rounded-2xl border border-[#E8E5EF] p-5 transition-transform hover:-translate-y-0.5 ${age.bg}`}
+              className={`rounded-2xl border border-[#E8E5EF] p-4 transition-transform hover:-translate-y-0.5 sm:p-5 ${age.bg}`}
             >
-              <p className="text-lg font-extrabold text-[#6A0DAD]">{age.label}</p>
-              <p className="mt-1 text-xs font-bold text-[#171322]">{age.sub}</p>
+              <p className="text-base font-extrabold text-[#6A0DAD] sm:text-lg">
+                {age.label}
+              </p>
+              <p className="mt-0.5 text-xs font-bold text-[#171322]">{age.sub}</p>
             </Link>
           ))}
         </div>
@@ -262,8 +255,8 @@ export const HomePage: React.FC = () => {
 
       {/* Best Sellers */}
       <section>
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-extrabold text-[#171322] sm:text-2xl">
+        <div className="mb-3.5 flex items-center justify-between">
+          <h2 className="text-lg font-extrabold text-[#171322] sm:text-2xl">
             Best Sellers
           </h2>
           <Link
@@ -281,15 +274,15 @@ export const HomePage: React.FC = () => {
 
       {/* Featured Brands */}
       <section>
-        <h2 className="mb-5 text-xl font-extrabold text-[#171322] sm:text-2xl">
+        <h2 className="mb-3.5 text-lg font-extrabold text-[#171322] sm:text-2xl">
           Featured Brands
         </h2>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           {BRANDS.map((brand) => (
             <Link
               key={brand}
               to={`/shop?brand=${encodeURIComponent(brand)}`}
-              className="rounded-2xl border border-[#E8E5EF] bg-white px-5 py-3 text-sm font-extrabold text-[#171322] shadow-2xs hover:border-[#6A0DAD] hover:text-[#6A0DAD]"
+              className="rounded-2xl border border-[#E8E5EF] bg-white px-4 py-2.5 text-xs font-extrabold text-[#171322] shadow-2xs hover:border-[#6A0DAD] hover:text-[#6A0DAD] sm:text-sm"
             >
               {brand}
             </Link>
@@ -299,7 +292,7 @@ export const HomePage: React.FC = () => {
 
       {/* Parent Testimonials */}
       <section>
-        <h2 className="mb-5 text-xl font-extrabold text-[#171322] sm:text-2xl">
+        <h2 className="mb-3.5 text-lg font-extrabold text-[#171322] sm:text-2xl">
           Loved by Parents
         </h2>
         <div className="grid gap-4 md:grid-cols-3">

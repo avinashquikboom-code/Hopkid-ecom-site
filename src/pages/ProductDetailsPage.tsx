@@ -272,23 +272,24 @@ export const ProductDetailsPage: React.FC = () => {
         </section>
       )}
 
-      {/* Mobile Sticky Bottom CTA */}
-      <div className="fixed right-0 bottom-0 left-0 z-30 flex gap-3 border-t border-[#E8E5EF] bg-white p-3 sm:hidden">
-        <SecondaryButton
-          className="flex-1 py-2.5"
+      {/* Mobile Sticky Bottom CTA matching Reference */}
+      <div className="fixed right-0 bottom-16 left-0 z-30 flex flex-col gap-2 border-t border-[#E8E5EF] bg-white px-4 py-2.5 sm:hidden">
+        <PrimaryButton
+          icon="cart"
+          className="w-full py-2.5"
           onClick={() => addToCart(product, selectedSize, selectedColor, quantity)}
         >
           Add to Cart
-        </SecondaryButton>
-        <PrimaryButton
-          className="flex-1 py-2.5"
+        </PrimaryButton>
+        <SecondaryButton
+          className="w-full py-2"
           onClick={() => {
             addToCart(product, selectedSize, selectedColor, quantity);
             navigate('/checkout');
           }}
         >
           Buy Now
-        </PrimaryButton>
+        </SecondaryButton>
       </div>
     </div>
   );

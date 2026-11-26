@@ -45,9 +45,13 @@ export const SearchBar: React.FC<{ className?: string }> = ({
           onFocus={() => setFocused(true)}
           onBlur={() => setTimeout(() => setFocused(false), 180)}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search kids wear, toys, baby care..."
+          placeholder="Search for kids products..."
           aria-label="Search products"
-          className="h-10 w-full rounded-xl border border-[#E8E5EF] bg-[#F4EAFE]/50 pr-4 pl-10 text-sm text-[#171322] placeholder-[#6B7280] focus:border-[#6A0DAD] focus:bg-white focus:outline-none"
+          className="h-10 w-full rounded-full border border-[#E8E5EF] bg-[#F4EAFE]/50 pr-10 pl-10 text-sm text-[#171322] placeholder-[#6B7280] focus:border-[#6A0DAD] focus:bg-white focus:outline-none"
+        />
+        <HopkidIcon
+          name="mic"
+          className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#6B7280]"
         />
       </form>
 

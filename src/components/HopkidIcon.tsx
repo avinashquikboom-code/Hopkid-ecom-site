@@ -56,6 +56,13 @@ import {
   RiEyeOffLine,
   RiGoogleFill,
   RiAppleFill,
+  RiMicLine,
+  RiApps2Line,
+  RiApps2Fill,
+  RiHome5Line,
+  RiHome5Fill,
+  RiFileList3Fill,
+  RiUser3Fill,
   type RemixiconComponentType,
 } from '@remixicon/react';
 
@@ -113,7 +120,10 @@ export type HopkidWebIconName =
   | 'eye'
   | 'eyeOff'
   | 'google'
-  | 'apple';
+  | 'apple'
+  | 'mic'
+  | 'home'
+  | 'category';
 
 const LINE_ICONS: Record<HopkidWebIconName, RemixiconComponentType> = {
   crown: RiVipCrown2Fill,
@@ -170,12 +180,19 @@ const LINE_ICONS: Record<HopkidWebIconName, RemixiconComponentType> = {
   eyeOff: RiEyeOffLine,
   google: RiGoogleFill,
   apple: RiAppleFill,
+  mic: RiMicLine,
+  home: RiHome5Line,
+  category: RiApps2Line,
 };
 
 const FILL_ICONS: Partial<Record<HopkidWebIconName, RemixiconComponentType>> = {
   cart: RiShoppingBag3Fill,
   heart: RiHeart3Fill,
   shipping: RiTruckFill,
+  home: RiHome5Fill,
+  category: RiApps2Fill,
+  orders: RiFileList3Fill,
+  user: RiUser3Fill,
 };
 
 interface HopkidIconProps {

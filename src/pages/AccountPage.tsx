@@ -87,7 +87,7 @@ export const AccountPage: React.FC = () => {
         </div>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2.5 md:grid-cols-2">
         {links.map((item) =>
           item.to ? (
             <Link
