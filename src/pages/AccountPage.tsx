@@ -1,0 +1,94 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { HopkidIcon, type HopkidWebIconName } from '../components/HopkidIcon';
+import { useStore } from '../context/StoreContext';
+
+export const AccountPage: React.FC = () => {
+  const { profile, orders, wishlist, addresses } = useStore();
+  const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = 'My Account — Hopkid';
+  }, []);
+
+  const links: { label: string; to?: string; icon: HopkidWebIconName; info?: string }[] = [
+    { label: `My Orders (${orders.length})`, to: '/orders', icon: 'orders' },
+    { label: `My Wishlist (${wishlist.length})`, to: '/wishlist', icon: 'heart' },
+    { label: `Saved Addresses (${addresses.length})`, to: '/checkout', icon: 'mapPin' },
+    { label: 'Payment Methods', to: '/checkout', icon: 'card' },
+    { label: 'Coupons & Offers', to: '/offers', icon: 'coupon' },
+    {
+      label: 'Notifications',
+      icon: 'bell',
+      info: 'Order & offer alerts are enabled.',
+    },
+    {
+      label: 'Help & Support',
+      icon: 'support',
+      info: 'Hopkid Care: support@hopkid.in • +91 98765 43210',
+    },
+    {
+      label: 'About Hopkid',
+      icon: 'info',
+      info: 'Hopkid by Little Laugh — Kids Fashion, Toys & Daily Essentials.',
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
+      <div className="flex flex-wrap items-center gap-4 rounded-3xl border border-[#E8E5EF] bg-gradient-to-r from-[#F4EAFE] to-[#FCE7F3] p-6">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#6A0DAD] text-xl font-extrabold text-white">
+          PS
+        </div>
+        <div>
+          <h1 className="text-xl font-extrabold text-[#171322]">
+            {profile.name}
+          </h1>
+          <p className="text-sm font-semibold text-[#6B7280]">{profile.phone}</p>
+          <p className="text-xs text-[#6B7280]">{profile.email}</p>
+        </div>
+      </div>
+
+      {notice && (
+        <div className="rounded-2xl border border-[#E8E5EF] bg-[#F4EAFE] px-4 py-3 text-sm font-bold text-[#6A0DAD]">
+          {notice}
+        </div>
+      )}
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {links.map((item) =>
+          item.to ? (
+            <Link
+              key={item.label}
+              to={item.to}
+              className="flex items-center justify-between rounded-2xl border border-[#E8E5EF] bg-white p-4 transition-colors hover:border-[#6A0DAD]"
+            >
+              <span className="flex items-center gap-3 text-sm font-bold text-[#171322]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4EAFE] text-[#6A0DAD]">
+                  <HopkidIcon name={item.icon} className="h-5 w-5" />
+                </span>
+                {item.label}
+              </span>
+              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#6B7280]" />
+            </Link>
+          ) : (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => setNotice(item.info ?? null)}
+              className="flex items-center justify-between rounded-2xl border border-[#E8E5EF] bg-white p-4 text-left transition-colors hover:border-[#6A0DAD]"
+            >
+              <span className="flex items-center gap-3 text-sm font-bold text-[#171322]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4EAFE] text-[#6A0DAD]">
+                  <HopkidIcon name={item.icon} className="h-5 w-5" />
+                </span>
+                {item.label}
+              </span>
+              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#6B7280]" />
+            </button>
+          )
+        )}
+      </div>
+    </div>
+  );
+};

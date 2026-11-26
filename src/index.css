@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Nunito', sans-serif;
+  --color-purple-primary: #6A0DAD;
+  --color-purple-deep: #4B087E;
+  --color-lavender-light: #F4EAFE;
+  --color-lavender: #EDE0FA;
+  --color-pink-accent: #FCE7F3;
+  --color-bg-light: #FCFAFF;
+  --color-text-primary: #1C1530;
+  --color-text-secondary: #6B6478;
+  --color-border-light: #E8E2F0;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #FCFAFF;
+    color: #1C1530;
+    margin: 0;
+    padding: 0;
+  }
+}

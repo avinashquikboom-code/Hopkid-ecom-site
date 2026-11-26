@@ -1,0 +1,177 @@
+import React from 'react';
+import {
+  RiVipCrown2Fill,
+  RiSearchLine,
+  RiShoppingBag3Line,
+  RiShoppingBag3Fill,
+  RiHeart3Line,
+  RiHeart3Fill,
+  RiUser3Line,
+  RiMenuLine,
+  RiCloseLine,
+  RiStarFill,
+  RiTruckLine,
+  RiTruckFill,
+  RiLoopLeftLine,
+  RiShieldCheckLine,
+  RiAwardLine,
+  RiAddLine,
+  RiSubtractLine,
+  RiDeleteBinLine,
+  RiCoupon3Line,
+  RiArrowRightLine,
+  RiArrowLeftLine,
+  RiArrowLeftSLine,
+  RiArrowRightSLine,
+  RiTShirtLine,
+  RiBearSmileLine,
+  RiGamepadLine,
+  RiSparkling2Line,
+  RiGift2Line,
+  RiFootprintLine,
+  RiEmotionHappyLine,
+  RiInstagramLine,
+  RiFacebookCircleLine,
+  RiTwitterXLine,
+  RiCheckboxCircleFill,
+  RiCheckboxBlankCircleLine,
+  RiEqualizerLine,
+  RiFileCopyLine,
+  RiMapPinLine,
+  RiWallet3Line,
+  RiBankCardLine,
+  RiBankLine,
+  RiMoneyRupeeCircleLine,
+  RiCustomerService2Line,
+  RiInformationLine,
+  RiLogoutBoxRLine,
+  RiNotification3Line,
+  RiCheckLine,
+  RiZoomInLine,
+  RiErrorWarningLine,
+  RiFileList3Line,
+  type RemixiconComponentType,
+} from '@remixicon/react';
+
+export type HopkidWebIconName =
+  | 'crown'
+  | 'search'
+  | 'cart'
+  | 'heart'
+  | 'user'
+  | 'menu'
+  | 'close'
+  | 'star'
+  | 'shipping'
+  | 'returns'
+  | 'shield'
+  | 'award'
+  | 'add'
+  | 'subtract'
+  | 'delete'
+  | 'coupon'
+  | 'arrowRight'
+  | 'arrowLeft'
+  | 'chevronLeft'
+  | 'chevronRight'
+  | 'boys'
+  | 'girls'
+  | 'baby'
+  | 'toys'
+  | 'ethnic'
+  | 'accessories'
+  | 'footwear'
+  | 'gear'
+  | 'instagram'
+  | 'facebook'
+  | 'twitter'
+  | 'checkCircle'
+  | 'circle'
+  | 'filter'
+  | 'copy'
+  | 'mapPin'
+  | 'wallet'
+  | 'card'
+  | 'bank'
+  | 'rupee'
+  | 'support'
+  | 'info'
+  | 'logout'
+  | 'bell'
+  | 'check'
+  | 'zoomIn'
+  | 'error'
+  | 'orders';
+
+const LINE_ICONS: Record<HopkidWebIconName, RemixiconComponentType> = {
+  crown: RiVipCrown2Fill,
+  search: RiSearchLine,
+  cart: RiShoppingBag3Line,
+  heart: RiHeart3Line,
+  user: RiUser3Line,
+  menu: RiMenuLine,
+  close: RiCloseLine,
+  star: RiStarFill,
+  shipping: RiTruckLine,
+  returns: RiLoopLeftLine,
+  shield: RiShieldCheckLine,
+  award: RiAwardLine,
+  add: RiAddLine,
+  subtract: RiSubtractLine,
+  delete: RiDeleteBinLine,
+  coupon: RiCoupon3Line,
+  arrowRight: RiArrowRightLine,
+  arrowLeft: RiArrowLeftLine,
+  chevronLeft: RiArrowLeftSLine,
+  chevronRight: RiArrowRightSLine,
+  boys: RiTShirtLine,
+  girls: RiHeart3Line,
+  baby: RiBearSmileLine,
+  toys: RiGamepadLine,
+  ethnic: RiSparkling2Line,
+  accessories: RiGift2Line,
+  footwear: RiFootprintLine,
+  gear: RiEmotionHappyLine,
+  instagram: RiInstagramLine,
+  facebook: RiFacebookCircleLine,
+  twitter: RiTwitterXLine,
+  checkCircle: RiCheckboxCircleFill,
+  circle: RiCheckboxBlankCircleLine,
+  filter: RiEqualizerLine,
+  copy: RiFileCopyLine,
+  mapPin: RiMapPinLine,
+  wallet: RiWallet3Line,
+  card: RiBankCardLine,
+  bank: RiBankLine,
+  rupee: RiMoneyRupeeCircleLine,
+  support: RiCustomerService2Line,
+  info: RiInformationLine,
+  logout: RiLogoutBoxRLine,
+  bell: RiNotification3Line,
+  check: RiCheckLine,
+  zoomIn: RiZoomInLine,
+  error: RiErrorWarningLine,
+  orders: RiFileList3Line,
+};
+
+const FILL_ICONS: Partial<Record<HopkidWebIconName, RemixiconComponentType>> = {
+  cart: RiShoppingBag3Fill,
+  heart: RiHeart3Fill,
+  shipping: RiTruckFill,
+};
+
+interface HopkidIconProps {
+  name: HopkidWebIconName;
+  active?: boolean;
+  className?: string;
+}
+
+export const HopkidIcon: React.FC<HopkidIconProps> = ({
+  name,
+  active = false,
+  className,
+}) => {
+  const IconComponent =
+    (active ? FILL_ICONS[name] : undefined) ?? LINE_ICONS[name];
+  return <IconComponent className={className} aria-hidden="true" />;
+};

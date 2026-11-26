@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hopkid.in/sitemap.xml
