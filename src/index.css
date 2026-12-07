@@ -1,23 +1,27 @@
 @import "tailwindcss";
+@import "./styles/brand-tokens.css";
 
 @theme {
   --font-sans: 'Nunito', sans-serif;
-  --color-purple-primary: #6A0DAD;
-  --color-purple-deep: #4B087E;
-  --color-lavender-light: #F4EAFE;
-  --color-lavender: #EDE0FA;
-  --color-pink-accent: #FCE7F3;
-  --color-bg-light: #FCFAFF;
-  --color-text-primary: #1C1530;
-  --color-text-secondary: #6B6478;
-  --color-border-light: #E8E2F0;
+  --color-brand-primary: #3BA38B;
+  --color-brand-secondary: #057A70;
+  --color-brand-accent: #FABF14;
+  --color-brand-berry: #A7144C;
+  --color-bg-light: #F7F7F7;
+  --color-mint-light: #EBF7F4;
+  --color-peach-pastel: #FFE4D4;
+  --color-lemon-pastel: #F1F3CD;
+  --color-periwinkle-pastel: #CECAF5;
+  --color-text-primary: #242424;
+  --color-text-secondary: #545454;
+  --color-border-light: #EBEBEB;
 }
 
 @layer base {
   html, body {
     font-family: 'Nunito', sans-serif;
-    background-color: #FCFAFF;
-    color: #1C1530;
+    background-color: var(--background-primary);
+    color: var(--text-primary);
     margin: 0;
     padding: 0;
   }

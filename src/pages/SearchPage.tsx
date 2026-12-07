@@ -34,10 +34,10 @@ export const SearchPage: React.FC = () => {
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#171322]">
+          <h1 className="text-2xl font-extrabold text-[#242424]">
             {q ? `Search results for "${q}"` : 'All Products'}
           </h1>
-          <p className="text-xs font-semibold text-[#6B7280]">
+          <p className="text-xs font-semibold text-[#545454]">
             {results.length} matching products
           </p>
         </div>

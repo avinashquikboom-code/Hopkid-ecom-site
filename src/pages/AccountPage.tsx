@@ -44,17 +44,17 @@ export const AccountPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#E8E5EF] bg-gradient-to-r from-[#F4EAFE] to-[#FCE7F3] p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#EBEBEB] bg-gradient-to-r from-[#EBF7F4] to-[#FFE4D4] p-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#6A0DAD] text-xl font-extrabold text-white">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#3BA38B] text-xl font-extrabold text-white">
             PS
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-[#171322]">
+            <h1 className="text-xl font-extrabold text-[#242424]">
               {profile.name}
             </h1>
-            <p className="text-sm font-semibold text-[#6B7280]">{profile.phone}</p>
-            <p className="text-xs text-[#6B7280]">{profile.email}</p>
+            <p className="text-sm font-semibold text-[#545454]">{profile.phone}</p>
+            <p className="text-xs text-[#545454]">{profile.email}</p>
           </div>
         </div>
 
@@ -73,7 +73,7 @@ export const AccountPage: React.FC = () => {
         ) : (
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#6A0DAD] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#4B087E]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3BA38B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#057A70]"
           >
             <HopkidIcon name="user" className="h-4 w-4" />
             Login / Sign Up
@@ -82,7 +82,7 @@ export const AccountPage: React.FC = () => {
       </div>
 
       {notice && (
-        <div className="rounded-2xl border border-[#E8E5EF] bg-[#F4EAFE] px-4 py-3 text-sm font-bold text-[#6A0DAD]">
+        <div className="rounded-2xl border border-[#EBEBEB] bg-[#EBF7F4] px-4 py-3 text-sm font-bold text-[#3BA38B]">
           {notice}
         </div>
       )}
@@ -93,30 +93,30 @@ export const AccountPage: React.FC = () => {
             <Link
               key={item.label}
               to={item.to}
-              className="flex items-center justify-between rounded-2xl border border-[#E8E5EF] bg-white p-4 transition-colors hover:border-[#6A0DAD]"
+              className="flex items-center justify-between rounded-2xl border border-[#EBEBEB] bg-white p-4 transition-colors hover:border-[#3BA38B]"
             >
-              <span className="flex items-center gap-3 text-sm font-bold text-[#171322]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4EAFE] text-[#6A0DAD]">
+              <span className="flex items-center gap-3 text-sm font-bold text-[#242424]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF7F4] text-[#3BA38B]">
                   <HopkidIcon name={item.icon} className="h-5 w-5" />
                 </span>
                 {item.label}
               </span>
-              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#6B7280]" />
+              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#545454]" />
             </Link>
           ) : (
             <button
               key={item.label}
               type="button"
               onClick={() => setNotice(item.info ?? null)}
-              className="flex items-center justify-between rounded-2xl border border-[#E8E5EF] bg-white p-4 text-left transition-colors hover:border-[#6A0DAD]"
+              className="flex items-center justify-between rounded-2xl border border-[#EBEBEB] bg-white p-4 text-left transition-colors hover:border-[#3BA38B]"
             >
-              <span className="flex items-center gap-3 text-sm font-bold text-[#171322]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4EAFE] text-[#6A0DAD]">
+              <span className="flex items-center gap-3 text-sm font-bold text-[#242424]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF7F4] text-[#3BA38B]">
                   <HopkidIcon name={item.icon} className="h-5 w-5" />
                 </span>
                 {item.label}
               </span>
-              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#6B7280]" />
+              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#545454]" />
             </button>
           )
         )}

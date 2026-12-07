@@ -7,7 +7,7 @@ export const PrimaryButton: React.FC<
   <button
     type="button"
     {...props}
-    className={`inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6A0DAD] to-[#4B087E] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3BA38B] to-[#057A70] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:opacity-95 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
   >
     {icon && <HopkidIcon name={icon} className="h-4 w-4" />}
     {children}
@@ -20,7 +20,7 @@ export const SecondaryButton: React.FC<
   <button
     type="button"
     {...props}
-    className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#6A0DAD] bg-[#F4EAFE]/60 px-5 py-3 text-sm font-bold text-[#6A0DAD] transition-colors hover:bg-[#F4EAFE] ${className}`}
+    className={`inline-flex items-center justify-center gap-2 rounded-xl border border-[#3BA38B] bg-[#EBF7F4]/60 px-5 py-3 text-sm font-bold text-[#3BA38B] transition-colors hover:bg-[#EBF7F4] ${className}`}
   >
     {icon && <HopkidIcon name={icon} className="h-4 w-4" />}
     {children}
@@ -28,7 +28,7 @@ export const SecondaryButton: React.FC<
 );
 
 export const DiscountBadge: React.FC<{ label: string }> = ({ label }) => (
-  <span className="inline-flex rounded-lg bg-[#6A0DAD] px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs">
+  <span className="inline-flex rounded-lg bg-[#3BA38B] px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs">
     {label}
   </span>
 );
@@ -40,7 +40,7 @@ export const ProductPrice: React.FC<{
 }> = ({ price, originalPrice, size = 'sm' }) => (
   <div className="flex items-baseline gap-2">
     <span
-      className={`font-extrabold text-[#171322] ${
+      className={`font-extrabold text-[#242424] ${
         size === 'lg' ? 'text-2xl' : 'text-[17px]'
       }`}
     >
@@ -48,7 +48,7 @@ export const ProductPrice: React.FC<{
     </span>
     {originalPrice && originalPrice > price && (
       <span
-        className={`font-medium text-[#6B7280] line-through ${
+        className={`font-medium text-[#545454] line-through ${
           size === 'lg' ? 'text-base' : 'text-xs'
         }`}
       >
@@ -62,11 +62,11 @@ export const RatingWidget: React.FC<{ rating: number; count?: number }> = ({
   rating,
   count,
 }) => (
-  <div className="inline-flex items-center gap-1 text-xs font-bold text-[#171322]">
+  <div className="inline-flex items-center gap-1 text-xs font-bold text-[#242424]">
     <HopkidIcon name="star" className="h-3.5 w-3.5 text-[#F59E0B]" />
     <span>{rating.toFixed(1)}</span>
     {count !== undefined && (
-      <span className="font-medium text-[#6B7280]">({count})</span>
+      <span className="font-medium text-[#545454]">({count})</span>
     )}
   </div>
 );
@@ -80,12 +80,12 @@ export const WishlistButton: React.FC<{
     type="button"
     onClick={onClick}
     aria-label={active ? 'Remove from wishlist' : 'Add to wishlist'}
-    className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#6B7280] shadow-xs ring-1 ring-[#E8E5EF] transition-transform hover:scale-105 ${className}`}
+    className={`flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#545454] shadow-xs ring-1 ring-[#EBEBEB] transition-transform hover:scale-105 ${className}`}
   >
     <HopkidIcon
       name="heart"
       active={active}
-      className={`h-4 w-4 ${active ? 'text-[#EF4444]' : ''}`}
+      className={`h-4 w-4 ${active ? 'text-[#DB1215]' : ''}`}
     />
   </button>
 );
@@ -97,7 +97,7 @@ export const AddToCartButton: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F4EAFE] py-2.5 text-xs font-bold text-[#6A0DAD] transition-colors hover:bg-[#6A0DAD] hover:text-white"
+    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EBF7F4] py-2.5 text-xs font-bold text-[#3BA38B] transition-colors hover:bg-[#3BA38B] hover:text-white"
   >
     <HopkidIcon name="cart" className="h-4 w-4" />
     {label}
@@ -111,12 +111,12 @@ export const EmptyState: React.FC<{
   actionLabel?: string;
   onAction?: () => void;
 }> = ({ icon, title, subtitle, actionLabel, onAction }) => (
-  <div className="flex flex-col items-center justify-center rounded-3xl border border-[#E8E5EF] bg-white px-6 py-14 text-center">
-    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F4EAFE] text-[#6A0DAD]">
+  <div className="flex flex-col items-center justify-center rounded-3xl border border-[#EBEBEB] bg-white px-6 py-14 text-center">
+    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#EBF7F4] text-[#3BA38B]">
       <HopkidIcon name={icon} className="h-7 w-7" />
     </div>
-    <h3 className="mt-4 text-lg font-extrabold text-[#171322]">{title}</h3>
-    <p className="mt-1 max-w-sm text-sm text-[#6B7280]">{subtitle}</p>
+    <h3 className="mt-4 text-lg font-extrabold text-[#242424]">{title}</h3>
+    <p className="mt-1 max-w-sm text-sm text-[#545454]">{subtitle}</p>
     {actionLabel && onAction && (
       <PrimaryButton onClick={onAction} className="mt-5">
         {actionLabel}
@@ -129,8 +129,8 @@ export const LoadingState: React.FC<{ message?: string }> = ({
   message = 'Loading Hopkid styles...',
 }) => (
   <div className="flex flex-col items-center justify-center py-16 text-center">
-    <div className="h-9 w-9 animate-spin rounded-full border-3 border-[#F0E5FC] border-t-[#6A0DAD]" />
-    <p className="mt-3 text-sm font-semibold text-[#6B7280]">{message}</p>
+    <div className="h-9 w-9 animate-spin rounded-full border-3 border-[#D7EFE9] border-t-[#3BA38B]" />
+    <p className="mt-3 text-sm font-semibold text-[#545454]">{message}</p>
   </div>
 );
 

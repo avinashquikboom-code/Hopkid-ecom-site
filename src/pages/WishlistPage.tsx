@@ -17,7 +17,7 @@ export const WishlistPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-      <h1 className="mb-5 text-xl font-extrabold text-[#171322] sm:text-2xl">
+      <h1 className="mb-5 text-xl font-extrabold text-[#242424] sm:text-2xl">
         My Wishlist ({items.length})
       </h1>
 
@@ -34,13 +34,13 @@ export const WishlistPage: React.FC = () => {
           {items.map((product) => (
             <div
               key={product.id}
-              className="flex items-center gap-3.5 rounded-2xl border border-[#E8E5EF] bg-white p-3.5 shadow-2xs"
+              className="flex items-center gap-3.5 rounded-2xl border border-[#EBEBEB] bg-white p-3.5 shadow-2xs"
             >
               <Link to={`/product/${product.id}`} className="shrink-0">
                 <img
                   src={product.images[0]}
                   alt={product.name}
-                  className="h-22 w-22 rounded-xl bg-[#F4EAFE] object-cover"
+                  className="h-22 w-22 rounded-xl bg-[#EBF7F4] object-cover"
                 />
               </Link>
 
@@ -48,7 +48,7 @@ export const WishlistPage: React.FC = () => {
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/product/${product.id}`}
-                    className="truncate text-sm font-bold text-[#171322] hover:text-[#6A0DAD]"
+                    className="truncate text-sm font-bold text-[#242424] hover:text-[#3BA38B]"
                   >
                     {product.name}
                   </Link>
@@ -56,7 +56,7 @@ export const WishlistPage: React.FC = () => {
                     type="button"
                     onClick={() => toggleWishlist(product.id)}
                     aria-label="Remove from wishlist"
-                    className="shrink-0 text-[#EF4444]"
+                    className="shrink-0 text-[#DB1215]"
                   >
                     <HopkidIcon name="heart" active className="h-5 w-5" />
                   </button>
@@ -76,7 +76,7 @@ export const WishlistPage: React.FC = () => {
                       addToCart(product);
                       navigate('/cart');
                     }}
-                    className="rounded-xl border border-[#6A0DAD] bg-[#F4EAFE]/60 px-4 py-1.5 text-xs font-bold text-[#6A0DAD] hover:bg-[#6A0DAD] hover:text-white"
+                    className="rounded-xl border border-[#3BA38B] bg-[#EBF7F4]/60 px-4 py-1.5 text-xs font-bold text-[#3BA38B] hover:bg-[#3BA38B] hover:text-white"
                   >
                     Add to Cart
                   </button>

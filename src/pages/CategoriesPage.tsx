@@ -9,7 +9,7 @@ export const CategoriesPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6">
-      <h1 className="mb-4 text-xl font-extrabold text-[#171322] sm:text-2xl">
+      <h1 className="mb-4 text-xl font-extrabold text-[#242424] sm:text-2xl">
         Categories
       </h1>
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">

@@ -76,24 +76,24 @@ export const ProductListingPage: React.FC = () => {
   const filterControls = (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-extrabold text-[#171322]">Filters</h3>
+        <h3 className="text-base font-extrabold text-[#242424]">Filters</h3>
         <button
           type="button"
           onClick={resetFilters}
-          className="text-xs font-bold text-[#6A0DAD] hover:underline"
+          className="text-xs font-bold text-[#3BA38B] hover:underline"
         >
           Reset
         </button>
       </div>
 
       <div>
-        <label className="text-xs font-extrabold uppercase text-[#6B7280]">
+        <label className="text-xs font-extrabold uppercase text-[#545454]">
           Category
         </label>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="mt-1.5 h-10 w-full rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-bold"
+          className="mt-1.5 h-10 w-full rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-bold"
         >
           <option value="all">All Categories</option>
           {DEMO_CATEGORIES.map((c) => (
@@ -105,7 +105,7 @@ export const ProductListingPage: React.FC = () => {
       </div>
 
       <div>
-        <label className="text-xs font-extrabold uppercase text-[#6B7280]">
+        <label className="text-xs font-extrabold uppercase text-[#545454]">
           Size
         </label>
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -116,8 +116,8 @@ export const ProductListingPage: React.FC = () => {
               onClick={() => setSize(s)}
               className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${
                 size === s
-                  ? 'border-[#6A0DAD] bg-[#6A0DAD] text-white'
-                  : 'border-[#E8E5EF] bg-white text-[#171322]'
+                  ? 'border-[#3BA38B] bg-[#3BA38B] text-white'
+                  : 'border-[#EBEBEB] bg-white text-[#242424]'
               }`}
             >
               {s}
@@ -127,13 +127,13 @@ export const ProductListingPage: React.FC = () => {
       </div>
 
       <div>
-        <label className="text-xs font-extrabold uppercase text-[#6B7280]">
+        <label className="text-xs font-extrabold uppercase text-[#545454]">
           Age Group
         </label>
         <select
           value={age}
           onChange={(e) => setAge(e.target.value)}
-          className="mt-1.5 h-10 w-full rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-bold"
+          className="mt-1.5 h-10 w-full rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-bold"
         >
           {AGES.map((a) => (
             <option key={a} value={a}>
@@ -144,13 +144,13 @@ export const ProductListingPage: React.FC = () => {
       </div>
 
       <div>
-        <label className="text-xs font-extrabold uppercase text-[#6B7280]">
+        <label className="text-xs font-extrabold uppercase text-[#545454]">
           Brand
         </label>
         <select
           value={brand}
           onChange={(e) => setBrand(e.target.value)}
-          className="mt-1.5 h-10 w-full rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-bold"
+          className="mt-1.5 h-10 w-full rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-bold"
         >
           {brands.map((b) => (
             <option key={b} value={b}>
@@ -161,9 +161,9 @@ export const ProductListingPage: React.FC = () => {
       </div>
 
       <div>
-        <div className="flex justify-between text-xs font-extrabold text-[#6B7280]">
+        <div className="flex justify-between text-xs font-extrabold text-[#545454]">
           <span>MAX PRICE</span>
-          <span className="text-[#6A0DAD]">₹{maxPrice}</span>
+          <span className="text-[#3BA38B]">₹{maxPrice}</span>
         </div>
         <input
           type="range"
@@ -172,18 +172,18 @@ export const ProductListingPage: React.FC = () => {
           step={100}
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
-          className="mt-2 w-full accent-[#6A0DAD]"
+          className="mt-2 w-full accent-[#3BA38B]"
         />
       </div>
 
       <div>
-        <label className="text-xs font-extrabold uppercase text-[#6B7280]">
+        <label className="text-xs font-extrabold uppercase text-[#545454]">
           Minimum Discount
         </label>
         <select
           value={minDiscount}
           onChange={(e) => setMinDiscount(Number(e.target.value))}
-          className="mt-1.5 h-10 w-full rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-bold"
+          className="mt-1.5 h-10 w-full rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-bold"
         >
           <option value={0}>Any Discount</option>
           <option value={20}>20% OFF or more</option>
@@ -191,12 +191,12 @@ export const ProductListingPage: React.FC = () => {
         </select>
       </div>
 
-      <label className="flex items-center gap-2 text-xs font-bold text-[#171322]">
+      <label className="flex items-center gap-2 text-xs font-bold text-[#242424]">
         <input
           type="checkbox"
           checked={inStockOnly}
           onChange={(e) => setInStockOnly(e.target.checked)}
-          className="accent-[#6A0DAD]"
+          className="accent-[#3BA38B]"
         />
         In Stock Only
       </label>
@@ -207,12 +207,12 @@ export const ProductListingPage: React.FC = () => {
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#171322] sm:text-3xl">
+          <h1 className="text-2xl font-extrabold text-[#242424] sm:text-3xl">
             {category === 'all'
               ? 'All Kids Fashion & Toys'
               : `${DEMO_CATEGORIES.find((c) => c.id === category)?.name ?? category} Collection`}
           </h1>
-          <p className="mt-1 text-xs font-semibold text-[#6B7280]">
+          <p className="mt-1 text-xs font-semibold text-[#545454]">
             Showing {filtered.length} products
           </p>
         </div>
@@ -221,9 +221,9 @@ export const ProductListingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8E5EF] bg-white px-3.5 py-2 text-xs font-bold text-[#171322] lg:hidden"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#EBEBEB] bg-white px-3.5 py-2 text-xs font-bold text-[#242424] lg:hidden"
           >
-            <HopkidIcon name="filter" className="h-4 w-4 text-[#6A0DAD]" />
+            <HopkidIcon name="filter" className="h-4 w-4 text-[#3BA38B]" />
             Filters
           </button>
           <SortDropdown value={sortBy} onChange={setSortBy} />
@@ -232,7 +232,7 @@ export const ProductListingPage: React.FC = () => {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="sticky top-24 rounded-2xl border border-[#E8E5EF] bg-white p-5 shadow-2xs">
+          <div className="sticky top-24 rounded-2xl border border-[#EBEBEB] bg-white p-5 shadow-2xs">
             {filterControls}
           </div>
         </aside>
@@ -263,14 +263,14 @@ export const ProductListingPage: React.FC = () => {
       </div>
 
       {mobileFiltersOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-[#171322]/45 lg:hidden">
+        <div className="fixed inset-0 z-50 flex justify-end bg-[#242424]/45 lg:hidden">
           <div className="h-full w-80 overflow-y-auto bg-white p-5 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#E8E5EF] pb-3">
+            <div className="mb-4 flex items-center justify-between border-b border-[#EBEBEB] pb-3">
               <span className="text-base font-extrabold">Filter Products</span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
-                className="rounded-lg p-1 text-[#6B7280]"
+                className="rounded-lg p-1 text-[#545454]"
               >
                 <HopkidIcon name="close" className="h-5 w-5" />
               </button>

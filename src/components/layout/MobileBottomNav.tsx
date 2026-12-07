@@ -17,7 +17,7 @@ export const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#E8E5EF] bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#EBEBEB] bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div className="grid h-16 grid-cols-5 items-center">
         {TABS.map((tab) => (
@@ -28,8 +28,8 @@ export const MobileBottomNav: React.FC = () => {
             className={({ isActive }) =>
               `relative flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] transition-colors ${
                 isActive
-                  ? 'font-extrabold text-[#6A0DAD]'
-                  : 'font-semibold text-[#6B7280]'
+                  ? 'font-extrabold text-[#3BA38B]'
+                  : 'font-semibold text-[#545454]'
               }`
             }
           >
@@ -42,7 +42,7 @@ export const MobileBottomNav: React.FC = () => {
                     className="h-5 w-5"
                   />
                   {tab.icon === 'cart' && cartCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#EF4444] px-1 text-[9px] font-extrabold text-white">
+                    <span className="absolute -top-1.5 -right-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#DB1215] px-1 text-[9px] font-extrabold text-white">
                       {cartCount}
                     </span>
                   )}

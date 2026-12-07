@@ -27,7 +27,7 @@ export const OrdersPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-      <h1 className="mb-5 text-2xl font-extrabold text-[#171322] sm:text-3xl">
+      <h1 className="mb-5 text-2xl font-extrabold text-[#242424] sm:text-3xl">
         My Orders
       </h1>
 
@@ -39,8 +39,8 @@ export const OrdersPage: React.FC = () => {
             onClick={() => setFilter(f)}
             className={`rounded-xl border px-4 py-2 text-xs font-bold ${
               filter === f
-                ? 'border-[#6A0DAD] bg-[#6A0DAD] text-white'
-                : 'border-[#E8E5EF] bg-white text-[#171322]'
+                ? 'border-[#3BA38B] bg-[#3BA38B] text-white'
+                : 'border-[#EBEBEB] bg-white text-[#242424]'
             }`}
           >
             {f}

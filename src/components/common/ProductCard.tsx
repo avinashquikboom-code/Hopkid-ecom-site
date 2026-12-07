@@ -13,7 +13,7 @@ export const ProductCard: React.FC<{ product: StoreProduct }> = ({ product }) =>
   const isFav = wishlist.includes(product.id);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8E5EF] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <Link
         to={`/product/${product.id}`}
         className="relative aspect-square overflow-hidden bg-[#F8F8FC]"
@@ -24,7 +24,7 @@ export const ProductCard: React.FC<{ product: StoreProduct }> = ({ product }) =>
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <span className="absolute bottom-2.5 left-2.5 rounded-md bg-[#EF4444] px-2 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
+        <span className="absolute bottom-2.5 left-2.5 rounded-md bg-[#DB1215] px-2 py-0.5 text-[10px] font-extrabold text-white shadow-2xs">
           {product.discountLabel}
         </span>
         <div className="absolute top-2.5 right-2.5">
@@ -43,7 +43,7 @@ export const ProductCard: React.FC<{ product: StoreProduct }> = ({ product }) =>
       <div className="flex flex-1 flex-col justify-between p-3 sm:p-3.5">
         <div>
           <Link to={`/product/${product.id}`}>
-            <h3 className="line-clamp-2 text-[13px] font-bold text-[#171322] leading-snug group-hover:text-[#6A0DAD] sm:text-sm">
+            <h3 className="line-clamp-2 text-[13px] font-bold text-[#242424] leading-snug group-hover:text-[#3BA38B] sm:text-sm">
               {product.name}
             </h3>
           </Link>

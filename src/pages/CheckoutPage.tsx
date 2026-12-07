@@ -81,17 +81,17 @@ export const CheckoutPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
-      <h1 className="mb-6 text-2xl font-extrabold text-[#171322] sm:text-3xl">
+      <h1 className="mb-6 text-2xl font-extrabold text-[#242424] sm:text-3xl">
         Secure Checkout
       </h1>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-8">
           {/* Address */}
-          <section className="rounded-2xl border border-[#E8E5EF] bg-white p-5">
+          <section className="rounded-2xl border border-[#EBEBEB] bg-white p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="flex items-center gap-2.5 text-base font-extrabold text-[#171322]">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0DAD] text-xs font-extrabold text-white">
+              <h2 className="flex items-center gap-2.5 text-base font-extrabold text-[#242424]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3BA38B] text-xs font-extrabold text-white">
                   1
                 </span>
                 Delivery Address
@@ -99,7 +99,7 @@ export const CheckoutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAddingAddress((p) => !p)}
-                className="text-xs font-bold text-[#6A0DAD] hover:underline"
+                className="text-xs font-bold text-[#3BA38B] hover:underline"
               >
                 {addingAddress ? 'Cancel' : '+ Add New Address'}
               </button>
@@ -108,38 +108,38 @@ export const CheckoutPage: React.FC = () => {
             {addingAddress && (
               <form
                 onSubmit={handleSaveAddress}
-                className="mb-4 grid gap-3 rounded-2xl bg-[#F4EAFE]/50 p-4 sm:grid-cols-2"
+                className="mb-4 grid gap-3 rounded-2xl bg-[#EBF7F4]/50 p-4 sm:grid-cols-2"
               >
                 <input
                   required
                   value={newLabel}
                   onChange={(e) => setNewLabel(e.target.value)}
                   placeholder="Label (e.g. Home, Office)"
-                  className="h-10 rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-semibold"
+                  className="h-10 rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-semibold"
                 />
                 <input
                   required
                   value={newPincode}
                   onChange={(e) => setNewPincode(e.target.value)}
                   placeholder="Pincode"
-                  className="h-10 rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-semibold"
+                  className="h-10 rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-semibold"
                 />
                 <input
                   required
                   value={newLine}
                   onChange={(e) => setNewLine(e.target.value)}
                   placeholder="Street / Flat / Building"
-                  className="h-10 rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-semibold sm:col-span-2"
+                  className="h-10 rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-semibold sm:col-span-2"
                 />
                 <input
                   value={newCity}
                   onChange={(e) => setNewCity(e.target.value)}
                   placeholder="City & State"
-                  className="h-10 rounded-xl border border-[#E8E5EF] bg-white px-3 text-xs font-semibold"
+                  className="h-10 rounded-xl border border-[#EBEBEB] bg-white px-3 text-xs font-semibold"
                 />
                 <button
                   type="submit"
-                  className="h-10 rounded-xl bg-[#6A0DAD] text-xs font-bold text-white"
+                  className="h-10 rounded-xl bg-[#3BA38B] text-xs font-bold text-white"
                 >
                   Save Address
                 </button>
@@ -156,17 +156,17 @@ export const CheckoutPage: React.FC = () => {
                     onClick={() => setSelectedAddressId(addr.id)}
                     className={`rounded-2xl border p-4 text-left transition-all ${
                       selected
-                        ? 'border-[#6A0DAD] bg-[#F4EAFE]/50'
-                        : 'border-[#E8E5EF] bg-white'
+                        ? 'border-[#3BA38B] bg-[#EBF7F4]/50'
+                        : 'border-[#EBEBEB] bg-white'
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <HopkidIcon name="mapPin" className="h-4 w-4 text-[#6A0DAD]" />
-                      <span className="text-sm font-extrabold text-[#171322]">
+                      <HopkidIcon name="mapPin" className="h-4 w-4 text-[#3BA38B]" />
+                      <span className="text-sm font-extrabold text-[#242424]">
                         {addr.label}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-[#6B7280]">
+                    <p className="mt-1.5 text-xs text-[#545454]">
                       {addr.line}, {addr.city} - {addr.pincode}
                     </p>
                   </button>
@@ -176,9 +176,9 @@ export const CheckoutPage: React.FC = () => {
           </section>
 
           {/* Delivery */}
-          <section className="rounded-2xl border border-[#E8E5EF] bg-white p-5">
-            <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-[#171322]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0DAD] text-xs font-extrabold text-white">
+          <section className="rounded-2xl border border-[#EBEBEB] bg-white p-5">
+            <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-[#242424]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3BA38B] text-xs font-extrabold text-white">
                 2
               </span>
               Delivery Options
@@ -189,15 +189,15 @@ export const CheckoutPage: React.FC = () => {
                 onClick={() => setDeliveryMethod('standard')}
                 className={`flex items-center justify-between rounded-2xl border p-4 text-left ${
                   deliveryMethod === 'standard'
-                    ? 'border-[#6A0DAD] bg-[#F4EAFE]/50'
-                    : 'border-[#E8E5EF]'
+                    ? 'border-[#3BA38B] bg-[#EBF7F4]/50'
+                    : 'border-[#EBEBEB]'
                 }`}
               >
                 <div>
-                  <p className="text-sm font-bold text-[#171322]">
+                  <p className="text-sm font-bold text-[#242424]">
                     Standard Delivery
                   </p>
-                  <p className="text-xs text-[#6B7280]">3–5 Business Days</p>
+                  <p className="text-xs text-[#545454]">3–5 Business Days</p>
                 </div>
                 <span className="text-xs font-extrabold text-[#22C55E]">FREE</span>
               </button>
@@ -206,25 +206,25 @@ export const CheckoutPage: React.FC = () => {
                 onClick={() => setDeliveryMethod('express')}
                 className={`flex items-center justify-between rounded-2xl border p-4 text-left ${
                   deliveryMethod === 'express'
-                    ? 'border-[#6A0DAD] bg-[#F4EAFE]/50'
-                    : 'border-[#E8E5EF]'
+                    ? 'border-[#3BA38B] bg-[#EBF7F4]/50'
+                    : 'border-[#EBEBEB]'
                 }`}
               >
                 <div>
-                  <p className="text-sm font-bold text-[#171322]">
+                  <p className="text-sm font-bold text-[#242424]">
                     Express Delivery
                   </p>
-                  <p className="text-xs text-[#6B7280]">1–2 Business Days</p>
+                  <p className="text-xs text-[#545454]">1–2 Business Days</p>
                 </div>
-                <span className="text-xs font-extrabold text-[#171322]">₹49</span>
+                <span className="text-xs font-extrabold text-[#242424]">₹49</span>
               </button>
             </div>
           </section>
 
           {/* Payment */}
-          <section className="rounded-2xl border border-[#E8E5EF] bg-white p-5">
-            <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-[#171322]">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#6A0DAD] text-xs font-extrabold text-white">
+          <section className="rounded-2xl border border-[#EBEBEB] bg-white p-5">
+            <h2 className="mb-3 flex items-center gap-2.5 text-base font-extrabold text-[#242424]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#3BA38B] text-xs font-extrabold text-white">
                 3
               </span>
               Payment Method
@@ -239,12 +239,12 @@ export const CheckoutPage: React.FC = () => {
                     onClick={() => setPaymentMethod(opt.id)}
                     className={`flex items-center gap-3 rounded-xl border p-3.5 text-left ${
                       selected
-                        ? 'border-[#6A0DAD] bg-[#F4EAFE]/50'
-                        : 'border-[#E8E5EF]'
+                        ? 'border-[#3BA38B] bg-[#EBF7F4]/50'
+                        : 'border-[#EBEBEB]'
                     }`}
                   >
-                    <HopkidIcon name={opt.icon} className="h-5 w-5 text-[#6A0DAD]" />
-                    <span className="text-xs font-bold text-[#171322]">
+                    <HopkidIcon name={opt.icon} className="h-5 w-5 text-[#3BA38B]" />
+                    <span className="text-xs font-bold text-[#242424]">
                       {opt.label}
                     </span>
                   </button>
@@ -256,30 +256,30 @@ export const CheckoutPage: React.FC = () => {
 
         {/* Summary */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-24 rounded-2xl border border-[#E8E5EF] bg-white p-5">
-            <h2 className="text-base font-extrabold text-[#171322]">
+          <div className="sticky top-24 rounded-2xl border border-[#EBEBEB] bg-white p-5">
+            <h2 className="text-base font-extrabold text-[#242424]">
               Order Summary
             </h2>
             <div className="mt-4 space-y-2.5 text-sm">
-              <div className="flex justify-between text-[#6B7280]">
+              <div className="flex justify-between text-[#545454]">
                 <span>Items ({cart.length})</span>
-                <span className="font-bold text-[#171322]">₹{itemTotal}</span>
+                <span className="font-bold text-[#242424]">₹{itemTotal}</span>
               </div>
               <div className="flex justify-between text-[#22C55E]">
                 <span>Discount</span>
                 <span className="font-bold">-₹{discountAmount}</span>
               </div>
-              <div className="flex justify-between text-[#6B7280]">
+              <div className="flex justify-between text-[#545454]">
                 <span>Shipping</span>
-                <span className="font-bold text-[#171322]">
+                <span className="font-bold text-[#242424]">
                   {deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`}
                 </span>
               </div>
-              <div className="flex justify-between text-[#6B7280]">
+              <div className="flex justify-between text-[#545454]">
                 <span>Taxes (incl.)</span>
-                <span className="font-bold text-[#171322]">₹{taxAmount}</span>
+                <span className="font-bold text-[#242424]">₹{taxAmount}</span>
               </div>
-              <div className="flex justify-between border-t border-[#E8E5EF] pt-3 text-base font-extrabold text-[#171322]">
+              <div className="flex justify-between border-t border-[#EBEBEB] pt-3 text-base font-extrabold text-[#242424]">
                 <span>Total Amount</span>
                 <span>₹{totalPayable}</span>
               </div>

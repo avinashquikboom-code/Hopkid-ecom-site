@@ -20,14 +20,14 @@ export interface StoreProduct {
 }
 
 export const CATEGORIES: StoreCategory[] = [
-  { id: 'boys', name: 'Boys Collection', bg: 'bg-[#E8F2FF]', icon: 'boys' },
-  { id: 'girls', name: 'Girls Collection', bg: 'bg-[#FCE7F3]', icon: 'girls' },
-  { id: 'baby', name: 'Baby & Newborn', bg: 'bg-[#F4EAFE]', icon: 'baby' },
-  { id: 'toys', name: 'Toys & Games', bg: 'bg-[#FFF3DF]', icon: 'toys' },
-  { id: 'ethnic', name: 'Ethnic Wear', bg: 'bg-[#EDE0FA]', icon: 'ethnic' },
+  { id: 'boys', name: 'Boys Collection', bg: 'bg-[#EBF7F4]', icon: 'boys' },
+  { id: 'girls', name: 'Girls Collection', bg: 'bg-[#FFE4D4]', icon: 'girls' },
+  { id: 'baby', name: 'Baby & Newborn', bg: 'bg-[#EBF7F4]', icon: 'baby' },
+  { id: 'toys', name: 'Toys & Games', bg: 'bg-[#F1F3CD]', icon: 'toys' },
+  { id: 'ethnic', name: 'Ethnic Wear', bg: 'bg-[#EBF7F4]', icon: 'ethnic' },
   { id: 'accessories', name: 'Accessories', bg: 'bg-[#E7F8EA]', icon: 'accessories' },
-  { id: 'footwear', name: 'Footwear', bg: 'bg-[#E8F2FF]', icon: 'footwear' },
-  { id: 'gear', name: 'Baby Gear', bg: 'bg-[#FCE7F3]', icon: 'gear' },
+  { id: 'footwear', name: 'Footwear', bg: 'bg-[#EBF7F4]', icon: 'footwear' },
+  { id: 'gear', name: 'Baby Gear', bg: 'bg-[#FFE4D4]', icon: 'gear' },
 ];
 
 export const PRODUCTS: StoreProduct[] = [
