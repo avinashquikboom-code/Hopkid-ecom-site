@@ -42,6 +42,9 @@ export interface StoreCoupon {
   maxDiscount: number;
   minOrderAmount: number;
   expiryDate: string;
+  isGiftCoupon?: boolean;
+  giftPublicId?: string;
+  fixedBenefitAmount?: number;
 }
 
 export interface CartItem {

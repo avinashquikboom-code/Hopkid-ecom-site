@@ -5,6 +5,8 @@ import {
   DEMO_ORDERS,
   DEMO_PRODUCTS,
   DEMO_PROFILE,
+  redeemHopKidGiftCoupon,
+  verifyHopKidGiftCoupon,
 } from '../services/storeService';
 import type {
   Address,
@@ -39,6 +41,10 @@ interface StoreContextValue {
   markViewed: (productId: string) => void;
   addSearchHistory: (term: string) => void;
   applyCouponCode: (code: string) => { ok: boolean; message: string };
+  applyHopKidGiftCoupon: (
+    codeOrToken: string,
+    guardianMobile?: string,
+  ) => Promise<{ ok: boolean; message: string }>;
   removeCoupon: () => void;
   addAddress: (address: Omit<Address, 'id'>) => void;
   placeOrder: (params: { address: string; paymentMethod: string; deliveryFee: number }) => CustomerOrder;
@@ -106,12 +112,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
   const cartCount = cart.reduce((sum, i) => sum + i.quantity, 0);
   const itemTotal = cart.reduce((sum, i) => sum + i.product.price * i.quantity, 0);
   const discountAmount = appliedCoupon
-    ? itemTotal >= appliedCoupon.minOrderAmount
-      ? Math.min(
-          appliedCoupon.maxDiscount,
-          Math.round((itemTotal * appliedCoupon.discountPercent) / 100)
-        )
-      : 0
+    ? appliedCoupon.isGiftCoupon
+      ? Math.min(appliedCoupon.fixedBenefitAmount ?? 1000, itemTotal)
+      : itemTotal >= appliedCoupon.minOrderAmount
+        ? Math.min(
+            appliedCoupon.maxDiscount,
+            Math.round((itemTotal * appliedCoupon.discountPercent) / 100)
+          )
+        : 0
     : 0;
   const shippingFee = itemTotal >= 999 || itemTotal === 0 ? 0 : 49;
   const taxAmount = Math.round((itemTotal - discountAmount) * 0.05);
@@ -207,6 +215,42 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     return { ok: true, message: `Coupon ${found.code} applied!` };
   };
 
+  const applyHopKidGiftCoupon = async (
+    codeOrToken: string,
+    guardianMobile?: string,
+  ): Promise<{ ok: boolean; message: string }> => {
+    const clean = codeOrToken.trim();
+    if (!clean) return { ok: false, message: 'Enter a HopKid gift coupon code.' };
+    try {
+      const isToken = /^[a-f0-9]{32,}$/i.test(clean);
+      const verified = await verifyHopKidGiftCoupon({
+        ...(isToken ? { token: clean } : { code: clean.toUpperCase() }),
+        guardianMobile: guardianMobile || profile.phone,
+      });
+      setAppliedCoupon({
+        code: verified.code,
+        title: verified.name || 'HopKid ₹1,000 Gift Coupon',
+        description: `Flat ₹${verified.benefitAmount} HopKid Reward`,
+        discountPercent: 0,
+        maxDiscount: verified.benefitAmount,
+        minOrderAmount: 0,
+        expiryDate: verified.expiryDate,
+        isGiftCoupon: true,
+        giftPublicId: verified.publicId,
+        fixedBenefitAmount: verified.benefitAmount,
+      });
+      return {
+        ok: true,
+        message: `HopKid Gift Coupon ${verified.code} applied (₹${verified.benefitAmount} off)!`,
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        message: err instanceof Error ? err.message : 'Unable to verify HopKid gift coupon.',
+      };
+    }
+  };
+
   const removeCoupon = () => setAppliedCoupon(null);
 
   const addAddress = (address: Omit<Address, 'id'>) => {
@@ -243,6 +287,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
       ],
     };
     setOrders((prev) => [newOrder, ...prev]);
+    if (appliedCoupon?.isGiftCoupon) {
+      void redeemHopKidGiftCoupon({
+        code: appliedCoupon.code,
+        orderId: id,
+        orderSubtotal: itemTotal,
+        orderConfirmed: true,
+      }).catch(() => {
+        // Sync queue/retry handles transient failures
+      });
+    }
     clearCart();
     return newOrder;
   };
@@ -329,6 +383,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
         markViewed,
         addSearchHistory,
         applyCouponCode,
+        applyHopKidGiftCoupon,
         removeCoupon,
         addAddress,
         placeOrder,

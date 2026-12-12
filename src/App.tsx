@@ -13,6 +13,7 @@ import { OrdersPage } from './pages/OrdersPage';
 import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { ProductListingPage } from './pages/ProductListingPage';
+import { RedeemCouponPage } from './pages/RedeemCouponPage';
 import { SearchPage } from './pages/SearchPage';
 import { WishlistPage } from './pages/WishlistPage';
 
@@ -33,6 +34,7 @@ export function App() {
           <Route path="/tracking/:orderId" element={<OrderTrackingPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/offers" element={<OffersPage />} />
+          <Route path="/redeem" element={<RedeemCouponPage />} />
           <Route path="/account" element={<AccountPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

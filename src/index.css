@@ -24,5 +24,115 @@
     color: var(--text-primary);
     margin: 0;
     padding: 0;
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes hopkidTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hopkidFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hopkid-ticker {
+  display: flex;
+  width: max-content;
+  animation: hopkidTicker 28s linear infinite;
+}
+
+.animate-hopkid-ticker:hover {
+  animation-play-state: paused;
+}
+
+.animate-hopkid-fade-up {
+  animation: hopkidFadeUp 0.55s ease-out both;
+}
+
+/* Scroll Reveal Animations */
+.scroll-reveal {
+  transition-property: opacity, transform;
+  will-change: opacity, transform;
+}
+
+.scroll-reveal--fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.scroll-reveal--fade-down {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+.scroll-reveal--fade-left {
+  opacity: 0;
+  transform: translateX(-50px);
+}
+.scroll-reveal--fade-right {
+  opacity: 0;
+  transform: translateX(50px);
+}
+.scroll-reveal--scale-up {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.scroll-reveal--fade-in {
+  opacity: 0;
+  transform: none;
+}
+
+.scroll-reveal--visible.scroll-reveal--fade-up,
+.scroll-reveal--visible.scroll-reveal--fade-down,
+.scroll-reveal--visible.scroll-reveal--fade-left,
+.scroll-reveal--visible.scroll-reveal--fade-right {
+  opacity: 1;
+  transform: translate(0);
+}
+.scroll-reveal--visible.scroll-reveal--scale-up {
+  opacity: 1;
+  transform: scale(1);
+}
+.scroll-reveal--visible.scroll-reveal--fade-in {
+  opacity: 1;
+}
+
+/* Parallax float for hero decorative elements */
+@keyframes hopkidFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-hopkid-float {
+  animation: hopkidFloat 4s ease-in-out infinite;
+}
+
+/* Smooth counter / number reveal */
+@keyframes hopkidCountUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hopkid-ticker,
+  .animate-hopkid-fade-up,
+  .animate-hopkid-float {
+    animation: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

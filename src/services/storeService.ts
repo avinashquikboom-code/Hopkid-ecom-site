@@ -446,3 +446,81 @@ export async function fetchStoreCoupons(): Promise<StoreCoupon[]> {
   }
   return DEMO_COUPONS;
 }
+
+const HOPKID_COUPON_API_BASE =
+  (import.meta.env.VITE_QUICKBOOM_API_URL as string | undefined) ||
+  API_BASE ||
+  'http://localhost:4000/api/v1';
+
+export interface VerifiedHopKidGiftCoupon {
+  valid: boolean;
+  publicId: string;
+  code: string;
+  name: string;
+  benefitAmount: number;
+  currency: string;
+  recipientName?: string;
+  expiryDate: string;
+  status: string;
+}
+
+export async function verifyHopKidGiftCoupon(payload: {
+  code?: string;
+  token?: string;
+  guardianMobile?: string;
+}): Promise<VerifiedHopKidGiftCoupon> {
+  const res = await fetch(`${HOPKID_COUPON_API_BASE}/hopkid/coupons/verify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(body?.message || 'Unable to verify HopKid gift coupon.');
+  }
+  return (body?.data || body) as VerifiedHopKidGiftCoupon;
+}
+
+export async function redeemHopKidGiftCoupon(payload: {
+  code: string;
+  orderId: string;
+  orderSubtotal: number;
+  orderConfirmed: boolean;
+}): Promise<{
+  redeemed: boolean;
+  publicId: string;
+  code: string;
+  orderId: string;
+  discountApplied: number;
+  redemptionRef: string;
+  status: string;
+}> {
+  const res = await fetch(`${HOPKID_COUPON_API_BASE}/hopkid/coupons/redeem/shopping`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(body?.message || 'Unable to redeem HopKid gift coupon.');
+  }
+  return body?.data || body;
+}
+
+export async function requestHopKidCashRewardFromSite(payload: {
+  code?: string;
+  token?: string;
+  guardianMobile: string;
+  notes?: string;
+}) {
+  const res = await fetch(`${HOPKID_COUPON_API_BASE}/hopkid/coupons/cash-reward/request`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(body?.message || 'Unable to submit cash reward request.');
+  }
+  return body?.data || body;
+}

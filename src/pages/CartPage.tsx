@@ -19,6 +19,7 @@ export const CartPage: React.FC = () => {
     updateCartQty,
     removeFromCart,
     applyCouponCode,
+    applyHopKidGiftCoupon,
     removeCoupon,
   } = useStore();
 
@@ -81,9 +82,15 @@ export const CartPage: React.FC = () => {
               />
               <button
                 type="button"
-                onClick={() => {
-                  const res = applyCouponCode(couponInput);
-                  setCouponMsg(res.message);
+                onClick={async () => {
+                  const trimmed = couponInput.trim().toUpperCase();
+                  if (trimmed.startsWith('HOPKID-') || /^[A-F0-9]{32,}$/i.test(trimmed)) {
+                    const res = await applyHopKidGiftCoupon(couponInput);
+                    setCouponMsg(res.message);
+                  } else {
+                    const res = applyCouponCode(couponInput);
+                    setCouponMsg(res.message);
+                  }
                 }}
                 className="rounded-xl bg-[#EBF7F4] px-4 text-xs font-bold text-[#3BA38B] hover:bg-[#3BA38B] hover:text-white"
               >
