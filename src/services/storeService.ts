@@ -421,28 +421,105 @@ export const DEMO_PROFILE: CustomerProfile = {
   phone: '+91 98765 43210',
 };
 
-const API_BASE = import.meta.env.VITE_API_URL as string | undefined;
+const API_BASE =
+  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ||
+  'http://localhost:4000/api/v1';
 
 export async function fetchStoreProducts(): Promise<StoreProduct[]> {
-  if (API_BASE) {
+  try {
     const res = await fetch(`${API_BASE}/products`);
-    if (res.ok) return (await res.json()) as StoreProduct[];
+    if (res.ok) {
+      const json = await res.json();
+      const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+      if (rows.length > 0) {
+        return rows.map((p: any) => {
+          const images = Array.isArray(p.images) && p.images.length ? p.images : ['/images/hero-kids.jpg'];
+          const price = Number(p.basePrice || p.variants?.[0]?.sellingPrice || 0);
+          const originalPrice = Number(p.mrp || p.variants?.[0]?.mrp || price);
+          const discountPercent = originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+          const stockCount = (p.variants || []).reduce(
+            (sum: number, v: any) =>
+              sum + (v.inventory || []).reduce((s: number, i: any) => s + Number(i.quantityOnHand || 0), 0),
+            0
+          );
+          return {
+            id: p.id,
+            sku: p.variants?.[0]?.sku || p.slug,
+            name: p.name,
+            brand: p.brand?.name || 'Hopkid',
+            category: p.category?.name || 'Kids',
+            ageGroup: p.variants?.[0]?.ageGroup || '2-10 Y',
+            price,
+            originalPrice,
+            discountPercent,
+            discountLabel: discountPercent > 0 ? `${discountPercent}% OFF` : '',
+            rating: 4.8,
+            reviewCount: 12,
+            images,
+            sizes: Array.from(new Set((p.variants || []).map((v: any) => v.size).filter(Boolean))) as string[],
+            colors: Array.from(new Set((p.variants || []).map((v: any) => v.color).filter(Boolean))).map((c: any) => ({
+              name: String(c),
+              hex: '#3BA38B',
+            })),
+            inStock: stockCount > 0 || (p.variants || []).length > 0,
+            isNewArrival: Boolean(p.isNewArrival),
+            isBestSeller: Boolean(p.isBestSeller),
+            description: p.description || '',
+            material: '100% Cotton',
+            features: Array.isArray(p.tags) ? p.tags : [],
+          };
+        });
+      }
+    }
+  } catch {
+    // fallback to demo if backend offline
   }
   return DEMO_PRODUCTS;
 }
 
 export async function fetchStoreCategories(): Promise<StoreCategory[]> {
-  if (API_BASE) {
+  try {
     const res = await fetch(`${API_BASE}/categories`);
-    if (res.ok) return (await res.json()) as StoreCategory[];
+    if (res.ok) {
+      const json = await res.json();
+      const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+      if (rows.length > 0) {
+        return rows.map((c: any) => ({
+          id: c.id,
+          name: c.name,
+          slug: c.slug,
+          bg: 'bg-[#EBF7F4]',
+          icon: 'boys' as const,
+          image: c.imageUrl || '/images/hero-kids.jpg',
+        }));
+      }
+    }
+  } catch {
+    // fallback to demo if backend offline
   }
   return DEMO_CATEGORIES;
 }
 
 export async function fetchStoreCoupons(): Promise<StoreCoupon[]> {
-  if (API_BASE) {
+  try {
     const res = await fetch(`${API_BASE}/coupons`);
-    if (res.ok) return (await res.json()) as StoreCoupon[];
+    if (res.ok) {
+      const json = await res.json();
+      const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+      if (rows.length > 0) {
+        return rows.map((o: any) => ({
+          code: o.code || o.name,
+          title: o.name,
+          description: `${o.type} · Min ₹${o.minOrderAmount || 0}`,
+          discountPercent: o.type === 'PERCENTAGE' ? Number(o.discountValue || 0) : 0,
+          maxDiscount: Number(o.maxDiscountAmount || o.discountValue || 0),
+          minOrderAmount: Number(o.minOrderAmount || 0),
+          expiryDate: o.endsAt ? new Date(o.endsAt).toLocaleDateString('en-IN') : '',
+        }));
+      }
+    }
+  } catch {
+    // fallback to demo if backend offline
   }
   return DEMO_COUPONS;
 }
