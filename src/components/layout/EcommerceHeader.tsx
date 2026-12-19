@@ -40,17 +40,11 @@ export const EcommerceHeader: React.FC = () => {
               </button>
 
               <Link to="/" className="flex items-center gap-2.5 group">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF7F4] text-[#3BA38B] transition-transform group-hover:scale-105 sm:h-10 sm:w-10">
-                  <HopkidIcon name="crown" className="h-5 w-5" />
-                </div>
-                <div className="leading-tight">
-                  <span className="text-xl font-extrabold tracking-tight text-[#3BA38B] sm:text-2xl">
-                    Hop<span className="text-[#057A70]">kid</span>
-                  </span>
-                  <span className="block text-[9px] font-bold uppercase tracking-widest text-[#545454] sm:text-[10px]">
-                    Kids Fashion Studio
-                  </span>
-                </div>
+                <img
+                  src="/hopkid-logo.png"
+                  alt="Hopkid"
+                  className="h-10 w-auto object-contain transition-transform group-hover:scale-105 sm:h-11"
+                />
               </Link>
             </div>
 

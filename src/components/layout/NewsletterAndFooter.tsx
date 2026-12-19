@@ -83,17 +83,7 @@ export const Footer: React.FC = () => (
         {/* Brand */}
         <div className="lg:col-span-4 space-y-3">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF7F4] text-[#3BA38B]">
-              <HopkidIcon name="crown" className="h-5 w-5" />
-            </div>
-            <div>
-              <span className="text-2xl font-extrabold tracking-tight text-[#3BA38B]">
-                Hop<span className="text-[#057A70]">kid</span>
-              </span>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#545454]">
-                Every Moment is a Celebration
-              </p>
-            </div>
+            <img src="/hopkid-logo.png" alt="Hopkid" className="h-11 w-auto object-contain" />
           </Link>
           <p className="max-w-xs text-xs font-semibold leading-relaxed text-[#545454]">
             Thoughtfully crafted kids fashion in 100% organic cotton and festive silhouettes for boys, girls, and little ones.
