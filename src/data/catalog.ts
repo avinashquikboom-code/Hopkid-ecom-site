@@ -20,13 +20,13 @@ export interface StoreProduct {
 }
 
 export const CATEGORIES: StoreCategory[] = [
-  { id: 'boys', name: 'Boys Collection', bg: 'bg-[#EBF7F4]', icon: 'boys' },
+  { id: 'boys', name: 'Boys Collection', bg: 'bg-mint', icon: 'boys' },
   { id: 'girls', name: 'Girls Collection', bg: 'bg-[#FFE4D4]', icon: 'girls' },
-  { id: 'baby', name: 'Baby & Newborn', bg: 'bg-[#EBF7F4]', icon: 'baby' },
+  { id: 'baby', name: 'Baby & Newborn', bg: 'bg-mint', icon: 'baby' },
   { id: 'toys', name: 'Toys & Games', bg: 'bg-[#F1F3CD]', icon: 'toys' },
-  { id: 'ethnic', name: 'Ethnic Wear', bg: 'bg-[#EBF7F4]', icon: 'ethnic' },
+  { id: 'ethnic', name: 'Ethnic Wear', bg: 'bg-mint', icon: 'ethnic' },
   { id: 'accessories', name: 'Accessories', bg: 'bg-[#E7F8EA]', icon: 'accessories' },
-  { id: 'footwear', name: 'Footwear', bg: 'bg-[#EBF7F4]', icon: 'footwear' },
+  { id: 'footwear', name: 'Footwear', bg: 'bg-mint', icon: 'footwear' },
   { id: 'gear', name: 'Baby Gear', bg: 'bg-[#FFE4D4]', icon: 'gear' },
 ];
 

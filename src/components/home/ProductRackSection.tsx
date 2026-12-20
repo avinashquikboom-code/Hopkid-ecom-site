@@ -58,10 +58,10 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
     <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16">
       <ScrollReveal animation="fade-up" className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3BA38B]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
             The Hopkid Store
           </span>
-          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-4xl">
+          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Every Little Favourite, In One Place.
           </h2>
         </div>
@@ -70,7 +70,7 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
           <select
             value={ageFilter}
             onChange={(e) => setAgeFilter(e.target.value)}
-            className="rounded-full border border-[#EBEBEB] bg-white px-3.5 py-2 font-bold text-[#242424]"
+            className="rounded-full border border-line bg-white px-3.5 py-2 font-bold text-ink"
           >
             <option value="">All Ages</option>
             <option value="1–2">1–2 Years</option>
@@ -82,7 +82,7 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
           <select
             value={maxPrice}
             onChange={(e) => setMaxPrice(Number(e.target.value))}
-            className="rounded-full border border-[#EBEBEB] bg-white px-3.5 py-2 font-bold text-[#242424]"
+            className="rounded-full border border-line bg-white px-3.5 py-2 font-bold text-ink"
           >
             <option value={5000}>Any Price</option>
             <option value={600}>Under ₹600</option>
@@ -93,7 +93,7 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="rounded-full border border-[#EBEBEB] bg-white px-3.5 py-2 font-bold text-[#242424]"
+            className="rounded-full border border-line bg-white px-3.5 py-2 font-bold text-ink"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -112,8 +112,8 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
             onClick={() => setSelectedChip(chip)}
             className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-extrabold transition-all cursor-pointer ${
               selectedChip === chip
-                ? 'bg-[#3BA38B] text-white shadow-xs'
-                : 'border border-[#EBEBEB] bg-white text-[#545454] hover:border-[#3BA38B] hover:text-[#057A70]'
+                ? 'bg-brand text-white shadow-xs'
+                : 'border border-line bg-white text-ink-muted hover:border-brand hover:text-brand-dark'
             }`}
           >
             {chip}
@@ -123,8 +123,8 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
 
       {/* Product Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-[#EBEBEB] bg-white py-14 text-center">
-          <p className="text-base font-extrabold text-[#242424]">No styles match your current filters.</p>
+        <div className="rounded-3xl border border-line bg-white py-14 text-center">
+          <p className="text-base font-extrabold text-ink">No styles match your current filters.</p>
           <button
             type="button"
             onClick={() => {
@@ -132,7 +132,7 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
               setAgeFilter('');
               setMaxPrice(5000);
             }}
-            className="mt-3 rounded-full bg-[#3BA38B] px-5 py-2 text-xs font-extrabold text-white"
+            className="mt-3 rounded-full bg-brand px-5 py-2 text-xs font-extrabold text-white"
           >
             Reset Filters
           </button>
@@ -146,9 +146,9 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
             return (
               <div
                 key={p.id}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#EBEBEB] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#F8F8F8]">
+                <div className="relative aspect-[4/5] overflow-hidden bg-surface">
                   <img
                     src={p.images[0]}
                     alt={p.name}
@@ -168,10 +168,10 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
                     <span
                       className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
                         badge === 'Sale'
-                          ? 'bg-[#A7144C] text-white'
+                          ? 'bg-berry text-white'
                           : badge === 'Bestseller'
-                          ? 'bg-[#FABF14] text-[#242424]'
-                          : 'bg-[#3BA38B] text-white'
+                          ? 'bg-sunshine text-ink'
+                          : 'bg-brand text-white'
                       }`}
                     >
                       {badge}
@@ -184,21 +184,21 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
                     aria-label="Toggle wishlist"
                     className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-xs transition-transform hover:scale-110"
                   >
-                    <HopkidIcon name="heart" active={wished} className={`h-4 w-4 ${wished ? 'text-[#A7144C]' : 'text-[#242424]'}`} />
+                    <HopkidIcon name="heart" active={wished} className={`h-4 w-4 ${wished ? 'text-berry' : 'text-ink'}`} />
                   </button>
 
                   <div className="absolute inset-x-3 bottom-3 flex gap-2 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
                     <button
                       type="button"
                       onClick={() => onQuickView(p)}
-                      className="flex-1 rounded-full bg-white/95 py-2 text-[11px] font-extrabold text-[#242424] shadow-md hover:bg-[#EBF7F4]"
+                      className="flex-1 rounded-full bg-white/95 py-2 text-[11px] font-extrabold text-ink shadow-md hover:bg-mint"
                     >
                       Quick View
                     </button>
                     <button
                       type="button"
                       onClick={() => addToCart(p, p.sizes[0], p.colors[0]?.name, 1)}
-                      className="flex-1 rounded-full bg-[#3BA38B] py-2 text-[11px] font-extrabold text-white shadow-md hover:bg-[#057A70]"
+                      className="flex-1 rounded-full bg-brand py-2 text-[11px] font-extrabold text-white shadow-md hover:bg-brand-dark"
                     >
                       Quick Add
                     </button>
@@ -207,10 +207,10 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
 
                 <div className="flex flex-1 flex-col justify-between p-4">
                   <div>
-                    <p className="text-[11px] font-bold text-[#545454]">{p.brand}</p>
+                    <p className="text-[11px] font-bold text-ink-muted">{p.brand}</p>
                     <Link
                       to={`/product/${p.id}`}
-                      className="mt-0.5 block text-sm font-extrabold text-[#242424] line-clamp-1 hover:text-[#3BA38B]"
+                      className="mt-0.5 block text-sm font-extrabold text-ink line-clamp-1 hover:text-brand"
                     >
                       {p.name}
                     </Link>
@@ -223,19 +223,19 @@ export const ProductRackSection: React.FC<{ onQuickView: (p: StoreProduct) => vo
                           style={{ backgroundColor: c.hex }}
                         />
                       ))}
-                      <span className="ml-1 text-[10px] font-bold text-[#545454]">
+                      <span className="ml-1 text-[10px] font-bold text-ink-muted">
                         {p.sizes.slice(0, 3).join(' · ')}
                       </span>
                     </div>
                   </div>
 
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="text-base font-extrabold text-[#057A70]">₹{p.price}</span>
+                    <span className="text-base font-extrabold text-brand-dark">₹{p.price}</span>
                     {p.originalPrice > p.price && (
-                      <span className="text-xs line-through text-[#545454]">₹{p.originalPrice}</span>
+                      <span className="text-xs line-through text-ink-muted">₹{p.originalPrice}</span>
                     )}
                     {p.discountPercent > 0 && (
-                      <span className="text-[11px] font-extrabold text-[#A7144C]">
+                      <span className="text-[11px] font-extrabold text-berry">
                         ({p.discountPercent}% OFF)
                       </span>
                     )}

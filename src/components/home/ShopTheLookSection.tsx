@@ -39,16 +39,16 @@ export const ShopTheLookSection: React.FC = () => {
   };
 
   return (
-    <section className="bg-white py-12 lg:py-16 border-y border-[#EBEBEB]">
+    <section className="bg-white py-12 lg:py-16 border-y border-line">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
         <ScrollReveal animation="fade-up" className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3BA38B]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
             Shop The Look
           </span>
-          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-4xl">
+          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             One Look. Every Little Detail.
           </h2>
-          <p className="mt-2 text-xs font-semibold text-[#545454] sm:text-sm">
+          <p className="mt-2 text-xs font-semibold text-ink-muted sm:text-sm">
             Swipe through curated outfits and add individual pieces or the complete look in one tap.
           </p>
         </ScrollReveal>
@@ -67,7 +67,7 @@ export const ShopTheLookSection: React.FC = () => {
               </button>
 
               {/* Center Sharp Card */}
-              <div className="relative w-full max-w-sm h-[420px] overflow-hidden rounded-3xl border-2 border-[#3BA38B]/30 shadow-2xl">
+              <div className="relative w-full max-w-sm h-[420px] overflow-hidden rounded-3xl border-2 border-brand/30 shadow-2xl">
                 <img
                   src={currentLook.image}
                   alt={currentLook.title}
@@ -78,7 +78,7 @@ export const ShopTheLookSection: React.FC = () => {
                   style={{ background: 'linear-gradient(180deg, transparent 50%, rgba(23,19,34,0.8) 100%)' }}
                 />
                 <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                  <span className="rounded-full bg-[#FABF14] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#242424]">
+                  <span className="rounded-full bg-sunshine px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-ink">
                     Look {activeIdx + 1} of {LOOKS.length}
                   </span>
                   <h3 className="mt-2 text-xl font-extrabold">{currentLook.title}</h3>
@@ -90,7 +90,7 @@ export const ShopTheLookSection: React.FC = () => {
                   type="button"
                   onClick={() => setActiveIdx(prevIdx)}
                   aria-label="Previous look"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#242424] shadow-md hover:bg-[#3BA38B] hover:text-white"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-md hover:bg-brand hover:text-white"
                 >
                   <HopkidIcon name="chevronLeft" className="h-5 w-5" />
                 </button>
@@ -98,7 +98,7 @@ export const ShopTheLookSection: React.FC = () => {
                   type="button"
                   onClick={() => setActiveIdx(nextIdx)}
                   aria-label="Next look"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#242424] shadow-md hover:bg-[#3BA38B] hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-md hover:bg-brand hover:text-white"
                 >
                   <HopkidIcon name="chevronRight" className="h-5 w-5" />
                 </button>
@@ -116,13 +116,13 @@ export const ShopTheLookSection: React.FC = () => {
           </div>
 
           {/* Complete This Look Panel */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#EBEBEB] bg-[#F7F7F7] p-5 sm:p-6">
-            <div className="flex items-center justify-between border-b border-[#EBEBEB] pb-3">
+          <div className="lg:col-span-5 rounded-3xl border border-line bg-surface p-5 sm:p-6">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div>
-                <h3 className="text-base font-extrabold text-[#242424]">Complete This Look</h3>
-                <p className="text-xs font-semibold text-[#545454]">{currentLook.title}</p>
+                <h3 className="text-base font-extrabold text-ink">Complete This Look</h3>
+                <p className="text-xs font-semibold text-ink-muted">{currentLook.title}</p>
               </div>
-              <span className="rounded-full bg-[#EBF7F4] px-3 py-1 text-xs font-extrabold text-[#057A70]">
+              <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-brand-dark">
                 {lookProducts.length} Pieces
               </span>
             </div>
@@ -133,22 +133,22 @@ export const ShopTheLookSection: React.FC = () => {
                 return (
                   <div
                     key={p.id}
-                    className="flex items-center gap-3 rounded-2xl border border-[#EBEBEB] bg-white p-3 transition-shadow hover:shadow-sm"
+                    className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 transition-shadow hover:shadow-sm"
                   >
-                    <Link to={`/product/${p.id}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#F8F8F8]">
+                    <Link to={`/product/${p.id}`} className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-surface">
                       <img src={p.images[0]} alt={p.name} className="h-full w-full object-cover" />
                     </Link>
                     <div className="min-w-0 flex-1">
-                      <Link to={`/product/${p.id}`} className="block truncate text-xs font-extrabold text-[#242424] hover:text-[#3BA38B]">
+                      <Link to={`/product/${p.id}`} className="block truncate text-xs font-extrabold text-ink hover:text-brand">
                         {p.name}
                       </Link>
                       <div className="mt-1 flex items-center gap-2">
-                        <span className="text-sm font-extrabold text-[#057A70]">₹{p.price}</span>
+                        <span className="text-sm font-extrabold text-brand-dark">₹{p.price}</span>
                         {p.originalPrice > p.price && (
-                          <span className="text-[11px] line-through text-[#545454]">₹{p.originalPrice}</span>
+                          <span className="text-[11px] line-through text-ink-muted">₹{p.originalPrice}</span>
                         )}
                         {p.discountPercent > 0 && (
-                          <span className="rounded bg-[#FFE4D4] px-1.5 py-0.5 text-[10px] font-extrabold text-[#A7144C]">
+                          <span className="rounded bg-[#FFE4D4] px-1.5 py-0.5 text-[10px] font-extrabold text-berry">
                             {p.discountPercent}% OFF
                           </span>
                         )}
@@ -159,14 +159,14 @@ export const ShopTheLookSection: React.FC = () => {
                         type="button"
                         onClick={() => toggleWishlist(p.id)}
                         aria-label="Toggle wishlist"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EBEBEB] hover:bg-[#EBF7F4]"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-line hover:bg-mint"
                       >
-                        <HopkidIcon name="heart" active={wished} className={`h-4 w-4 ${wished ? 'text-[#A7144C]' : 'text-[#545454]'}`} />
+                        <HopkidIcon name="heart" active={wished} className={`h-4 w-4 ${wished ? 'text-berry' : 'text-ink-muted'}`} />
                       </button>
                       <button
                         type="button"
                         onClick={() => addToCart(p, p.sizes[0], p.colors[0]?.name, 1)}
-                        className="rounded-full bg-[#3BA38B] px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-[#057A70]"
+                        className="rounded-full bg-brand px-3 py-1.5 text-[11px] font-extrabold text-white hover:bg-brand-dark"
                       >
                         Add
                       </button>
@@ -176,10 +176,10 @@ export const ShopTheLookSection: React.FC = () => {
               })}
             </div>
 
-            <div className="mt-5 rounded-2xl bg-white p-4 border border-[#EBEBEB]">
-              <div className="flex items-center justify-between text-xs font-semibold text-[#545454]">
+            <div className="mt-5 rounded-2xl bg-white p-4 border border-line">
+              <div className="flex items-center justify-between text-xs font-semibold text-ink-muted">
                 <span>Complete Outfit Price</span>
-                <span className="text-lg font-extrabold text-[#242424]">₹{totalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-lg font-extrabold text-ink">₹{totalPrice.toLocaleString('en-IN')}</span>
               </div>
               {totalSavings > 0 && (
                 <p className="mt-0.5 text-right text-[11px] font-extrabold text-[#22C55E]">
@@ -189,7 +189,7 @@ export const ShopTheLookSection: React.FC = () => {
               <button
                 type="button"
                 onClick={handleAddCompleteLook}
-                className="mt-3 w-full rounded-full bg-[#3BA38B] py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm hover:bg-[#057A70] transition-colors cursor-pointer"
+                className="mt-3 w-full rounded-full bg-brand py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm hover:bg-brand-dark transition-colors cursor-pointer"
               >
                 Add Complete Look to Cart
               </button>

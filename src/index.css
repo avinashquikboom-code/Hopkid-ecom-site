@@ -1,30 +1,17 @@
 @import "tailwindcss";
-@import "./styles/brand-tokens.css";
-@import "./styles/hopkid-typography.css";
+@import "./design-system/index.css";
 
 @theme {
   --font-sans: 'Inter', sans-serif;
   --font-brand: 'Fredoka', sans-serif;
   --font-body: 'Inter', sans-serif;
-  --color-brand-primary: #3BA38B;
-  --color-brand-secondary: #057A70;
-  --color-brand-accent: #FABF14;
-  --color-brand-berry: #A7144C;
-  --color-bg-light: #F7F7F7;
-  --color-mint-light: #EBF7F4;
-  --color-peach-pastel: #FFE4D4;
-  --color-lemon-pastel: #F1F3CD;
-  --color-periwinkle-pastel: #CECAF5;
-  --color-text-primary: #242424;
-  --color-text-secondary: #545454;
-  --color-border-light: #EBEBEB;
 }
 
 @layer base {
   html, body {
     font-family: var(--font-body);
-    background-color: var(--background-primary);
-    color: var(--text-primary);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
     margin: 0;
     padding: 0;
     scroll-behavior: smooth;

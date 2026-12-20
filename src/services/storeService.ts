@@ -1,5 +1,6 @@
 import type {
   Address,
+  CartItem,
   CustomerOrder,
   CustomerProfile,
   StoreCategory,
@@ -12,7 +13,7 @@ export const DEMO_CATEGORIES: StoreCategory[] = [
     id: 'boys',
     name: 'Boys',
     slug: 'boys',
-    bg: 'bg-[#EBF7F4]',
+    bg: 'bg-mint',
     icon: 'boys',
     image: '/images/dino-tshirt.jpg',
   },
@@ -28,7 +29,7 @@ export const DEMO_CATEGORIES: StoreCategory[] = [
     id: 'baby',
     name: 'Baby & Newborn',
     slug: 'baby',
-    bg: 'bg-[#EBF7F4]',
+    bg: 'bg-mint',
     icon: 'baby',
     image: '/images/purple-hoodie.jpg',
   },
@@ -44,7 +45,7 @@ export const DEMO_CATEGORIES: StoreCategory[] = [
     id: 'ethnic',
     name: 'Ethnic Wear',
     slug: 'ethnic',
-    bg: 'bg-[#D7EFE9]',
+    bg: 'bg-mint-strong',
     icon: 'ethnic',
     image: '/images/offers-clothes.jpg',
   },
@@ -60,7 +61,7 @@ export const DEMO_CATEGORIES: StoreCategory[] = [
     id: 'footwear',
     name: 'Footwear',
     slug: 'footwear',
-    bg: 'bg-[#EBF7F4]',
+    bg: 'bg-mint',
     icon: 'footwear',
     image: '/images/dino-tshirt.jpg',
   },
@@ -421,102 +422,518 @@ export const DEMO_PROFILE: CustomerProfile = {
   phone: '+91 98765 43210',
 };
 
-const API_BASE =
-  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ||
-  'http://localhost:4000/api/v1';
+import { API_BASE, apiRequest, resolveMediaUrl } from './apiClient';
 
-export async function fetchStoreProducts(): Promise<StoreProduct[]> {
+function mapStorefrontProduct(p: any): StoreProduct {
+  const rawImages = Array.isArray(p.images) && p.images.length ? p.images : ['/images/hero-kids.jpg'];
+  const images = rawImages.map((img: string) => resolveMediaUrl(img));
+  const price = Number(p.basePrice || p.variants?.[0]?.sellingPrice || 0);
+  const originalPrice = Number(p.mrp || p.variants?.[0]?.mrp || price);
+  const discountPercent = originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+  const stockCount =
+    typeof p.stockCount === 'number'
+      ? p.stockCount
+      : (p.variants || []).reduce(
+          (sum: number, v: any) =>
+            sum +
+            (typeof v.stockQty === 'number'
+              ? v.stockQty
+              : (v.inventory || []).reduce((s: number, i: any) => s + Number(i.quantityOnHand || 0), 0)),
+          0
+        );
+  const sizes = Array.from(new Set((p.variants || []).map((v: any) => v.size).filter(Boolean))) as string[];
+  const colors = Array.from(new Set((p.variants || []).map((v: any) => v.color).filter(Boolean))).map((c: any) => ({
+    name: String(c),
+    hex: '#3BA38B',
+  }));
+  return {
+    id: p.id,
+    sku: p.variants?.[0]?.sku || p.slug || p.id,
+    name: p.name,
+    brand: p.brand?.name || 'Hopkid',
+    category: p.category?.slug || p.category?.name || 'Kids',
+    ageGroup: p.variants?.[0]?.ageGroup || '2-10 Y',
+    price,
+    originalPrice,
+    discountPercent,
+    discountLabel: discountPercent > 0 ? `${discountPercent}% OFF` : '',
+    rating: Number(p.averageRating || 4.8),
+    reviewCount: Number(p.approvedReviewCount || 0),
+    images,
+    sizes: sizes.length > 0 ? sizes : ['Standard'],
+    colors: colors.length > 0 ? colors : [{ name: 'Default', hex: '#3BA38B' }],
+    inStock: p.inStock !== undefined ? Boolean(p.inStock) : stockCount > 0 || (p.variants || []).length > 0,
+    isTrending: Boolean(p.isFeatured),
+    isNewArrival: Boolean(p.isNewArrival),
+    isBestSeller: Boolean(p.isBestSeller),
+    description: p.description || p.shortDescription || '',
+    material: '100% Cotton',
+    features: Array.isArray(p.tags) ? p.tags : [],
+    defaultVariantId: p.variants?.[0]?.id,
+    variants: (p.variants || []).map((v: any) => ({
+      id: v.id,
+      sku: v.sku,
+      size: v.size,
+      color: v.color,
+      sellingPrice: Number(v.sellingPrice || price),
+      mrp: Number(v.mrp || originalPrice),
+    })),
+  };
+}
+
+export interface StoreProductQuery {
+  page?: number;
+  limit?: number;
+  search?: string;
+  category?: string;
+  categoryId?: string;
+  brandId?: string;
+  sortBy?: string;
+  sortOrder?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  availability?: string;
+  featured?: boolean;
+  bestSeller?: boolean;
+  newArrival?: boolean;
+}
+
+export async function fetchStoreProductsPaginated(params: StoreProductQuery = {}): Promise<{
+  items: StoreProduct[];
+  meta: { total: number; page: number; limit: number; totalPages: number };
+}> {
   try {
-    const res = await fetch(`${API_BASE}/products`);
-    if (res.ok) {
-      const json = await res.json();
-      const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
-      if (rows.length > 0) {
-        return rows.map((p: any) => {
-          const images = Array.isArray(p.images) && p.images.length ? p.images : ['/images/hero-kids.jpg'];
-          const price = Number(p.basePrice || p.variants?.[0]?.sellingPrice || 0);
-          const originalPrice = Number(p.mrp || p.variants?.[0]?.mrp || price);
-          const discountPercent = originalPrice > price ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
-          const stockCount = (p.variants || []).reduce(
-            (sum: number, v: any) =>
-              sum + (v.inventory || []).reduce((s: number, i: any) => s + Number(i.quantityOnHand || 0), 0),
-            0
-          );
-          return {
-            id: p.id,
-            sku: p.variants?.[0]?.sku || p.slug,
-            name: p.name,
-            brand: p.brand?.name || 'Hopkid',
-            category: p.category?.name || 'Kids',
-            ageGroup: p.variants?.[0]?.ageGroup || '2-10 Y',
-            price,
-            originalPrice,
-            discountPercent,
-            discountLabel: discountPercent > 0 ? `${discountPercent}% OFF` : '',
-            rating: 4.8,
-            reviewCount: 12,
-            images,
-            sizes: Array.from(new Set((p.variants || []).map((v: any) => v.size).filter(Boolean))) as string[],
-            colors: Array.from(new Set((p.variants || []).map((v: any) => v.color).filter(Boolean))).map((c: any) => ({
-              name: String(c),
-              hex: '#3BA38B',
-            })),
-            inStock: stockCount > 0 || (p.variants || []).length > 0,
-            isNewArrival: Boolean(p.isNewArrival),
-            isBestSeller: Boolean(p.isBestSeller),
-            description: p.description || '',
-            material: '100% Cotton',
-            features: Array.isArray(p.tags) ? p.tags : [],
-          };
-        });
-      }
-    }
+    const sp = new URLSearchParams();
+    if (params.page) sp.set('page', String(params.page));
+    if (params.limit) sp.set('limit', String(params.limit));
+    if (params.search) sp.set('search', params.search);
+    if (params.categoryId || params.category) sp.set('categoryId', String(params.categoryId || params.category));
+    if (params.brandId) sp.set('brandId', params.brandId);
+    if (params.sortBy) sp.set('sortBy', params.sortBy);
+    if (params.sortOrder) sp.set('sortOrder', params.sortOrder);
+    if (params.minPrice !== undefined) sp.set('minPrice', String(params.minPrice));
+    if (params.maxPrice !== undefined) sp.set('maxPrice', String(params.maxPrice));
+    if (params.availability) sp.set('availability', params.availability);
+    if (params.featured) sp.set('featured', 'true');
+    if (params.bestSeller) sp.set('bestSeller', 'true');
+    if (params.newArrival) sp.set('newArrival', 'true');
+    const qs = sp.toString() ? `?${sp.toString()}` : '';
+    const json = await apiRequest<any>(`/storefront/products${qs}`);
+    const rows = Array.isArray(json?.data) ? json.data : [];
+    const meta = json?.meta || { total: rows.length, page: params.page || 1, limit: params.limit || 20, totalPages: 1 };
+    return {
+      items: rows.map(mapStorefrontProduct),
+      meta,
+    };
   } catch {
-    // fallback to demo if backend offline
+    return {
+      items: DEMO_PRODUCTS,
+      meta: { total: DEMO_PRODUCTS.length, page: 1, limit: 20, totalPages: 1 },
+    };
   }
-  return DEMO_PRODUCTS;
+}
+
+export async function fetchStoreProducts(params: StoreProductQuery = {}): Promise<StoreProduct[]> {
+  const res = await fetchStoreProductsPaginated(params);
+  return res.items;
+}
+
+export async function fetchStoreProductBySlug(idOrSlug: string): Promise<{
+  product: StoreProduct;
+  relatedProducts: StoreProduct[];
+}> {
+  const json = await apiRequest<any>(`/storefront/products/${encodeURIComponent(idOrSlug)}`);
+  const raw = json?.data;
+  return {
+    product: mapStorefrontProduct(raw),
+    relatedProducts: Array.isArray(raw?.relatedProducts)
+      ? raw.relatedProducts.map(mapStorefrontProduct)
+      : [],
+  };
+}
+
+export interface StoreBrand {
+  id: string;
+  name: string;
+  slug: string;
+  logoUrl?: string;
+  bannerUrl?: string;
+  description?: string;
+  isFeatured?: boolean;
+  productCount?: number;
+}
+
+export async function fetchStoreBrands(): Promise<StoreBrand[]> {
+  try {
+    const json = await apiRequest<any>('/storefront/brands');
+    const rows = Array.isArray(json?.data) ? json.data : [];
+    return rows.map((b: any) => ({
+      id: b.id,
+      name: b.name,
+      slug: b.slug,
+      logoUrl: b.logoUrl ? resolveMediaUrl(b.logoUrl) : undefined,
+      bannerUrl: b.bannerUrl ? resolveMediaUrl(b.bannerUrl) : undefined,
+      description: b.description,
+      isFeatured: Boolean(b.isFeatured),
+      productCount: Number(b.productCount || 0),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchStorefrontHome() {
+  const json = await apiRequest<any>('/storefront/home');
+  const d = json?.data || {};
+  return {
+    categories: (d.categories || []).map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      bg: 'bg-[#EBF7F4]',
+      icon: 'boys' as const,
+      image: c.imageUrl ? resolveMediaUrl(c.imageUrl) : undefined,
+    })),
+    brands: (d.brands || []).map((b: any) => ({
+      ...b,
+      logoUrl: b.logoUrl ? resolveMediaUrl(b.logoUrl) : undefined,
+    })),
+    featuredProducts: (d.featuredProducts || []).map(mapStorefrontProduct),
+    newArrivals: (d.newArrivals || []).map(mapStorefrontProduct),
+    bestSellers: (d.bestSellers || []).map(mapStorefrontProduct),
+  };
+}
+
+export async function fetchStorefrontBanners(placement?: string) {
+  try {
+    const qs = placement ? `?channel=WEBSITE&placement=${encodeURIComponent(placement)}` : '?channel=WEBSITE';
+    const json = await apiRequest<any>(`/storefront/banners${qs}`);
+    return (json?.data || []).map((b: any) => ({
+      ...b,
+      resolvedImageUrl: resolveMediaUrl(b.resolvedImageUrl || b.desktopImageUrl || b.imageUrl),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchActiveCampaigns() {
+  try {
+    const json = await apiRequest<any>('/marketing/campaigns/active?platform=WEBSITE');
+    return json?.data || [];
+  } catch {
+    return [];
+  }
+}
+
+export async function validateStoreCoupon(payload: {
+  code: string;
+  cartSubtotal: number;
+  cartItems: Array<{ productId: string; quantity: number; unitPrice: number; lineSubtotal: number }>;
+}) {
+  const json = await apiRequest<any>('/ecommerce/coupons/validate', {
+    method: 'POST',
+    body: JSON.stringify({ ...payload, channel: 'ECOM_WEB' }),
+  });
+  return json?.data;
+}
+
+export async function loginWebCustomer(identifier: string, password: string) {
+  const json = await apiRequest<any>('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ identifier, password, deviceName: 'Hopkid Web Storefront' }),
+  });
+  return json?.data;
+}
+
+export async function registerWebCustomer(payload: {
+  fullName: string;
+  email: string;
+  phone?: string;
+  password: string;
+}) {
+  const json = await apiRequest<any>('/auth/register', {
+    method: 'POST',
+    body: JSON.stringify({ ...payload, deviceName: 'Hopkid Web Storefront' }),
+  });
+  return json?.data;
+}
+
+export async function fetchMyProfile(): Promise<CustomerProfile & { id?: string; loyaltyPoints?: number; profileImage?: string | null; dateOfBirth?: string | null }> {
+  const json = await apiRequest<any>('/customers/profile');
+  const p = json?.data;
+  return {
+    id: p?.id,
+    name: p?.fullName || 'Customer',
+    email: p?.email || '',
+    phone: p?.phone || '',
+    loyaltyPoints: Number(p?.loyaltyPoints || 0),
+    profileImage: p?.profileImage || null,
+    dateOfBirth: p?.dateOfBirth || null,
+  };
+}
+
+export async function updateMyProfile(payload: {
+  fullName?: string;
+  email?: string;
+  phone?: string;
+  profileImage?: string | null;
+  dateOfBirth?: string | null;
+}) {
+  const json = await apiRequest<any>('/customers/profile', {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+  return json?.data;
+}
+
+export async function fetchMyLoyalty(): Promise<{ loyaltyPoints: number; transactions: any[] }> {
+  const json = await apiRequest<any>('/customers/me/loyalty');
+  return json?.data || { loyaltyPoints: 0, transactions: [] };
+}
+
+export async function updateMyAddress(id: string, address: Partial<Omit<Address, 'id'>>): Promise<Address> {
+  const json = await apiRequest<any>(`/customers/me/addresses/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      ...(address.label !== undefined ? { label: address.label } : {}),
+      ...(address.name !== undefined ? { recipientName: address.name } : {}),
+      ...(address.phone !== undefined ? { phone: address.phone } : {}),
+      ...(address.line !== undefined ? { line1: address.line } : {}),
+      ...(address.city !== undefined ? { city: address.city } : {}),
+      ...(address.pincode !== undefined ? { postalCode: address.pincode } : {}),
+      ...(address.isDefault !== undefined ? { isDefault: address.isDefault } : {}),
+    }),
+  });
+  const a = json?.data;
+  return {
+    id: a.id,
+    label: a.label || 'Home',
+    name: a.recipientName || 'Customer',
+    phone: a.phone || '',
+    line: [a.line1, a.line2].filter(Boolean).join(', '),
+    city: a.city,
+    pincode: a.postalCode,
+    isDefault: Boolean(a.isDefault),
+  };
+}
+
+export async function setDefaultMyAddress(id: string): Promise<void> {
+  await apiRequest(`/customers/me/addresses/${id}/default`, { method: 'PATCH' });
+}
+
+export async function deleteMyAddress(id: string): Promise<void> {
+  await apiRequest(`/customers/me/addresses/${id}`, { method: 'DELETE' });
+}
+
+function mapServerCartItems(cartData: any): CartItem[] {
+  const items = cartData?.items || [];
+  return items.map((ci: any) => {
+    const v = ci.variant || {};
+    const p = v.product || {};
+    const imgs = Array.isArray(p.images) && p.images.length > 0
+      ? p.images.map((u: string) => resolveMediaUrl(u))
+      : ['/images/dino-tshirt.jpg'];
+    return {
+      id: ci.id,
+      variantId: ci.variantId,
+      product: {
+        ...DEMO_PRODUCTS[0],
+        id: p.id || ci.variantId,
+        sku: v.sku || p.id || '',
+        name: p.name || v.title || 'Hopkid Product',
+        price: Number(v.sellingPrice || 0),
+        originalPrice: Number(v.mrp || v.sellingPrice || 0),
+        images: imgs,
+        defaultVariantId: ci.variantId,
+      },
+      size: v.size || v.title || 'Standard',
+      color: v.color || 'Default',
+      quantity: Number(ci.quantity || 1),
+    };
+  });
+}
+
+export async function fetchMyCart(): Promise<CartItem[]> {
+  const json = await apiRequest<any>('/cart');
+  return mapServerCartItems(json?.data);
+}
+
+export async function mergeServerCart(items: Array<{ variantId: string; quantity: number }>): Promise<CartItem[]> {
+  const json = await apiRequest<any>('/cart/merge', {
+    method: 'POST',
+    body: JSON.stringify({ items }),
+  });
+  return mapServerCartItems(json?.data);
+}
+
+export async function addServerCartItem(variantId: string, quantity = 1): Promise<CartItem[]> {
+  const json = await apiRequest<any>('/cart/items', {
+    method: 'POST',
+    body: JSON.stringify({ variantId, quantity }),
+  });
+  return mapServerCartItems(json?.data);
+}
+
+export async function updateServerCartItem(itemId: string, quantity: number): Promise<CartItem[]> {
+  const json = await apiRequest<any>(`/cart/items/${itemId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ quantity }),
+  });
+  return mapServerCartItems(json?.data);
+}
+
+export async function removeServerCartItem(itemId: string): Promise<CartItem[]> {
+  const json = await apiRequest<any>(`/cart/items/${itemId}`, {
+    method: 'DELETE',
+  });
+  return mapServerCartItems(json?.data);
+}
+
+export async function clearServerCart(): Promise<void> {
+  await apiRequest('/cart', { method: 'DELETE' });
+}
+
+export async function fetchMyWishlist(): Promise<string[]> {
+  const json = await apiRequest<any>('/wishlist');
+  return (json?.data || []).map((w: any) => w.productId).filter(Boolean);
+}
+
+export async function mergeServerWishlist(productIds: string[]): Promise<string[]> {
+  const json = await apiRequest<any>('/wishlist/merge', {
+    method: 'POST',
+    body: JSON.stringify({ productIds }),
+  });
+  return (json?.data || []).map((w: any) => w.productId).filter(Boolean);
+}
+
+export async function addServerWishlistItem(productId: string): Promise<void> {
+  await apiRequest(`/wishlist/${productId}`, { method: 'POST' });
+}
+
+export async function removeServerWishlistItem(productId: string): Promise<void> {
+  await apiRequest(`/wishlist/${productId}`, { method: 'DELETE' });
+}
+
+export async function logoutWebCustomer(refreshToken: string | null) {
+  if (!refreshToken) return;
+  await apiRequest('/auth/logout', {
+    method: 'POST',
+    body: JSON.stringify({ refreshToken }),
+  }).catch(() => {});
+}
+
+export async function fetchMyAddresses(): Promise<Address[]> {
+  const json = await apiRequest<any>('/customers/me/addresses');
+  return (json?.data || []).map((a: any) => ({
+    id: a.id,
+    label: a.label || 'Home',
+    name: a.recipientName || 'Customer',
+    phone: a.phone || '',
+    line: [a.line1, a.line2].filter(Boolean).join(', '),
+    city: a.city,
+    pincode: a.postalCode,
+    isDefault: Boolean(a.isDefault),
+  }));
+}
+
+export async function createMyAddress(address: Omit<Address, 'id'>): Promise<Address> {
+  const json = await apiRequest<any>('/customers/me/addresses', {
+    method: 'POST',
+    body: JSON.stringify({
+      label: address.label || 'Home',
+      recipientName: address.name,
+      phone: address.phone,
+      line1: address.line,
+      city: address.city,
+      state: 'Maharashtra',
+      postalCode: address.pincode,
+      country: 'India',
+      isDefault: Boolean(address.isDefault),
+    }),
+  });
+  const a = json?.data;
+  return {
+    id: a.id,
+    label: a.label,
+    name: address.name,
+    phone: address.phone,
+    line: a.line1,
+    city: a.city,
+    pincode: a.postalCode,
+    isDefault: Boolean(a.isDefault),
+  };
+}
+
+export async function fetchMyOrders(): Promise<CustomerOrder[]> {
+  const json = await apiRequest<any>('/orders');
+  const rows = json?.data || [];
+  return rows.map((o: any) => ({
+    id: o.orderNumber || o.id,
+    date: new Date(o.createdAt).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' }),
+    amount: Number(o.grandTotal || 0),
+    status: o.status === 'DELIVERED' ? 'Delivered' : o.status === 'SHIPPED' ? 'Shipped' : o.status === 'CANCELLED' ? 'Cancelled' : 'Processing',
+    paymentMethod: o.payments?.[0]?.method || 'Online',
+    deliveryAddress: o.shippingAddress?.line1 || 'Saved Address',
+    items: (o.items || []).map((it: any) => ({
+      variantId: it.variantId,
+      product: { ...DEMO_PRODUCTS[0], id: it.variant?.productId || it.id, name: it.productName, price: Number(it.unitPrice || 0), sku: it.sku },
+      size: it.variant?.size || 'Standard',
+      color: it.variant?.color || 'Default',
+      quantity: Number(it.quantity || 1),
+    })),
+    timeline: [
+      { title: 'Order Placed', date: new Date(o.createdAt).toLocaleDateString('en-IN'), time: new Date(o.createdAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }), completed: true, current: o.status === 'PENDING' },
+      { title: o.status, date: new Date(o.updatedAt || o.createdAt).toLocaleDateString('en-IN'), time: '', completed: true, current: o.status !== 'PENDING' },
+    ],
+  }));
+}
+
+export async function createWebOrder(payload: {
+  items: Array<{ variantId: string; quantity: number }>;
+  shippingAddress: Record<string, any>;
+  paymentMethod: string;
+  couponCode?: string;
+  idempotencyKey: string;
+}) {
+  const json = await apiRequest<any>('/orders', {
+    method: 'POST',
+    body: JSON.stringify({ ...payload, channel: 'ECOM_WEB' }),
+  });
+  return json?.data;
 }
 
 export async function fetchStoreCategories(): Promise<StoreCategory[]> {
   try {
-    const res = await fetch(`${API_BASE}/categories`);
-    if (res.ok) {
-      const json = await res.json();
-      const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
-      if (rows.length > 0) {
-        return rows.map((c: any) => ({
-          id: c.id,
-          name: c.name,
-          slug: c.slug,
-          bg: 'bg-[#EBF7F4]',
-          icon: 'boys' as const,
-          image: c.imageUrl || '/images/hero-kids.jpg',
-        }));
-      }
-    }
+    const json = await apiRequest<any>('/storefront/categories');
+    const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+    return rows.map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      bg: 'bg-mint',
+      icon: 'boys' as const,
+      image: c.imageUrl ? resolveMediaUrl(c.imageUrl) : undefined,
+    }));
   } catch {
-    // fallback to demo if backend offline
+    return DEMO_CATEGORIES;
   }
-  return DEMO_CATEGORIES;
 }
 
 export async function fetchStoreCoupons(): Promise<StoreCoupon[]> {
   try {
-    const res = await fetch(`${API_BASE}/coupons`);
-    if (res.ok) {
-      const json = await res.json();
-      const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
-      if (rows.length > 0) {
-        return rows.map((o: any) => ({
-          code: o.code || o.name,
-          title: o.name,
-          description: `${o.type} · Min ₹${o.minOrderAmount || 0}`,
-          discountPercent: o.type === 'PERCENTAGE' ? Number(o.discountValue || 0) : 0,
-          maxDiscount: Number(o.maxDiscountAmount || o.discountValue || 0),
-          minOrderAmount: Number(o.minOrderAmount || 0),
-          expiryDate: o.endsAt ? new Date(o.endsAt).toLocaleDateString('en-IN') : '',
-        }));
-      }
+    const json = await apiRequest<any>('/ecommerce/coupons');
+    const rows = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
+    if (rows.length > 0) {
+      return rows.map((o: any) => ({
+        code: o.code || o.name,
+        title: o.name,
+        description: `${o.type} · Min ₹${o.minOrderAmount || 0}`,
+        discountPercent: o.type === 'PERCENTAGE' ? Number(o.discountValue || 0) : 0,
+        maxDiscount: Number(o.maxDiscountAmount || o.discountValue || 0),
+        minOrderAmount: Number(o.minOrderAmount || 0),
+        expiryDate: o.endsAt ? new Date(o.endsAt).toLocaleDateString('en-IN') : '',
+      }));
     }
   } catch {
     // fallback to demo if backend offline
@@ -526,8 +943,7 @@ export async function fetchStoreCoupons(): Promise<StoreCoupon[]> {
 
 const HOPKID_COUPON_API_BASE =
   (import.meta.env.VITE_QUICKBOOM_API_URL as string | undefined) ||
-  API_BASE ||
-  'http://localhost:4000/api/v1';
+  API_BASE;
 
 export interface VerifiedHopKidGiftCoupon {
   valid: boolean;

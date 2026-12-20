@@ -13,7 +13,7 @@ export const HomePage: React.FC = () => {
   const [quickViewProduct, setQuickViewProduct] = useState<StoreProduct | null>(null);
 
   return (
-    <div className="bg-[#F7F7F7]">
+    <div className="bg-surface">
       <HeroSection />
       <CategoryShowcase />
       <ShopTheLookSection />

@@ -109,7 +109,7 @@ export const RedeemCouponPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="rounded-3xl bg-gradient-to-r from-[#3BA38B] to-[#057A70] p-7 text-white shadow-sm">
+      <div className="rounded-3xl bg-gradient-to-r from-brand to-brand-dark p-7 text-white shadow-sm">
         <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">
           HopKid Gift Coupon
         </span>
@@ -123,10 +123,10 @@ export const RedeemCouponPage: React.FC = () => {
 
       <form
         onSubmit={handleVerify}
-        className="space-y-4 rounded-2xl border border-[#EBEBEB] bg-white p-6 shadow-xs"
+        className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-xs"
       >
         <div>
-          <label className="mb-1 block text-xs font-bold text-[#242424]">
+          <label className="mb-1 block text-xs font-bold text-ink">
             Coupon Code
           </label>
           <input
@@ -134,11 +134,11 @@ export const RedeemCouponPage: React.FC = () => {
             value={codeInput}
             onChange={(e) => setCodeInput(e.target.value)}
             placeholder="HOPKID-XXXX-XXXX"
-            className="h-11 w-full rounded-xl border border-[#EBEBEB] px-3 font-mono text-sm font-bold uppercase focus:border-[#3BA38B] focus:outline-none"
+            className="h-11 w-full rounded-xl border border-line px-3 font-mono text-sm font-bold uppercase focus:border-brand focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-bold text-[#242424]">
+          <label className="mb-1 block text-xs font-bold text-ink">
             Registered Guardian Mobile (for verification)
           </label>
           <input
@@ -146,13 +146,13 @@ export const RedeemCouponPage: React.FC = () => {
             value={guardianMobile}
             onChange={(e) => setGuardianMobile(e.target.value)}
             placeholder="+91 98765 43210"
-            className="h-11 w-full rounded-xl border border-[#EBEBEB] px-3 text-sm focus:border-[#3BA38B] focus:outline-none"
+            className="h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand focus:outline-none"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="h-11 w-full rounded-xl bg-[#3BA38B] text-sm font-bold text-white hover:bg-[#057A70] disabled:opacity-60"
+          className="h-11 w-full rounded-xl bg-brand text-sm font-bold text-white hover:bg-brand-dark disabled:opacity-60"
         >
           {loading ? 'Verifying…' : 'Verify Coupon'}
         </button>
@@ -162,7 +162,7 @@ export const RedeemCouponPage: React.FC = () => {
         <div
           className={`rounded-2xl border px-4 py-3 text-sm font-semibold ${
             message.ok
-              ? 'border-[#BCE7D9] bg-[#EBF7F4] text-[#133C33]'
+              ? 'border-mint-strong bg-mint text-[#133C33]'
               : 'border-rose-200 bg-rose-50 text-rose-700'
           }`}
         >
@@ -171,10 +171,10 @@ export const RedeemCouponPage: React.FC = () => {
       )}
 
       {verified && !cashRequested && (
-        <div className="space-y-4 rounded-2xl border border-[#CDEBE2] bg-[#EDF9F5] p-6">
+        <div className="space-y-4 rounded-2xl border border-mint-strong bg-mint p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-xs font-bold uppercase text-[#3BA38B]">Verified Benefit</p>
+              <p className="text-xs font-bold uppercase text-brand">Verified Benefit</p>
               <h2 className="text-xl font-extrabold text-[#133C33]">
                 Worth ₹{verified.benefitAmount.toLocaleString('en-IN')}
               </h2>
@@ -189,7 +189,7 @@ export const RedeemCouponPage: React.FC = () => {
             <button
               type="button"
               onClick={handleUseForShopping}
-              className="rounded-xl bg-[#3BA38B] px-4 py-3 text-sm font-bold text-white hover:bg-[#057A70]"
+              className="rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white hover:bg-brand-dark"
             >
               Shop for Kids Wear (Apply ₹1,000)
             </button>
@@ -197,7 +197,7 @@ export const RedeemCouponPage: React.FC = () => {
               type="button"
               onClick={handleRequestCash}
               disabled={loading}
-              className="rounded-xl border border-[#3BA38B] bg-white px-4 py-3 text-sm font-bold text-[#133C33] hover:bg-[#EBF7F4]"
+              className="rounded-xl border border-brand bg-white px-4 py-3 text-sm font-bold text-[#133C33] hover:bg-mint"
             >
               Request ₹1,000 Cash Instead
             </button>

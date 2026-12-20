@@ -16,7 +16,8 @@ import {
   WishlistButton,
 } from '../components/common/UIPrimitives';
 import { useStore } from '../context/StoreContext';
-import { DEMO_PRODUCTS } from '../services/storeService';
+import { DEMO_PRODUCTS, fetchStoreProductBySlug } from '../services/storeService';
+import type { StoreProduct } from '../types/store';
 
 export const ProductDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -29,8 +30,22 @@ export const ProductDetailsPage: React.FC = () => {
     markViewed,
   } = useStore();
 
-  const product =
-    DEMO_PRODUCTS.find((p) => p.id === id) ?? DEMO_PRODUCTS[0];
+  const [product, setProduct] = useState<StoreProduct>(
+    () => DEMO_PRODUCTS.find((p) => p.id === id) ?? DEMO_PRODUCTS[0]
+  );
+  const [related, setRelated] = useState<StoreProduct[]>(() =>
+    DEMO_PRODUCTS.filter((p) => p.id !== id).slice(0, 4)
+  );
+
+  useEffect(() => {
+    if (!id) return;
+    fetchStoreProductBySlug(id)
+      .then((res) => {
+        setProduct(res.product);
+        setRelated(res.relatedProducts);
+      })
+      .catch(() => {});
+  }, [id]);
 
   const [activeImage, setActiveImage] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -53,29 +68,28 @@ export const ProductDetailsPage: React.FC = () => {
   }, [product.id]);
 
   const isWishlisted = wishlist.includes(product.id);
-  const related = DEMO_PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
-  const recentItems = DEMO_PRODUCTS.filter(
+  const recentItems = related.filter(
     (p) => recentlyViewed.includes(p.id) && p.id !== product.id
   ).slice(0, 4);
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-6 pb-24 sm:px-6 lg:pb-10">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-[#545454]">
-        <Link to="/" className="hover:text-[#3BA38B]">Home</Link>
+      <nav className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
+        <Link to="/" className="hover:text-brand">Home</Link>
         <HopkidIcon name="chevronRight" className="h-3.5 w-3.5" />
-        <Link to={`/shop?category=${product.category}`} className="capitalize hover:text-[#3BA38B]">
+        <Link to={`/shop?category=${product.category}`} className="capitalize hover:text-brand">
           {product.category}
         </Link>
         <HopkidIcon name="chevronRight" className="h-3.5 w-3.5" />
-        <span className="truncate text-[#242424]">{product.name}</span>
+        <span className="truncate text-ink">{product.name}</span>
       </nav>
 
       {/* Main Two-Column Product Section */}
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Gallery */}
         <div className="space-y-3 lg:col-span-6">
-          <div className="relative overflow-hidden rounded-3xl border border-[#EBEBEB] bg-[#EBF7F4]">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-mint">
             <img
               src={product.images[activeImage]}
               alt={product.name}
@@ -88,7 +102,7 @@ export const ProductDetailsPage: React.FC = () => {
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-label="Toggle image zoom"
-              className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#3BA38B] shadow-sm"
+              className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-brand shadow-sm"
             >
               <HopkidIcon name="zoomIn" className="h-5 w-5" />
             </button>
@@ -101,8 +115,8 @@ export const ProductDetailsPage: React.FC = () => {
                 onClick={() => setActiveImage(idx)}
                 className={`h-20 w-20 overflow-hidden rounded-2xl border-2 ${
                   idx === activeImage
-                    ? 'border-[#3BA38B]'
-                    : 'border-[#EBEBEB] opacity-75'
+                    ? 'border-brand'
+                    : 'border-line opacity-75'
                 }`}
               >
                 <img
@@ -118,7 +132,7 @@ export const ProductDetailsPage: React.FC = () => {
         {/* Product Info */}
         <div className="space-y-5 lg:col-span-6">
           <div className="flex items-center justify-between gap-3">
-            <span className="rounded-full bg-[#EBF7F4] px-3 py-1 text-xs font-extrabold text-[#3BA38B]">
+            <span className="rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-brand">
               {product.brand}
             </span>
             <WishlistButton
@@ -127,7 +141,7 @@ export const ProductDetailsPage: React.FC = () => {
             />
           </div>
 
-          <h1 className="text-2xl font-extrabold text-[#242424] sm:text-3xl">
+          <h1 className="text-2xl font-extrabold text-ink sm:text-3xl">
             {product.name}
           </h1>
 
@@ -137,7 +151,7 @@ export const ProductDetailsPage: React.FC = () => {
             <span className="text-xs font-bold text-[#22C55E]">
               {product.inStock ? 'In Stock' : 'Out of Stock'}
             </span>
-            <span className="text-xs text-[#545454]">SKU: {product.sku}</span>
+            <span className="text-xs text-ink-muted">SKU: {product.sku}</span>
           </div>
 
           <ProductPrice
@@ -147,7 +161,7 @@ export const ProductDetailsPage: React.FC = () => {
           />
 
           <div>
-            <p className="mb-2 text-xs font-extrabold uppercase text-[#545454]">
+            <p className="mb-2 text-xs font-extrabold uppercase text-ink-muted">
               Select Size
             </p>
             <SizeSelector
@@ -158,7 +172,7 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-extrabold uppercase text-[#545454]">
+            <p className="mb-2 text-xs font-extrabold uppercase text-ink-muted">
               Select Color
             </p>
             <ColorSelector
@@ -169,7 +183,7 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-xs font-extrabold uppercase text-[#545454]">
+            <span className="text-xs font-extrabold uppercase text-ink-muted">
               Quantity
             </span>
             <QuantitySelector
@@ -199,8 +213,8 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
 
           {/* Info Tabs */}
-          <div className="rounded-2xl border border-[#EBEBEB] bg-white p-5">
-            <div className="flex gap-4 border-b border-[#EBEBEB] pb-3 text-xs font-extrabold">
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <div className="flex gap-4 border-b border-line pb-3 text-xs font-extrabold">
               {[
                 { key: 'details' as const, label: 'Description & Material' },
                 { key: 'size' as const, label: 'Size Chart' },
@@ -212,19 +226,19 @@ export const ProductDetailsPage: React.FC = () => {
                   onClick={() => setActiveTab(t.key)}
                   className={
                     activeTab === t.key
-                      ? 'text-[#3BA38B] underline underline-offset-8'
-                      : 'text-[#545454]'
+                      ? 'text-brand underline underline-offset-8'
+                      : 'text-ink-muted'
                   }
                 >
                   {t.label}
                 </button>
               ))}
             </div>
-            <div className="pt-4 text-sm text-[#545454]">
+            <div className="pt-4 text-sm text-ink-muted">
               {activeTab === 'details' && (
                 <div className="space-y-3">
                   <p>{product.description}</p>
-                  <p className="font-bold text-[#242424]">
+                  <p className="font-bold text-ink">
                     Material: {product.material}
                   </p>
                   <ul className="list-disc space-y-1 pl-5">
@@ -251,7 +265,7 @@ export const ProductDetailsPage: React.FC = () => {
 
       {/* Related Products */}
       <section>
-        <h2 className="mb-5 text-xl font-extrabold text-[#242424]">
+        <h2 className="mb-5 text-xl font-extrabold text-ink">
           Related Products
         </h2>
         <ProductGrid
@@ -262,7 +276,7 @@ export const ProductDetailsPage: React.FC = () => {
 
       {recentItems.length > 0 && (
         <section>
-          <h2 className="mb-5 text-xl font-extrabold text-[#242424]">
+          <h2 className="mb-5 text-xl font-extrabold text-ink">
             Recently Viewed
           </h2>
           <ProductGrid
@@ -273,7 +287,7 @@ export const ProductDetailsPage: React.FC = () => {
       )}
 
       {/* Mobile Sticky Bottom CTA matching Reference */}
-      <div className="fixed right-0 bottom-16 left-0 z-30 flex flex-col gap-2 border-t border-[#EBEBEB] bg-white px-4 py-2.5 sm:hidden">
+      <div className="fixed right-0 bottom-16 left-0 z-30 flex flex-col gap-2 border-t border-line bg-white px-4 py-2.5 sm:hidden">
         <PrimaryButton
           icon="cart"
           className="w-full py-2.5"

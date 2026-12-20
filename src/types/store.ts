@@ -32,6 +32,15 @@ export interface StoreProduct {
   description: string;
   material: string;
   features: string[];
+  defaultVariantId?: string;
+  variants?: Array<{
+    id: string;
+    sku: string;
+    size?: string;
+    color?: string;
+    sellingPrice: number;
+    mrp: number;
+  }>;
 }
 
 export interface StoreCoupon {
@@ -48,6 +57,8 @@ export interface StoreCoupon {
 }
 
 export interface CartItem {
+  id?: string;
+  variantId?: string;
   product: StoreProduct;
   size: string;
   color: string;

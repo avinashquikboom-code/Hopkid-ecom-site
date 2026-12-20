@@ -49,13 +49,13 @@ export const BrandStoryAndReelsSection: React.FC = () => {
   return (
     <>
       {/* 8. Brand Story – The Little Moments Film */}
-      <section className="bg-[#EBF7F4]/60 py-14 lg:py-20 border-y border-[#EBEBEB]">
+      <section className="bg-mint/60 py-14 lg:py-20 border-y border-line">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
           <ScrollReveal animation="fade-up" className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#3BA38B]">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
               Hopkid Brand Story
             </span>
-            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-4xl">
+            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
               Every Little Moment Matters.
             </h2>
           </ScrollReveal>
@@ -64,18 +64,18 @@ export const BrandStoryAndReelsSection: React.FC = () => {
             {/* Left Surrounding Lifestyle */}
             <div className="hidden lg:flex flex-col gap-4 lg:col-span-2">
               {LIFESTYLE_MOMENTS.slice(0, 2).map((m) => (
-                <div key={m.label} className="group overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white shadow-sm">
+                <div key={m.label} className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
                   <div className="h-36 overflow-hidden">
                     <img src={m.image} alt={m.label} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
-                  <p className="p-2.5 text-center text-[11px] font-extrabold text-[#242424]">{m.label}</p>
+                  <p className="p-2.5 text-center text-[11px] font-extrabold text-ink">{m.label}</p>
                 </div>
               ))}
             </div>
 
             {/* Center 16:9 Film Frame */}
             <ScrollReveal animation="scale-up" delay={0.1} className="lg:col-span-8">
-              <div className="relative aspect-video overflow-hidden rounded-3xl border-4 border-white bg-[#242424] shadow-2xl">
+              <div className="relative aspect-video overflow-hidden rounded-3xl border-4 border-white bg-ink shadow-2xl">
                 <img
                   src="/images/hero-kids.jpg"
                   alt="Hopkid Little Moments Brand Film"
@@ -83,7 +83,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                 />
                 <div
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, rgba(36,36,36,0.12) 0%, rgba(5,122,112,0.55) 100%)' }}
+                  style={{ background: 'linear-gradient(180deg, rgba(36,36,36,0.12) 0%, rgba(22,143,125,0.55) 100%)' }}
                 />
 
                 {/* Center Play/Pause */}
@@ -91,7 +91,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                   type="button"
                   onClick={() => setFilmPlaying((p) => !p)}
                   aria-label={filmPlaying ? 'Pause brand film' : 'Play brand film'}
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-[#057A70] shadow-xl transition-transform hover:scale-110 cursor-pointer"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-brand-dark shadow-xl transition-transform hover:scale-110 cursor-pointer"
                 >
                   {filmPlaying ? <RiPauseFill className="h-7 w-7" /> : <RiPlayFill className="h-7 w-7 ml-0.5" />}
                 </button>
@@ -99,7 +99,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                 {/* Bottom Video Controls */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                   <div>
-                    <span className="rounded-full bg-[#FABF14] px-2.5 py-0.5 text-[10px] font-extrabold text-[#242424]">
+                    <span className="rounded-full bg-sunshine px-2.5 py-0.5 text-[10px] font-extrabold text-ink">
                       {filmPlaying ? 'NOW PLAYING' : 'BRAND FILM'}
                     </span>
                     <p className="mt-1 text-sm font-extrabold">Hopkid · Every Moment is a Celebration</p>
@@ -128,7 +128,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
               <div className="mt-7 text-center">
                 <Link
                   to="/categories"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#3BA38B] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-md hover:bg-[#057A70]"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-md hover:bg-brand-dark"
                 >
                   Discover the Collection <HopkidIcon name="arrowRight" className="h-4 w-4" />
                 </Link>
@@ -138,11 +138,11 @@ export const BrandStoryAndReelsSection: React.FC = () => {
             {/* Right Surrounding Lifestyle */}
             <div className="hidden lg:flex flex-col gap-4 lg:col-span-2">
               {LIFESTYLE_MOMENTS.slice(2, 4).map((m) => (
-                <div key={m.label} className="group overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white shadow-sm">
+                <div key={m.label} className="group overflow-hidden rounded-2xl border border-line bg-white shadow-sm">
                   <div className="h-36 overflow-hidden">
                     <img src={m.image} alt={m.label} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                   </div>
-                  <p className="p-2.5 text-center text-[11px] font-extrabold text-[#242424]">{m.label}</p>
+                  <p className="p-2.5 text-center text-[11px] font-extrabold text-ink">{m.label}</p>
                 </div>
               ))}
             </div>
@@ -154,10 +154,10 @@ export const BrandStoryAndReelsSection: React.FC = () => {
       <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16 overflow-hidden">
         <ScrollReveal animation="fade-up" className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#3BA38B]">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
               Hopkid Style Reels
             </span>
-            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-4xl">
+            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
               Little Styles in Motion.
             </h2>
           </div>
@@ -165,7 +165,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveReelIdx((i) => (i - 1 + REELS.length) % REELS.length)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EBEBEB] bg-white hover:bg-[#EBF7F4]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white hover:bg-mint"
               aria-label="Previous reel"
             >
               <HopkidIcon name="chevronLeft" className="h-5 w-5" />
@@ -173,7 +173,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveReelIdx((i) => (i + 1) % REELS.length)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EBEBEB] bg-white hover:bg-[#EBF7F4]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white hover:bg-mint"
               aria-label="Next reel"
             >
               <HopkidIcon name="chevronRight" className="h-5 w-5" />
@@ -196,8 +196,8 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                       ? `rotate(${offset * 2}deg) translateY(${Math.abs(offset) * 8}px)`
                       : undefined,
                 }}
-                className={`snap-center relative shrink-0 w-56 h-96 overflow-hidden rounded-3xl border border-[#EBEBEB] bg-[#242424] text-white transition-all duration-300 cursor-pointer ${
-                  isCenter ? 'lg:scale-105 shadow-2xl z-20 ring-2 ring-[#3BA38B]' : 'opacity-85 hover:opacity-100 z-10'
+                className={`snap-center relative shrink-0 w-56 h-96 overflow-hidden rounded-3xl border border-line bg-ink text-white transition-all duration-300 cursor-pointer ${
+                  isCenter ? 'lg:scale-105 shadow-2xl z-20 ring-2 ring-brand' : 'opacity-85 hover:opacity-100 z-10'
                 }`}
               >
                 <img src={reel.image} alt={reel.title} className="h-full w-full object-cover object-top" />
@@ -217,13 +217,13 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                     setOpenReel(reel);
                   }}
                   aria-label="Play reel"
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#057A70] shadow-lg hover:scale-110"
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-brand-dark shadow-lg hover:scale-110"
                 >
                   <RiPlayFill className="h-6 w-6 ml-0.5" />
                 </button>
 
                 <div className="absolute bottom-3 left-3 right-3">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#FABF14]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-sunshine">
                     {reel.campaign} · {reel.category}
                   </span>
                   <p className="mt-0.5 text-sm font-extrabold">{reel.title}</p>
@@ -233,7 +233,7 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                       e.stopPropagation();
                       setOpenReel(reel);
                     }}
-                    className="mt-2 w-full rounded-full bg-[#3BA38B] py-1.5 text-[11px] font-extrabold text-white hover:bg-[#057A70]"
+                    className="mt-2 w-full rounded-full bg-brand py-1.5 text-[11px] font-extrabold text-white hover:bg-brand-dark"
                   >
                     Shop This Look
                   </button>
@@ -246,13 +246,13 @@ export const BrandStoryAndReelsSection: React.FC = () => {
       </section>
 
       {/* 10. Featured Collections – Seasonal Edits */}
-      <section className="bg-white py-12 lg:py-16 border-y border-[#EBEBEB]">
+      <section className="bg-white py-12 lg:py-16 border-y border-line">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
           <ScrollReveal animation="fade-up" className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#3BA38B]">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
               Featured Collections
             </span>
-            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-4xl">
+            <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
               Made for Their Special Moments.
             </h2>
           </ScrollReveal>
@@ -264,8 +264,8 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                 <div
                   key={col.name}
                   onMouseEnter={() => setCollectionIdx(idx)}
-                  className={`group relative h-80 overflow-hidden rounded-3xl border border-[#EBEBEB] transition-all duration-300 ${
-                    isCenter ? 'lg:scale-[1.03] shadow-xl ring-2 ring-[#3BA38B]' : 'shadow-xs'
+                  className={`group relative h-80 overflow-hidden rounded-3xl border border-line transition-all duration-300 ${
+                    isCenter ? 'lg:scale-[1.03] shadow-xl ring-2 ring-brand' : 'shadow-xs'
                   }`}
                 >
                   <img
@@ -278,14 +278,14 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                     style={{ background: 'linear-gradient(180deg, transparent 35%, rgba(23,19,34,0.85) 100%)' }}
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#FABF14]">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-sunshine">
                       From ₹{col.starting}
                     </span>
                     <h3 className="mt-0.5 text-base font-extrabold">{col.name}</h3>
                     <p className="mt-0.5 text-[11px] text-white/80 line-clamp-2">{col.desc}</p>
                     <Link
                       to={col.to}
-                      className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-[10px] font-extrabold text-[#057A70] hover:bg-[#FABF14] hover:text-[#242424]"
+                      className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-[10px] font-extrabold text-brand-dark hover:bg-sunshine hover:text-ink"
                     >
                       Explore <HopkidIcon name="arrowRight" className="h-3 w-3" />
                     </Link>
@@ -307,10 +307,10 @@ export const BrandStoryAndReelsSection: React.FC = () => {
             className="relative grid w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl sm:grid-cols-2"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-96 sm:h-[520px] bg-[#242424]">
+            <div className="relative h-96 sm:h-[520px] bg-ink">
               <img src={openReel.image} alt={openReel.title} className="h-full w-full object-cover" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <span className="rounded-full bg-[#FABF14] px-2.5 py-0.5 text-[10px] font-extrabold text-[#242424]">
+                <span className="rounded-full bg-sunshine px-2.5 py-0.5 text-[10px] font-extrabold text-ink">
                   {openReel.campaign}
                 </span>
                 <h3 className="mt-1 text-lg font-extrabold">{openReel.title}</h3>
@@ -319,19 +319,19 @@ export const BrandStoryAndReelsSection: React.FC = () => {
             <div className="flex flex-col justify-between p-6">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#3BA38B]">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-brand">
                     Featured in This Reel
                   </span>
-                  <button type="button" onClick={() => setOpenReel(null)} className="rounded-full p-1 hover:bg-[#F8F8F8]">
+                  <button type="button" onClick={() => setOpenReel(null)} className="rounded-full p-1 hover:bg-surface">
                     <HopkidIcon name="close" className="h-5 w-5" />
                   </button>
                 </div>
-                <div className="mt-4 flex gap-3 rounded-2xl border border-[#EBEBEB] p-3">
+                <div className="mt-4 flex gap-3 rounded-2xl border border-line p-3">
                   <img src={openReelProduct.images[0]} alt={openReelProduct.name} className="h-20 w-20 rounded-xl object-cover" />
                   <div>
-                    <p className="text-sm font-extrabold text-[#242424]">{openReelProduct.name}</p>
-                    <p className="text-xs text-[#545454]">{openReelProduct.brand}</p>
-                    <p className="mt-1 text-base font-extrabold text-[#057A70]">₹{openReelProduct.price}</p>
+                    <p className="text-sm font-extrabold text-ink">{openReelProduct.name}</p>
+                    <p className="text-xs text-ink-muted">{openReelProduct.brand}</p>
+                    <p className="mt-1 text-base font-extrabold text-brand-dark">₹{openReelProduct.price}</p>
                   </div>
                 </div>
               </div>
@@ -342,14 +342,14 @@ export const BrandStoryAndReelsSection: React.FC = () => {
                     addToCart(openReelProduct, openReelProduct.sizes[0], openReelProduct.colors[0]?.name, 1);
                     setOpenReel(null);
                   }}
-                  className="w-full rounded-full bg-[#3BA38B] py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#057A70]"
+                  className="w-full rounded-full bg-brand py-3 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-brand-dark"
                 >
                   Add Featured Outfit to Cart
                 </button>
                 <Link
                   to={`/product/${openReelProduct.id}`}
                   onClick={() => setOpenReel(null)}
-                  className="block w-full rounded-full border border-[#EBEBEB] py-2.5 text-center text-xs font-extrabold text-[#242424] hover:bg-[#EBF7F4]"
+                  className="block w-full rounded-full border border-line py-2.5 text-center text-xs font-extrabold text-ink hover:bg-mint"
                 >
                   View Product Details
                 </Link>

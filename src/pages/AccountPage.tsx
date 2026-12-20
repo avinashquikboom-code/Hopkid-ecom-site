@@ -11,9 +11,21 @@ export const AccountPage: React.FC = () => {
     addresses,
     isAuthenticated,
     logoutCustomer,
+    updateCustomerProfile,
   } = useStore();
   const navigate = useNavigate();
   const [notice, setNotice] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [fullName, setFullName] = useState(profile.name);
+  const [email, setEmail] = useState(profile.email);
+  const [phone, setPhone] = useState(profile.phone);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setFullName(profile.name);
+    setEmail(profile.email);
+    setPhone(profile.phone);
+  }, [profile]);
 
   useEffect(() => {
     document.title = 'My Account — Hopkid';
@@ -44,36 +56,45 @@ export const AccountPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#EBEBEB] bg-gradient-to-r from-[#EBF7F4] to-[#FFE4D4] p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-gradient-to-r from-mint to-[#FFE4D4] p-6">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#3BA38B] text-xl font-extrabold text-white">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-xl font-extrabold text-white">
             PS
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-[#242424]">
+            <h1 className="text-xl font-extrabold text-ink">
               {profile.name}
             </h1>
-            <p className="text-sm font-semibold text-[#545454]">{profile.phone}</p>
-            <p className="text-xs text-[#545454]">{profile.email}</p>
+            <p className="text-sm font-semibold text-ink-muted">{profile.phone}</p>
+            <p className="text-xs text-ink-muted">{profile.email}</p>
           </div>
         </div>
 
         {isAuthenticated ? (
-          <button
-            type="button"
-            onClick={() => {
-              logoutCustomer();
-              navigate('/login');
-            }}
-            className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50"
-          >
-            <HopkidIcon name="logout" className="h-4 w-4" />
-            Logout
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setEditing((v) => !v)}
+              className="inline-flex items-center gap-2 rounded-xl border border-brand bg-white px-4 py-2 text-xs font-bold text-brand hover:bg-mint"
+            >
+              {editing ? 'Cancel' : 'Edit Profile'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                logoutCustomer();
+                navigate('/login');
+              }}
+              className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50"
+            >
+              <HopkidIcon name="logout" className="h-4 w-4" />
+              Logout
+            </button>
+          </div>
         ) : (
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#3BA38B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#057A70]"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white hover:bg-brand-dark"
           >
             <HopkidIcon name="user" className="h-4 w-4" />
             Login / Sign Up
@@ -81,8 +102,58 @@ export const AccountPage: React.FC = () => {
         )}
       </div>
 
+      {editing && isAuthenticated && (
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setSaving(true);
+            const res = await updateCustomerProfile({ fullName, email, phone });
+            setSaving(false);
+            if (res.ok) {
+              setEditing(false);
+              setNotice('Profile updated and synced across your Hopkid account.');
+            } else {
+              setNotice(res.error || 'Failed to update profile.');
+            }
+          }}
+          className="grid gap-3 rounded-2xl border border-line bg-white p-5 sm:grid-cols-3"
+        >
+          <input
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            placeholder="Full Name"
+            className="rounded-xl border border-line px-3 py-2 text-sm"
+            required
+          />
+          <input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
+            type="email"
+            className="rounded-xl border border-line px-3 py-2 text-sm"
+            required
+          />
+          <input
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="Mobile Number"
+            className="rounded-xl border border-line px-3 py-2 text-sm"
+            required
+          />
+          <div className="sm:col-span-3 flex justify-end">
+            <button
+              type="submit"
+              disabled={saving}
+              className="rounded-xl bg-brand px-5 py-2 text-xs font-bold text-white hover:bg-brand-dark disabled:opacity-60"
+            >
+              {saving ? 'Saving...' : 'Save Profile'}
+            </button>
+          </div>
+        </form>
+      )}
+
       {notice && (
-        <div className="rounded-2xl border border-[#EBEBEB] bg-[#EBF7F4] px-4 py-3 text-sm font-bold text-[#3BA38B]">
+        <div className="rounded-2xl border border-line bg-mint px-4 py-3 text-sm font-bold text-brand">
           {notice}
         </div>
       )}
@@ -93,30 +164,30 @@ export const AccountPage: React.FC = () => {
             <Link
               key={item.label}
               to={item.to}
-              className="flex items-center justify-between rounded-2xl border border-[#EBEBEB] bg-white p-4 transition-colors hover:border-[#3BA38B]"
+              className="flex items-center justify-between rounded-2xl border border-line bg-white p-4 transition-colors hover:border-brand"
             >
-              <span className="flex items-center gap-3 text-sm font-bold text-[#242424]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF7F4] text-[#3BA38B]">
+              <span className="flex items-center gap-3 text-sm font-bold text-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-brand">
                   <HopkidIcon name={item.icon} className="h-5 w-5" />
                 </span>
                 {item.label}
               </span>
-              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#545454]" />
+              <HopkidIcon name="chevronRight" className="h-4 w-4 text-ink-muted" />
             </Link>
           ) : (
             <button
               key={item.label}
               type="button"
               onClick={() => setNotice(item.info ?? null)}
-              className="flex items-center justify-between rounded-2xl border border-[#EBEBEB] bg-white p-4 text-left transition-colors hover:border-[#3BA38B]"
+              className="flex items-center justify-between rounded-2xl border border-line bg-white p-4 text-left transition-colors hover:border-brand"
             >
-              <span className="flex items-center gap-3 text-sm font-bold text-[#242424]">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EBF7F4] text-[#3BA38B]">
+              <span className="flex items-center gap-3 text-sm font-bold text-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-brand">
                   <HopkidIcon name={item.icon} className="h-5 w-5" />
                 </span>
                 {item.label}
               </span>
-              <HopkidIcon name="chevronRight" className="h-4 w-4 text-[#545454]" />
+              <HopkidIcon name="chevronRight" className="h-4 w-4 text-ink-muted" />
             </button>
           )
         )}

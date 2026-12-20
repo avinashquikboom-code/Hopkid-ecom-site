@@ -11,19 +11,19 @@ export const CartItemRow: React.FC<{
   onIncrement: () => void;
   onRemove: () => void;
 }> = ({ item, onDecrement, onIncrement, onRemove }) => (
-  <div className="flex flex-col gap-4 rounded-2xl border border-[#EBEBEB] bg-white p-4 sm:flex-row sm:items-center">
+  <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-4 sm:flex-row sm:items-center">
     <Link to={`/product/${item.product.id}`} className="shrink-0">
       <img
         src={item.product.images[0]}
         alt={item.product.name}
-        className="h-24 w-24 rounded-xl object-cover bg-[#EBF7F4]"
+        className="h-24 w-24 rounded-xl object-cover bg-mint"
       />
     </Link>
     <div className="flex-1 min-w-0">
       <div className="flex items-start justify-between gap-2">
         <Link
           to={`/product/${item.product.id}`}
-          className="text-base font-bold text-[#242424] hover:text-[#3BA38B]"
+          className="text-base font-bold text-ink hover:text-brand"
         >
           {item.product.name}
         </Link>
@@ -31,12 +31,12 @@ export const CartItemRow: React.FC<{
           type="button"
           onClick={onRemove}
           aria-label="Remove item"
-          className="rounded-lg p-1.5 text-[#545454] hover:bg-rose-50 hover:text-[#DB1215]"
+          className="rounded-lg p-1.5 text-ink-muted hover:bg-rose-50 hover:text-[#DB1215]"
         >
           <HopkidIcon name="delete" className="h-4 w-4" />
         </button>
       </div>
-      <p className="mt-0.5 text-xs font-semibold text-[#545454]">
+      <p className="mt-0.5 text-xs font-semibold text-ink-muted">
         Size: {item.size} • Color: {item.color}
       </p>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -56,7 +56,7 @@ export const CartItemRow: React.FC<{
 
 const STATUS_BADGE: Record<OrderStatus, string> = {
   Delivered: 'bg-[#E7F8EA] text-[#15803D]',
-  Shipped: 'bg-[#EBF7F4] text-[#1D4ED8]',
+  Shipped: 'bg-mint text-[#1D4ED8]',
   Processing: 'bg-[#F1F3CD] text-[#B45309]',
   Cancelled: 'bg-[#FFE4D4] text-[#BE185D]',
 };
@@ -64,18 +64,18 @@ const STATUS_BADGE: Record<OrderStatus, string> = {
 export const OrderCard: React.FC<{ order: CustomerOrder }> = ({ order }) => {
   const primary = order.items[0];
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#EBEBEB] bg-white p-4 shadow-2xs">
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white p-4 shadow-2xs">
       <div className="flex items-center gap-4 min-w-0">
         {primary && (
           <img
             src={primary.product.images[0]}
             alt={primary.product.name}
-            className="h-18 w-18 shrink-0 rounded-xl object-cover bg-[#EBF7F4]"
+            className="h-18 w-18 shrink-0 rounded-xl object-cover bg-mint"
           />
         )}
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
-            <span className="text-xs font-extrabold text-[#3BA38B]">
+            <span className="text-xs font-extrabold text-brand">
               {order.id}
             </span>
             <span
@@ -84,11 +84,11 @@ export const OrderCard: React.FC<{ order: CustomerOrder }> = ({ order }) => {
               {order.status}
             </span>
           </div>
-          <p className="mt-1 truncate text-sm font-bold text-[#242424]">
+          <p className="mt-1 truncate text-sm font-bold text-ink">
             {primary ? primary.product.name : 'Hopkid Order'}
             {order.items.length > 1 ? ` + ${order.items.length - 1} more` : ''}
           </p>
-          <p className="mt-0.5 text-xs font-medium text-[#545454]">
+          <p className="mt-0.5 text-xs font-medium text-ink-muted">
             Placed on {order.date} • Total: ₹{order.amount.toLocaleString('en-IN')}
           </p>
         </div>
@@ -96,7 +96,7 @@ export const OrderCard: React.FC<{ order: CustomerOrder }> = ({ order }) => {
 
       <Link
         to={`/tracking/${encodeURIComponent(order.id)}`}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-[#EBF7F4] px-4 py-2 text-xs font-bold text-[#3BA38B] hover:bg-[#3BA38B] hover:text-white"
+        className="inline-flex items-center gap-1.5 rounded-xl bg-mint px-4 py-2 text-xs font-bold text-brand hover:bg-brand hover:text-white"
       >
         Track Order
         <HopkidIcon name="chevronRight" className="h-4 w-4" />
@@ -110,10 +110,10 @@ export const OrderTimeline: React.FC<{ steps: TrackingStep[] }> = ({ steps }) =>
     {steps.map((step, idx) => {
       const isLast = idx === steps.length - 1;
       const dotClass = step.current
-        ? 'bg-[#3BA38B] border-[#3BA38B] text-white'
+        ? 'bg-brand border-brand text-white'
         : step.completed
         ? 'bg-[#22C55E] border-[#22C55E] text-white'
-        : 'bg-[#F7F7F7] border-[#EBEBEB] text-[#545454]';
+        : 'bg-surface border-line text-ink-muted';
 
       return (
         <div key={step.title} className="flex gap-4">
@@ -136,7 +136,7 @@ export const OrderTimeline: React.FC<{ steps: TrackingStep[] }> = ({ steps }) =>
             {!isLast && (
               <div
                 className={`my-1 w-0.5 flex-1 min-h-[28px] ${
-                  step.completed ? 'bg-[#22C55E]' : 'bg-[#EBEBEB]'
+                  step.completed ? 'bg-[#22C55E]' : 'bg-line'
                 }`}
               />
             )}
@@ -146,15 +146,15 @@ export const OrderTimeline: React.FC<{ steps: TrackingStep[] }> = ({ steps }) =>
               <p
                 className={`text-sm font-bold ${
                   step.completed || step.current
-                    ? 'text-[#242424]'
-                    : 'text-[#545454]'
+                    ? 'text-ink'
+                    : 'text-ink-muted'
                 }`}
               >
                 {step.title}
               </p>
-              <p className="text-xs text-[#545454]">{step.date}</p>
+              <p className="text-xs text-ink-muted">{step.date}</p>
             </div>
-            <span className="text-xs font-semibold text-[#545454]">
+            <span className="text-xs font-semibold text-ink-muted">
               {step.time}
             </span>
           </div>

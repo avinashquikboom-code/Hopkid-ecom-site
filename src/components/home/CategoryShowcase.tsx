@@ -9,42 +9,42 @@ const EDITORIAL_CATEGORIES = [
     description: 'Play-ready tees, crisp shirts & denim built for non-stop adventures.',
     image: '/images/dino-tshirt.jpg',
     to: '/shop?category=boys',
-    accent: 'bg-[#EBF7F4] text-[#057A70]',
+    accent: 'bg-mint text-brand-dark',
   },
   {
     title: 'Girls Collection',
     description: 'Twirl-worthy dresses, soft co-ords & dreamy pastel silhouettes.',
     image: '/images/frill-dress.jpg',
     to: '/shop?category=girls',
-    accent: 'bg-[#FFE4D4] text-[#A7144C]',
+    accent: 'bg-[#FFE4D4] text-berry',
   },
   {
     title: 'Baby Collection',
     description: 'Cloud-soft organic cotton rompers & gentle newborn essentials.',
     image: '/images/purple-hoodie.jpg',
     to: '/shop?category=baby',
-    accent: 'bg-[#CECAF5] text-[#242424]',
+    accent: 'bg-[#CECAF5] text-ink',
   },
   {
     title: 'Party Wear',
     description: 'Sparkling celebration outfits for birthdays & milestone moments.',
     image: '/images/frill-dress.jpg',
     to: '/shop?category=girls',
-    accent: 'bg-[#F1F3CD] text-[#242424]',
+    accent: 'bg-[#F1F3CD] text-ink',
   },
   {
     title: 'Ethnic Wear',
     description: 'Festive kurtas, lehengas & heritage weaves with kid-friendly comfort.',
     image: '/images/offers-clothes.jpg',
     to: '/shop?category=ethnic',
-    accent: 'bg-[#EBF7F4] text-[#057A70]',
+    accent: 'bg-mint text-brand-dark',
   },
   {
     title: 'Everyday Essentials',
     description: 'Breathable bio-washed staples for school, park & cozy weekends.',
     image: '/images/hero-kids.jpg',
     to: '/shop',
-    accent: 'bg-[#FFE4D4] text-[#242424]',
+    accent: 'bg-[#FFE4D4] text-ink',
   },
 ];
 
@@ -53,16 +53,16 @@ export const CategoryShowcase: React.FC = () => (
     <ScrollReveal animation="fade-up">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-[#3BA38B]">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
             The Hopkid Collection
           </span>
-          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-4xl">
+          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             Little Looks. Endless Possibilities.
           </h2>
         </div>
         <Link
           to="/categories"
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#057A70] hover:text-[#3BA38B]"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-dark hover:text-brand"
         >
           View All Categories
           <HopkidIcon name="arrowRight" className="h-4 w-4" />
@@ -75,7 +75,7 @@ export const CategoryShowcase: React.FC = () => (
         <Link
           key={cat.title}
           to={cat.to}
-          className="group relative overflow-hidden rounded-3xl border border-[#EBEBEB] bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+          className="group relative overflow-hidden rounded-3xl border border-line bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
         >
           <div className="relative h-72 overflow-hidden sm:h-80">
             <img
@@ -95,7 +95,7 @@ export const CategoryShowcase: React.FC = () => (
               </span>
               <h3 className="mt-2.5 text-xl font-extrabold">{cat.title}</h3>
               <p className="mt-1 text-xs font-medium text-white/85 line-clamp-2">{cat.description}</p>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#FABF14]">
+              <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-sunshine">
                 Explore Collection
                 <HopkidIcon name="arrowRight" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </span>

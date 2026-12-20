@@ -17,7 +17,7 @@ export const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#EBEBEB] bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed right-0 bottom-0 left-0 z-40 border-t border-line bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <div className="grid h-16 grid-cols-5 items-center">
         {TABS.map((tab) => (
@@ -28,8 +28,8 @@ export const MobileBottomNav: React.FC = () => {
             className={({ isActive }) =>
               `relative flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] transition-colors ${
                 isActive
-                  ? 'font-extrabold text-[#3BA38B]'
-                  : 'font-semibold text-[#545454]'
+                  ? 'font-extrabold text-brand'
+                  : 'font-semibold text-ink-muted'
               }`
             }
           >

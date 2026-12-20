@@ -46,7 +46,7 @@ export const CartPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
-      <h1 className="mb-6 text-2xl font-extrabold text-[#242424] sm:text-3xl">
+      <h1 className="mb-6 text-2xl font-extrabold text-ink sm:text-3xl">
         Shopping Cart ({cartCount})
       </h1>
 
@@ -68,8 +68,8 @@ export const CartPage: React.FC = () => {
         </div>
 
         <aside className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-[#EBEBEB] bg-white p-5">
-            <h2 className="text-base font-extrabold text-[#242424]">
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h2 className="text-base font-extrabold text-ink">
               Apply Coupon
             </h2>
             <div className="mt-3 flex gap-2">
@@ -78,7 +78,7 @@ export const CartPage: React.FC = () => {
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Enter WELCOME10 or HOPKID20"
-                className="h-10 flex-1 rounded-xl border border-[#EBEBEB] px-3 text-xs font-semibold focus:border-[#3BA38B] focus:outline-none"
+                className="h-10 flex-1 rounded-xl border border-line px-3 text-xs font-semibold focus:border-brand focus:outline-none"
               />
               <button
                 type="button"
@@ -88,17 +88,17 @@ export const CartPage: React.FC = () => {
                     const res = await applyHopKidGiftCoupon(couponInput);
                     setCouponMsg(res.message);
                   } else {
-                    const res = applyCouponCode(couponInput);
+                    const res = await applyCouponCode(couponInput);
                     setCouponMsg(res.message);
                   }
                 }}
-                className="rounded-xl bg-[#EBF7F4] px-4 text-xs font-bold text-[#3BA38B] hover:bg-[#3BA38B] hover:text-white"
+                className="rounded-xl bg-mint px-4 text-xs font-bold text-brand hover:bg-brand hover:text-white"
               >
                 Apply
               </button>
             </div>
             {couponMsg && (
-              <p className="mt-2 text-xs font-semibold text-[#3BA38B]">
+              <p className="mt-2 text-xs font-semibold text-brand">
                 {couponMsg}
               </p>
             )}
@@ -112,36 +112,36 @@ export const CartPage: React.FC = () => {
             )}
             <Link
               to="/offers"
-              className="mt-3 inline-block text-xs font-bold text-[#3BA38B] hover:underline"
+              className="mt-3 inline-block text-xs font-bold text-brand hover:underline"
             >
               View Available Coupons →
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-[#EBEBEB] bg-white p-5">
-            <h2 className="text-base font-extrabold text-[#242424]">
+          <div className="rounded-2xl border border-line bg-white p-5">
+            <h2 className="text-base font-extrabold text-ink">
               Order Summary
             </h2>
             <div className="mt-4 space-y-2.5 text-sm">
-              <div className="flex justify-between text-[#545454]">
+              <div className="flex justify-between text-ink-muted">
                 <span>Item Total</span>
-                <span className="font-bold text-[#242424]">₹{itemTotal}</span>
+                <span className="font-bold text-ink">₹{itemTotal}</span>
               </div>
               <div className="flex justify-between text-[#22C55E]">
                 <span>Discount</span>
                 <span className="font-bold">-₹{discountAmount}</span>
               </div>
-              <div className="flex justify-between text-[#545454]">
+              <div className="flex justify-between text-ink-muted">
                 <span>Shipping</span>
-                <span className="font-bold text-[#242424]">
+                <span className="font-bold text-ink">
                   {shippingFee === 0 ? 'FREE' : `₹${shippingFee}`}
                 </span>
               </div>
-              <div className="flex justify-between text-[#545454]">
+              <div className="flex justify-between text-ink-muted">
                 <span>Estimated GST (5% incl.)</span>
-                <span className="font-bold text-[#242424]">₹{taxAmount}</span>
+                <span className="font-bold text-ink">₹{taxAmount}</span>
               </div>
-              <div className="flex justify-between border-t border-[#EBEBEB] pt-3 text-base font-extrabold text-[#242424]">
+              <div className="flex justify-between border-t border-line pt-3 text-base font-extrabold text-ink">
                 <span>Total Amount</span>
                 <span>₹{grandTotal}</span>
               </div>
