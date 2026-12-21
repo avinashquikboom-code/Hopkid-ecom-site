@@ -1,7 +1,7 @@
 const API_BASE =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ||
   (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ||
-  'https://api.hopkid.hariharibol.com/api/v1';
+  (import.meta.env.DEV ? '/api/v1' : 'https://api.hopkid.hariharibol.com/api/v1');
 
 export const API_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, '');
 
