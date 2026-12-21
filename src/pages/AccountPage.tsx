@@ -34,7 +34,7 @@ export const AccountPage: React.FC = () => {
   const links: { label: string; to?: string; icon: HopkidWebIconName; info?: string }[] = [
     { label: `My Orders (${orders.length})`, to: '/orders', icon: 'orders' },
     { label: `My Wishlist (${wishlist.length})`, to: '/wishlist', icon: 'heart' },
-    { label: `Saved Addresses (${addresses.length})`, to: '/checkout', icon: 'mapPin' },
+    { label: `My Addresses (${addresses.length})`, to: '/addresses', icon: 'mapPin' },
     { label: 'Payment Methods', to: '/checkout', icon: 'card' },
     { label: 'Coupons & Offers', to: '/offers', icon: 'coupon' },
     {

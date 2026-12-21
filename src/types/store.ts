@@ -70,9 +70,15 @@ export interface Address {
   label: string;
   name: string;
   phone: string;
+  alternatePhone?: string;
   line: string;
+  houseNumber?: string;
+  streetAddress?: string;
+  landmark?: string;
   city: string;
+  state?: string;
   pincode: string;
+  addressType?: 'Home' | 'Work' | 'Other';
   isDefault?: boolean;
 }
 
