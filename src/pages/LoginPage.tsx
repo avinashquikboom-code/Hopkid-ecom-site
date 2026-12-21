@@ -10,11 +10,10 @@ import { SignupForm } from '../components/auth/SignupForm';
 import { SocialAuthButtons } from '../components/auth/SocialAuthButtons';
 import { useStore } from '../context/StoreContext';
 import { WEB_SESSION_EXPIRED_NOTICE_KEY } from '../services/apiClient';
-import { registerWebCustomer } from '../services/storeService';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
-  const { loginCustomer } = useStore();
+  const { loginCustomer, signupCustomer } = useStore();
 
   const [mode, setMode] = useState<AuthTabMode | 'forgot'>('login');
   const [sessionNotice, setSessionNotice] = useState<string | null>(null);
@@ -52,22 +51,9 @@ export const LoginPage: React.FC = () => {
     email: string;
     password: string;
   }) => {
-    try {
-      await registerWebCustomer({
-        fullName: payload.name,
-        email: payload.email,
-        phone: payload.mobile,
-        password: payload.password,
-      });
-      const loginRes = await loginCustomer(payload.email, payload.password);
-      if (loginRes.ok) navigate('/');
-      return loginRes;
-    } catch (err) {
-      return {
-        ok: false,
-        error: err instanceof Error ? err.message : 'Unable to create your account. Please try again.',
-      };
-    }
+    const res = await signupCustomer(payload.name, payload.email, payload.password, payload.mobile);
+    if (res.ok) navigate('/');
+    return res;
   };
 
   const activeTab: AuthTabMode = mode === 'signup' ? 'signup' : 'login';

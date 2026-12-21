@@ -35,7 +35,7 @@ export const CartPage: React.FC = () => {
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
         <EmptyState
           icon="cart"
-          title="Your Hopkid cart is empty"
+          title="Your bag is waiting for something cute!"
           subtitle="Add adorable kids outfits, hoodies, or toys to get started."
           actionLabel="Continue Shopping"
           onAction={() => navigate('/shop')}
