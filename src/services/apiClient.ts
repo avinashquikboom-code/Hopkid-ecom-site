@@ -137,6 +137,8 @@ export async function apiRequest<T>(
       headers,
       signal: options.signal || controller.signal,
     });
+  } catch {
+    throw new Error('Unable to connect. Check your internet connection.');
   } finally {
     clearTimeout(timer);
   }
@@ -159,11 +161,27 @@ export async function apiRequest<T>(
 
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const msg =
+    const serverMsg =
       json?.message ||
+      json?.error ||
       (Array.isArray(json?.errors) && json.errors[0]?.message) ||
-      `Request failed (${res.status})`;
-    throw new Error(msg);
+      '';
+    const mappedByStatus: Record<number, string> = {
+      400: serverMsg || 'Please enter valid login details.',
+      401: 'Invalid mobile number/email or password.',
+      403: serverMsg || 'Your account is inactive or access is restricted.',
+      404: 'Authentication service is unavailable.',
+      409: serverMsg || 'Account conflict. Please contact support.',
+      429: 'Too many attempts. Please try again later.',
+      500: 'Something went wrong. Please try again later.',
+    };
+    const msg =
+      res.status >= 500
+        ? 'Something went wrong. Please try again later.'
+        : mappedByStatus[res.status] || serverMsg || `Request failed (${res.status})`;
+    const err = new Error(msg) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
   }
 
   return json as T;
