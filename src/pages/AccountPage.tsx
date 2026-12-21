@@ -54,19 +54,29 @@ export const AccountPage: React.FC = () => {
     },
   ];
 
+  const displayName = isAuthenticated ? (profile.name || profile.email || 'Account') : 'Guest';
+  const initials = displayName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('') || 'G';
+
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-gradient-to-r from-mint to-[#FFE4D4] p-6">
         <div className="flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-xl font-extrabold text-white">
-            PS
+            {initials}
           </div>
           <div>
             <h1 className="text-xl font-extrabold text-ink">
-              {profile.name}
+              {displayName}
             </h1>
-            <p className="text-sm font-semibold text-ink-muted">{profile.phone}</p>
-            <p className="text-xs text-ink-muted">{profile.email}</p>
+            <p className="text-sm font-semibold text-ink-muted">{isAuthenticated ? (profile.phone || '—') : 'Sign in to manage your account'}</p>
+            {isAuthenticated && profile.email && (
+              <p className="text-xs text-ink-muted">{profile.email}</p>
+            )}
           </div>
         </div>
 

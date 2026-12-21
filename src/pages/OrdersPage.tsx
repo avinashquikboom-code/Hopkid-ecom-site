@@ -51,9 +51,9 @@ export const OrdersPage: React.FC = () => {
       {filtered.length === 0 ? (
         <EmptyState
           icon="orders"
-          title="No orders found"
-          subtitle="Orders matching this status will appear here."
-          actionLabel="Explore Shop"
+          title="No orders yet!"
+          subtitle="Orders you place through checkout will appear here."
+          actionLabel="Start Shopping"
           onAction={() => navigate('/shop')}
         />
       ) : (

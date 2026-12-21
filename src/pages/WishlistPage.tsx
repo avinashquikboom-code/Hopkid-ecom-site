@@ -24,9 +24,9 @@ export const WishlistPage: React.FC = () => {
       {items.length === 0 ? (
         <EmptyState
           icon="heart"
-          title="Your wishlist is empty"
+          title="No favourites yet!"
           subtitle="Save your favorite kids fashion & toys to revisit anytime."
-          actionLabel="Discover Styles"
+          actionLabel="Explore Products"
           onAction={() => navigate('/shop')}
         />
       ) : (

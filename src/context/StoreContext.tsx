@@ -5,10 +5,6 @@ import {
   clearServerCart,
   createMyAddress,
   createWebOrder,
-  DEMO_ADDRESSES,
-  DEMO_ORDERS,
-  DEMO_PRODUCTS,
-  DEMO_PROFILE,
   fetchMyAddresses,
   fetchMyCart,
   fetchMyOrders,
@@ -76,7 +72,7 @@ interface StoreContextValue {
   addAddress: (address: Omit<Address, 'id'>) => void;
   placeOrder: (params: { address: string; paymentMethod: string; deliveryFee: number }) => Promise<CustomerOrder>;
   loginCustomer: (identifier: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  signupCustomer: (name: string, identifier: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  signupCustomer: (name: string, identifier: string, password: string, mobile?: string) => Promise<{ ok: boolean; error?: string }>;
   updateCustomerProfile: (payload: { fullName?: string; email?: string; phone?: string }) => Promise<{ ok: boolean; error?: string }>;
   loginSocial: () => void;
   logoutCustomer: () => void;
@@ -84,41 +80,45 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
+const EMPTY_PROFILE: CustomerProfile = { name: '', email: '', phone: '' };
+const STORAGE_VERSION_KEY = 'hopkid_web_state_v2';
+const LEGACY_DEMO_IDS = new Set(['p1', 'p2', 'p3']);
+
+function clearLegacyDemoStorageOnce(): void {
+  try {
+    if (localStorage.getItem(STORAGE_VERSION_KEY) !== '1') {
+      localStorage.removeItem('hopkid_web_cart');
+      localStorage.removeItem('hopkid_web_wishlist');
+      localStorage.setItem(STORAGE_VERSION_KEY, '1');
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  clearLegacyDemoStorageOnce();
+
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('hopkid_web_cart');
-      if (saved) return JSON.parse(saved) as CartItem[];
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
+      }
     } catch {
       // ignore storage parse error
     }
-    return [
-      {
-        product: DEMO_PRODUCTS[0],
-        size: '3–4 Y',
-        color: DEMO_PRODUCTS[0].colors[0].name,
-        quantity: 1,
-      },
-      {
-        product: DEMO_PRODUCTS[1],
-        size: '5–6 Y',
-        color: DEMO_PRODUCTS[1].colors[0].name,
-        quantity: 1,
-      },
-    ];
+    return [];
   });
 
-  const [wishlist, setWishlist] = useState<string[]>(['p1', 'p3']);
-  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(['p1', 'p2', 'p3']);
-  const [recentSearches, setRecentSearches] = useState<string[]>([
-    'Dino T-Shirt',
-    'Purple Hoodie',
-    'Frill Dress',
-  ]);
-  const [orders, setOrders] = useState<CustomerOrder[]>(DEMO_ORDERS);
-  const [addresses, setAddresses] = useState<Address[]>(DEMO_ADDRESSES);
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [orders, setOrders] = useState<CustomerOrder[]>([]);
+  const [addresses, setAddresses] = useState<Address[]>([]);
   const [appliedCoupon, setAppliedCoupon] = useState<StoreCoupon | null>(null);
   const [profile, setProfile] = useState<CustomerProfile>(() => {
     try {
@@ -127,22 +127,37 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch {
       // ignore
     }
-    return DEMO_PROFILE;
+    return EMPTY_PROFILE;
   });
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     try {
-      return Boolean(getWebAccessToken()) || localStorage.getItem('hopkid_web_auth') === '1';
+      return Boolean(getWebAccessToken());
     } catch {
       return false;
     }
   });
 
+  const resetCustomerState = () => {
+    setCart([]);
+    setWishlist([]);
+    setOrders([]);
+    setAddresses([]);
+    setAppliedCoupon(null);
+    setRecentlyViewed([]);
+    setProfile(EMPTY_PROFILE);
+    try {
+      localStorage.removeItem('hopkid_web_cart');
+      localStorage.removeItem('hopkid_web_profile');
+      localStorage.removeItem('hopkid_web_auth');
+    } catch {
+      // ignore
+    }
+  };
+
   useEffect(() => {
     const onExpired = () => {
       setIsAuthenticated(false);
-      setProfile(DEMO_PROFILE);
-      setOrders(DEMO_ORDERS);
-      setAddresses(DEMO_ADDRESSES);
+      resetCustomerState();
     };
     window.addEventListener(WEB_SESSION_EXPIRED_EVENT, onExpired);
     return () => window.removeEventListener(WEB_SESSION_EXPIRED_EVENT, onExpired);
@@ -156,10 +171,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
         localStorage.setItem('hopkid_web_profile', JSON.stringify(p));
       })
       .catch(() => {});
-    fetchMyAddresses().then((list) => { if (list.length) setAddresses(list); }).catch(() => {});
-    fetchMyOrders().then((list) => setOrders(list)).catch(() => {});
-    fetchMyCart().then((items) => setCart(items)).catch(() => {});
-    fetchMyWishlist().then((ids) => setWishlist(ids)).catch(() => {});
+    fetchMyAddresses().then((list) => setAddresses(list)).catch(() => setAddresses([]));
+    fetchMyOrders().then((list) => setOrders(list)).catch(() => setOrders([]));
+    fetchMyCart().then((items) => setCart(items)).catch(() => setCart([]));
+    fetchMyWishlist().then((ids) => setWishlist(ids)).catch(() => setWishlist([]));
   }, [isAuthenticated]);
 
   useEffect(() => {
@@ -436,36 +451,56 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   const syncOnAuthSuccess = async (data: any) => {
-    setWebAccessToken(data.accessToken);
+    const customer = data?.customer || data?.user || data;
+    setWebAccessToken(data.accessToken || data.token);
     if (data.refreshToken) setWebRefreshToken(data.refreshToken);
     const nextProfile: CustomerProfile = {
-      name: data.user?.fullName || data.fullName || 'Customer',
-      email: data.user?.email || data.email || '',
-      phone: data.user?.phone || data.phone || '',
+      name: customer?.fullName || customer?.name || 'Customer',
+      email: customer?.email || '',
+      phone: customer?.phone || customer?.mobile || '',
     };
-    setProfile(nextProfile);
-    setIsAuthenticated(true);
-    localStorage.setItem('hopkid_web_auth', '1');
-    localStorage.setItem('hopkid_web_profile', JSON.stringify(nextProfile));
 
     const guestCartItems = cart
+      .filter((c) => c.product?.id && !LEGACY_DEMO_IDS.has(c.product.id))
       .map((c) => ({
         variantId: c.variantId || c.product.defaultVariantId || '',
         quantity: c.quantity,
       }))
       .filter((i) => Boolean(i.variantId));
 
-    if (guestCartItems.length > 0) {
-      await mergeServerCart(guestCartItems).then((items) => setCart(items)).catch(() => {});
-    } else {
-      await fetchMyCart().then((items) => setCart(items)).catch(() => {});
+    const guestWishlist = wishlist.filter((id) => !LEGACY_DEMO_IDS.has(id));
+
+    setCart([]);
+    setWishlist([]);
+    setOrders([]);
+    setAddresses([]);
+    setAppliedCoupon(null);
+    setProfile(nextProfile);
+    setIsAuthenticated(true);
+    try {
+      localStorage.removeItem('hopkid_web_cart');
+      localStorage.setItem('hopkid_web_auth', '1');
+      localStorage.setItem('hopkid_web_profile', JSON.stringify(nextProfile));
+    } catch {
+      // ignore
     }
 
-    if (wishlist.length > 0) {
-      await mergeServerWishlist(wishlist).then((ids) => setWishlist(ids)).catch(() => {});
+    if (guestCartItems.length > 0) {
+      await mergeServerCart(guestCartItems).then((items) => setCart(items)).catch(() => setCart([]));
     } else {
-      await fetchMyWishlist().then((ids) => setWishlist(ids)).catch(() => {});
+      await fetchMyCart().then((items) => setCart(items)).catch(() => setCart([]));
     }
+
+    if (guestWishlist.length > 0) {
+      await mergeServerWishlist(guestWishlist).then((ids) => setWishlist(ids)).catch(() => setWishlist([]));
+    } else {
+      await fetchMyWishlist().then((ids) => setWishlist(ids)).catch(() => setWishlist([]));
+    }
+
+    await Promise.all([
+      fetchMyOrders().then((list) => setOrders(list)).catch(() => setOrders([])),
+      fetchMyAddresses().then((list) => setAddresses(list)).catch(() => setAddresses([])),
+    ]);
   };
 
   const loginCustomer = async (identifier: string, password: string) => {
@@ -484,7 +519,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   };
 
-  const signupCustomer = async (name: string, identifier: string, password: string) => {
+  const signupCustomer = async (name: string, identifier: string, password: string, mobile?: string) => {
     if (!name.trim() || !identifier.trim() || password.length < 6) {
       return {
         ok: false,
@@ -493,7 +528,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     }
     try {
       const email = identifier.includes('@') ? identifier.trim() : `${identifier.trim()}@hopkid.in`;
-      const phone = !identifier.includes('@') ? identifier.trim() : undefined;
+      const phone = mobile?.trim() || (!identifier.includes('@') ? identifier.trim() : undefined);
       const data = await registerWebCustomer({ fullName: name.trim(), email, phone, password });
       if (data?.accessToken) {
         await syncOnAuthSuccess(data);
@@ -534,7 +569,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     void logoutWebCustomer(getWebRefreshToken());
     clearWebSession(false);
     setIsAuthenticated(false);
-    setProfile(DEMO_PROFILE);
+    resetCustomerState();
   };
 
   return (
