@@ -692,40 +692,6 @@ export async function fetchMyLoyalty(): Promise<{ loyaltyPoints: number; transac
   return json?.data || { loyaltyPoints: 0, transactions: [] };
 }
 
-export async function updateMyAddress(id: string, address: Partial<Omit<Address, 'id'>>): Promise<Address> {
-  const json = await apiRequest<any>(`/customers/me/addresses/${id}`, {
-    method: 'PATCH',
-    body: JSON.stringify({
-      ...(address.label !== undefined ? { label: address.label } : {}),
-      ...(address.name !== undefined ? { recipientName: address.name } : {}),
-      ...(address.phone !== undefined ? { phone: address.phone } : {}),
-      ...(address.line !== undefined ? { line1: address.line } : {}),
-      ...(address.city !== undefined ? { city: address.city } : {}),
-      ...(address.pincode !== undefined ? { postalCode: address.pincode } : {}),
-      ...(address.isDefault !== undefined ? { isDefault: address.isDefault } : {}),
-    }),
-  });
-  const a = json?.data;
-  return {
-    id: a.id,
-    label: a.label || 'Home',
-    name: a.recipientName || 'Customer',
-    phone: a.phone || '',
-    line: [a.line1, a.line2].filter(Boolean).join(', '),
-    city: a.city,
-    pincode: a.postalCode,
-    isDefault: Boolean(a.isDefault),
-  };
-}
-
-export async function setDefaultMyAddress(id: string): Promise<void> {
-  await apiRequest(`/customers/me/addresses/${id}/default`, { method: 'PATCH' });
-}
-
-export async function deleteMyAddress(id: string): Promise<void> {
-  await apiRequest(`/customers/me/addresses/${id}`, { method: 'DELETE' });
-}
-
 function mapServerCartItems(cartData: any): CartItem[] {
   const items = cartData?.items || [];
   return items.map((ci: any) => {
@@ -823,46 +789,80 @@ export async function logoutWebCustomer(refreshToken: string | null) {
   }).catch(() => {});
 }
 
+const mapServerAddress = (a: any): Address => ({
+  id: String(a.id),
+  label: a.addressType || a.label || 'Home',
+  name: a.fullName || a.recipientName || 'Customer',
+  phone: a.mobileNumber || a.phone || '',
+  alternatePhone: a.alternateMobileNumber || '',
+  houseNumber: a.houseNumber || a.line1 || '',
+  streetAddress: a.streetAddress || a.line2 || '',
+  landmark: a.landmark || '',
+  line: [a.houseNumber || a.line1, a.streetAddress || a.line2].filter(Boolean).join(', '),
+  city: a.city || '',
+  state: a.state || '',
+  pincode: a.pincode || a.postalCode || '',
+  addressType: (['Home', 'Work', 'Other'].includes(a.addressType || a.label)
+    ? a.addressType || a.label
+    : 'Home') as 'Home' | 'Work' | 'Other',
+  isDefault: Boolean(a.isDefault),
+});
+
 export async function fetchMyAddresses(): Promise<Address[]> {
-  const json = await apiRequest<any>('/customers/me/addresses');
-  return (json?.data || []).map((a: any) => ({
-    id: a.id,
-    label: a.label || 'Home',
-    name: a.recipientName || 'Customer',
-    phone: a.phone || '',
-    line: [a.line1, a.line2].filter(Boolean).join(', '),
-    city: a.city,
-    pincode: a.postalCode,
-    isDefault: Boolean(a.isDefault),
-  }));
+  const json = await apiRequest<any>('/customers/addresses');
+  return (json?.data || []).map(mapServerAddress);
 }
 
 export async function createMyAddress(address: Omit<Address, 'id'>): Promise<Address> {
-  const json = await apiRequest<any>('/customers/me/addresses', {
+  const json = await apiRequest<any>('/customers/addresses', {
     method: 'POST',
     body: JSON.stringify({
-      label: address.label || 'Home',
-      recipientName: address.name,
-      phone: address.phone,
-      line1: address.line,
+      fullName: address.name,
+      mobileNumber: address.phone,
+      alternateMobileNumber: address.alternatePhone || null,
+      pincode: address.pincode,
+      houseNumber: address.houseNumber || address.line,
+      streetAddress: address.streetAddress || '',
+      landmark: address.landmark || null,
       city: address.city,
-      state: 'Maharashtra',
-      postalCode: address.pincode,
-      country: 'India',
+      state: address.state || '',
+      addressType: address.addressType || address.label || 'Home',
       isDefault: Boolean(address.isDefault),
     }),
   });
-  const a = json?.data;
-  return {
-    id: a.id,
-    label: a.label,
-    name: address.name,
-    phone: address.phone,
-    line: a.line1,
-    city: a.city,
-    pincode: a.postalCode,
-    isDefault: Boolean(a.isDefault),
-  };
+  return mapServerAddress(json?.data);
+}
+
+export async function updateMyAddress(
+  id: string,
+  address: Partial<Omit<Address, 'id'>>
+): Promise<Address> {
+  const json = await apiRequest<any>(`/customers/addresses/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      fullName: address.name,
+      mobileNumber: address.phone,
+      alternateMobileNumber: address.alternatePhone || null,
+      pincode: address.pincode,
+      houseNumber: address.houseNumber || address.line,
+      streetAddress: address.streetAddress || '',
+      landmark: address.landmark || null,
+      city: address.city,
+      state: address.state || '',
+      addressType: address.addressType || address.label || 'Home',
+      isDefault: address.isDefault,
+    }),
+  });
+  return mapServerAddress(json?.data);
+}
+
+export async function deleteMyAddress(id: string): Promise<void> {
+  await apiRequest(`/customers/addresses/${id}`, { method: 'DELETE' });
+}
+
+export async function setDefaultMyAddress(id: string): Promise<Address> {
+  const json = await apiRequest<any>(`/customers/addresses/${id}/default`, { method: 'PATCH' });
+  return mapServerAddress(json?.data);
 }
 
 export async function fetchMyOrders(): Promise<CustomerOrder[]> {

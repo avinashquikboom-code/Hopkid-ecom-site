@@ -142,14 +142,94 @@
   animation: authCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Cart page smooth animations */
+@keyframes cartCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cartSummaryIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cartQtyPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.animate-cart-card {
+  animation: cartCardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-cart-summary {
+  animation: cartSummaryIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cart-item-removing {
+  opacity: 0 !important;
+  transform: translateX(-28px) scale(0.97) !important;
+  max-height: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, max-height 0.32s ease, margin 0.32s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-3d-wrap {
+    perspective: 900px;
+  }
+  .cart-3d-inner {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+    will-change: transform;
+  }
+  .cart-3d-wrap:hover .cart-3d-inner {
+    transform: translateY(-6px) rotateX(1.2deg) rotateY(-1.2deg);
+    box-shadow: 0 18px 34px -16px rgba(8, 124, 104, 0.22);
+  }
+}
+
+.cart-checkout-btn {
+  background-size: 200% auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+}
+.cart-checkout-btn:hover:not(:disabled) {
+  transform: scale(1.015);
+  background-position: right center;
+  box-shadow: 0 12px 24px -10px rgba(8, 124, 104, 0.45);
+}
+.cart-checkout-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hopkid-ticker,
   .animate-hopkid-fade-up,
   .animate-hopkid-float,
   .animate-auth-fade-in,
   .animate-auth-fade-up,
-  .animate-auth-card {
+  .animate-auth-card,
+  .animate-cart-card,
+  .animate-cart-summary {
     animation: none !important;
+  }
+  .cart-3d-wrap:hover .cart-3d-inner {
+    transform: none !important;
   }
   .scroll-reveal {
     opacity: 1 !important;

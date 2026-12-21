@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { EcommerceLayout } from './components/layout/EcommerceLayout';
 import { StoreProvider } from './context/StoreContext';
 import { AccountPage } from './pages/AccountPage';
+import { AddressesPage } from './pages/AddressesPage';
 import { CartPage } from './pages/CartPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CheckoutPage } from './pages/CheckoutPage';
@@ -36,6 +37,7 @@ export function App() {
           <Route path="/offers" element={<OffersPage />} />
           <Route path="/redeem" element={<RedeemCouponPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/addresses" element={<AddressesPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
