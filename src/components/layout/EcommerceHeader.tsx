@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useStore } from '../../context/StoreContext';
-import { HopkidIcon } from '../HopkidIcon';
+import { useStore } from '@/store/StoreContext';
+import { HopkidIcon } from '@/components/ui/HopkidIcon';
 import { MobileDrawer } from './MobileDrawer';
 import { SearchBar } from './SearchBar';
 

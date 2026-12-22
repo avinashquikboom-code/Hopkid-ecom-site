@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { useStore } from '../../context/StoreContext';
-import { HopkidIcon, type HopkidWebIconName } from '../HopkidIcon';
+import { useStore } from '@/store/StoreContext';
+import { HopkidIcon, type HopkidWebIconName } from '@/components/ui/HopkidIcon';
 
 const TABS: { label: string; to: string; icon: HopkidWebIconName; end?: boolean }[] = [
   { label: 'Home', to: '/', icon: 'home', end: true },
