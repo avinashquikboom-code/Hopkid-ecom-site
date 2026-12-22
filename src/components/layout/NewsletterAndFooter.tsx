@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { HopkidIcon } from '../HopkidIcon';
-import { ScrollReveal } from '../common/ScrollReveal';
+import { subscribeToNewsletter } from '@/features/newsletter/api';
+import { HopkidIcon } from '@/components/ui/HopkidIcon';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
 export const NewsletterSection: React.FC = () => {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     const clean = email.trim();
     if (!clean || !clean.includes('@') || !clean.includes('.')) {
@@ -16,9 +19,19 @@ export const NewsletterSection: React.FC = () => {
       setMessage('Please enter a valid email address.');
       return;
     }
-    setStatus('success');
-    setMessage('Welcome to the Hopkid Little Style Loop! Check your inbox for 10% off.');
-    setEmail('');
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await subscribeToNewsletter(clean);
+      setStatus('success');
+      setMessage('Welcome to the Hopkid Little Style Loop!');
+      setEmail('');
+    } catch (err) {
+      setStatus('error');
+      setMessage(err instanceof Error ? err.message : 'Unable to subscribe right now.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -53,6 +66,7 @@ export const NewsletterSection: React.FC = () => {
               />
               <button
                 type="submit"
+                disabled={submitting}
                 className="rounded-full bg-sunshine px-6 py-3 text-sm font-extrabold text-ink shadow-sm transition-transform hover:scale-[1.02] active:scale-95 cursor-pointer"
               >
                 Subscribe

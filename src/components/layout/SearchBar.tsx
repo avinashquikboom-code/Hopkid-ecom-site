@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useStore } from '../../context/StoreContext';
-import { DEMO_PRODUCTS } from '../../services/storeService';
-import { HopkidIcon } from '../HopkidIcon';
+import { useStore } from '@/store/StoreContext';
+import { fetchStoreProductsPaginated } from '@/features/catalog/api';
+import { useQuery } from '@/hooks/useQuery';
+import { HopkidIcon } from '@/components/ui/HopkidIcon';
 
 export const SearchBar: React.FC<{ className?: string }> = ({
   className = '',
@@ -14,15 +15,16 @@ export const SearchBar: React.FC<{ className?: string }> = ({
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebounced(query), 180);
+    const timer = setTimeout(() => setDebounced(query.trim()), 250);
     return () => clearTimeout(timer);
   }, [query]);
 
-  const suggestions = debounced.trim()
-    ? DEMO_PRODUCTS.filter((p) =>
-        p.name.toLowerCase().includes(debounced.trim().toLowerCase())
-      ).slice(0, 4)
-    : [];
+  const { data } = useQuery(
+    async () =>
+      debounced ? (await fetchStoreProductsPaginated({ search: debounced, limit: 4 })).items : [],
+    [debounced]
+  );
+  const suggestions = debounced ? (data ?? []) : [];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

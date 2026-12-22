@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HopkidIcon } from '../HopkidIcon';
+import { HopkidIcon } from '@/components/ui/HopkidIcon';
 
 export const NAV_LINKS = [
   { label: 'Shop', to: '/shop' },
@@ -9,7 +9,7 @@ export const NAV_LINKS = [
   { label: 'Baby', to: '/shop?category=baby' },
   { label: 'Toys', to: '/shop?category=toys' },
   { label: 'Accessories', to: '/shop?category=accessories' },
-  { label: 'New Arrivals', to: '/shop?tag=new' },
+  { label: 'New Arrivals', to: '/shop?sort=newest' },
   { label: 'Offers', to: '/offers' },
 ];
 
