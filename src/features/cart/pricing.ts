@@ -3,11 +3,14 @@ import type { CartItem } from './types';
 
 const GST_RATE = 0.05;
 
+/** Rounds to two decimals, as the server does. */
+export const toPaise = (amount: number) => Math.round(amount * 100) / 100;
+
 function couponDiscount(coupon: StoreCoupon | null, itemTotal: number): number {
   if (!coupon) return 0;
   if (coupon.isGiftCoupon) return Math.min(coupon.fixedBenefitAmount ?? 1000, itemTotal);
   if (itemTotal < coupon.minOrderAmount) return 0;
-  return Math.min(coupon.maxDiscount, Math.round((itemTotal * coupon.discountPercent) / 100));
+  return Math.min(coupon.maxDiscount, toPaise((itemTotal * coupon.discountPercent) / 100));
 }
 
 /** Totals before shipping. The server works out the final amount on its own. */

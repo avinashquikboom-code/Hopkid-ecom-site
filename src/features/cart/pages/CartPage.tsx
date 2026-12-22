@@ -4,6 +4,7 @@ import { RiArrowRightLine, RiCheckLine, RiLoader4Line, RiShieldCheckLine } from 
 import { HopkidIcon } from '@/components/ui/HopkidIcon';
 import { CartItemRow } from '@/features/orders/components/OrderComponents';
 import { EmptyState } from '@/components/ui/UIPrimitives';
+import { toPaise } from '@/features/cart/pricing';
 import type { CartItem } from '@/features/cart/types';
 import { fetchShippingOptions } from '@/features/orders/api';
 import { useQuery } from '@/hooks/useQuery';
@@ -27,7 +28,7 @@ export const CartPage: React.FC = () => {
 
   const { data: shippingOptions } = useQuery(() => fetchShippingOptions(itemTotal), [itemTotal]);
   const shipping = shippingOptions?.find((o) => o.code === 'standard')?.charge;
-  const grandTotal = Math.max(0, itemTotal - discountAmount + (shipping ?? 0));
+  const grandTotal = toPaise(Math.max(0, itemTotal - discountAmount + (shipping ?? 0)));
 
   const [couponInput, setCouponInput] = useState('');
   const [couponMsg, setCouponMsg] = useState<{ text: string; ok: boolean } | null>(null);
