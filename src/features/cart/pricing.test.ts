@@ -31,3 +31,8 @@ it('never discounts a gift coupon past the cart total', () => {
   const gift = { ...coupon, isGiftCoupon: true, fixedBenefitAmount: 5000 };
   expect(cartTotals(cart, gift).discountAmount).toBe(1000);
 });
+
+it('keeps the paise of a discount, so the total matches the server', () => {
+  const odd = [{ ...cart[0], product: { ...product, price: 197 } }];
+  expect(cartTotals(odd, { ...coupon, minOrderAmount: 0 }).discountAmount).toBe(39.4);
+});

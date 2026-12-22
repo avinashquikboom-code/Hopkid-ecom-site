@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { HopkidIcon, type HopkidWebIconName } from '@/components/ui/HopkidIcon';
 import { EmptyState, PrimaryButton } from '@/components/ui/UIPrimitives';
 import type { DeliveryMethod } from '@/features/orders/types';
+import { toPaise } from '@/features/cart/pricing';
 import { fetchShippingOptions } from '@/features/orders/api';
 import { useQuery } from '@/hooks/useQuery';
 import { useStore } from '@/store/StoreContext';
@@ -84,7 +85,7 @@ export const CheckoutPage: React.FC = () => {
   const shipping =
     shippingOptions?.find((o) => o.code === deliveryMethod) ?? shippingOptions?.[0];
   const deliveryFee = shipping?.charge ?? 0;
-  const totalPayable = Math.max(0, itemTotal - discountAmount + deliveryFee);
+  const totalPayable = toPaise(Math.max(0, itemTotal - discountAmount + deliveryFee));
 
   const toggleAddressForm = () => {
     setAddressError(null);

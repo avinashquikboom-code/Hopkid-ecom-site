@@ -8,8 +8,9 @@ import { fetchStoreBrands, fetchStoreCategories, fetchStoreProductsPaginated } f
 import { useQuery } from '@/hooks/useQuery';
 import type { StoreProduct } from '@/features/catalog/types';
 
-const SIZES = ['All', '1–2 Y', '3–4 Y', '5–6 Y', '7–8 Y', '0–6 M'];
-const AGES = ['All', '0–2 Years', '2–5 Years', '3–4 Years', '5–6 Years', '7–8 Years'];
+/** "All", the values on this page of products, and the current choice. */
+const filterOptions = (values: string[], selected: string) =>
+  Array.from(new Set(['All', selected, ...values.filter(Boolean)]));
 
 export const ProductListingPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -29,7 +30,7 @@ export const ProductListingPage: React.FC = () => {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const categories = useQuery(fetchStoreCategories, []).data ?? [];
   const storeBrands = useQuery(fetchStoreBrands, []).data ?? [];
-  const [paginated, setPaginated] = useState<StoreProduct[]>([]);
+  const [pageItems, setPageItems] = useState<StoreProduct[]>([]);
   const [totalProducts, setTotalProducts] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -60,19 +61,13 @@ export const ProductListingPage: React.FC = () => {
     })
       .then((res) => {
         if (cancelled) return;
-        const filteredLocal = res.items.filter((p) => {
-          if (size !== 'All' && !p.sizes.includes(size)) return false;
-          if (age !== 'All' && p.ageGroup !== age) return false;
-          if (p.discountPercent < minDiscount) return false;
-          return true;
-        });
-        setPaginated(filteredLocal);
+        setPageItems(res.items);
         setTotalProducts(res.meta.total);
         setTotalPages(Math.max(1, res.meta.totalPages || 1));
       })
       .catch((err: unknown) => {
         if (cancelled) return;
-        setPaginated([]);
+        setPageItems([]);
         setTotalProducts(0);
         setError(err instanceof Error ? err.message : 'Unable to load products.');
       })
@@ -82,12 +77,20 @@ export const ProductListingPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [category, brand, maxPrice, inStockOnly, sortBy, page, size, age, minDiscount]);
+  }, [category, brand, maxPrice, inStockOnly, sortBy, page]);
 
+  // The API has no size, age or discount filter, so these apply to the loaded page.
+  const paginated = pageItems.filter(
+    (p) =>
+      (size === 'All' || p.sizes.includes(size)) &&
+      (age === 'All' || p.ageGroup === age) &&
+      p.discountPercent >= minDiscount
+  );
+  const sizes = filterOptions(pageItems.flatMap((p) => p.sizes), size);
+  const ages = filterOptions(pageItems.map((p) => p.ageGroup), age);
   // Links use a slug, while the dropdowns use ids.
   const categoryValue = categories.find((c) => c.id === category || c.slug === category)?.id ?? category;
   const brandValue = storeBrands.find((b) => b.id === brand || b.slug === brand)?.id ?? brand;
-  const filtered = paginated;
 
   const resetFilters = () => {
     setCategory('all');
@@ -137,7 +140,7 @@ export const ProductListingPage: React.FC = () => {
           Size
         </label>
         <div className="mt-2 flex flex-wrap gap-1.5">
-          {SIZES.map((s) => (
+          {sizes.map((s) => (
             <button
               key={s}
               type="button"
@@ -163,7 +166,7 @@ export const ProductListingPage: React.FC = () => {
           onChange={(e) => setAge(e.target.value)}
           className="mt-1.5 h-10 w-full rounded-xl border border-line bg-white px-3 text-xs font-bold"
         >
-          {AGES.map((a) => (
+          {ages.map((a) => (
             <option key={a} value={a}>
               {a}
             </option>
@@ -242,7 +245,7 @@ export const ProductListingPage: React.FC = () => {
               : `${categories.find((c) => c.id === category || c.slug === category)?.name ?? category} Collection`}
           </h1>
           <p className="mt-1 text-xs font-semibold text-ink-muted">
-            Showing {totalProducts || filtered.length} products
+            Showing {totalProducts} products
           </p>
         </div>
 
