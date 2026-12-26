@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { apiData, apiRequest } from '@/lib/http';
+import { resolveMediaUrl } from '@/lib/media';
 import { mapBrand, mapCategory, mapProduct } from './mappers';
 import {
   brandSchema,
@@ -68,4 +69,37 @@ export async function fetchStoreCategories(): Promise<StoreCategory[]> {
 
 export async function fetchStoreBrands(): Promise<StoreBrand[]> {
   return (await apiData('/storefront/brands', z.array(brandSchema))).map(mapBrand);
+}
+
+export interface StoreBanner {
+  id: string;
+  title: string;
+  subtitle?: string | null;
+  description?: string | null;
+  imageUrl?: string | null;
+  desktopImageUrl?: string | null;
+  tabletImageUrl?: string | null;
+  mobileImageUrl?: string | null;
+  ctaText?: string | null;
+  redirectType?: string | null;
+  linkUrl?: string | null;
+  placement: string;
+  priority: number;
+}
+
+export async function fetchStorefrontBanners(
+  channel: 'WEB' | 'APP' = 'WEB',
+  placement = 'HOME_HERO'
+): Promise<StoreBanner[]> {
+  const qs = new URLSearchParams({ channel, placement });
+  const res = await apiRequest<any>(`/storefront/banners?${qs.toString()}`);
+  const list = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+  return list.map((b: any) => ({
+    ...b,
+    id: String(b.id),
+    imageUrl: b.imageUrl ? resolveMediaUrl(b.imageUrl) : null,
+    desktopImageUrl: b.desktopImageUrl ? resolveMediaUrl(b.desktopImageUrl) : null,
+    tabletImageUrl: b.tabletImageUrl ? resolveMediaUrl(b.tabletImageUrl) : null,
+    mobileImageUrl: b.mobileImageUrl ? resolveMediaUrl(b.mobileImageUrl) : null,
+  }));
 }
