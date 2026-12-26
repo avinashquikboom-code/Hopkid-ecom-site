@@ -23,6 +23,10 @@ const FALLBACK_SLIDE: StoreBanner = {
   mobileImageUrl: '/images/hero-kids.jpg',
   ctaText: 'Explore Collection',
   linkUrl: '/categories',
+  showPrimaryCta: true,
+  showSecondaryCta: true,
+  secondaryCtaText: 'Shop New Arrivals',
+  secondaryLinkUrl: '/shop?sort=newest',
   placement: 'HOME_HERO',
   priority: 0,
 };
@@ -65,8 +69,18 @@ export const HeroSection: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [slides.length]);
 
-  const isExternal = Boolean(current.linkUrl && /^https?:\/\//i.test(current.linkUrl));
-  const targetUrl = current.linkUrl || '/shop';
+  const showPrimary =
+    Boolean(current.showPrimaryCta) &&
+    Boolean(current.ctaText?.trim()) &&
+    Boolean(current.linkUrl?.trim());
+  const showSecondary =
+    Boolean(current.showSecondaryCta) &&
+    Boolean(current.secondaryCtaText?.trim()) &&
+    Boolean(current.secondaryLinkUrl?.trim());
+  const isPrimaryExternal = Boolean(current.linkUrl && /^https?:\/\//i.test(current.linkUrl));
+  const isSecondaryExternal = Boolean(
+    current.secondaryLinkUrl && /^https?:\/\//i.test(current.secondaryLinkUrl)
+  );
   const desktopSrc = current.desktopImageUrl || current.imageUrl || '/images/hero-kids.jpg';
   const tabletSrc = current.tabletImageUrl || desktopSrc;
   const mobileSrc = current.mobileImageUrl || tabletSrc;
@@ -117,33 +131,48 @@ export const HeroSection: React.FC = () => {
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              {isExternal ? (
-                <a
-                  href={targetUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition-all hover:scale-[1.02] hover:bg-brand-dark"
-                >
-                  <span>{current.ctaText || 'Shop Now'}</span>
-                  <HopkidIcon name="arrowRight" className="h-4 w-4" />
-                </a>
-              ) : (
-                <Link
-                  to={targetUrl}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition-all hover:scale-[1.02] hover:bg-brand-dark"
-                >
-                  <span>{current.ctaText || 'Shop Now'}</span>
-                  <HopkidIcon name="arrowRight" className="h-4 w-4" />
-                </Link>
-              )}
-              <Link
-                to="/shop?sort=newest"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-7 py-3.5 text-sm font-extrabold text-white backdrop-blur-md transition-all hover:bg-white hover:text-ink"
-              >
-                <span>Shop New Arrivals</span>
-              </Link>
-            </div>
+            {(showPrimary || showSecondary) && (
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                {showPrimary &&
+                  (isPrimaryExternal ? (
+                    <a
+                      href={current.linkUrl!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition-all hover:scale-[1.02] hover:bg-brand-dark"
+                    >
+                      <span>{current.ctaText}</span>
+                      <HopkidIcon name="arrowRight" className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <Link
+                      to={current.linkUrl!}
+                      className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition-all hover:scale-[1.02] hover:bg-brand-dark"
+                    >
+                      <span>{current.ctaText}</span>
+                      <HopkidIcon name="arrowRight" className="h-4 w-4" />
+                    </Link>
+                  ))}
+                {showSecondary &&
+                  (isSecondaryExternal ? (
+                    <a
+                      href={current.secondaryLinkUrl!}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-7 py-3.5 text-sm font-extrabold text-white backdrop-blur-md transition-all hover:bg-white hover:text-ink"
+                    >
+                      <span>{current.secondaryCtaText}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      to={current.secondaryLinkUrl!}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-7 py-3.5 text-sm font-extrabold text-white backdrop-blur-md transition-all hover:bg-white hover:text-ink"
+                    >
+                      <span>{current.secondaryCtaText}</span>
+                    </Link>
+                  ))}
+              </div>
+            )}
           </div>
         </div>
 

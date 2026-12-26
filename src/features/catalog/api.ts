@@ -83,6 +83,10 @@ export interface StoreBanner {
   ctaText?: string | null;
   redirectType?: string | null;
   linkUrl?: string | null;
+  showPrimaryCta?: boolean;
+  showSecondaryCta?: boolean;
+  secondaryCtaText?: string | null;
+  secondaryLinkUrl?: string | null;
   placement: string;
   priority: number;
 }
@@ -97,6 +101,10 @@ export async function fetchStorefrontBanners(
   return list.map((b: any) => ({
     ...b,
     id: String(b.id),
+    showPrimaryCta: Boolean(b.showPrimaryCta === true),
+    showSecondaryCta: Boolean(b.showSecondaryCta === true),
+    secondaryCtaText: b.secondaryCtaText ?? null,
+    secondaryLinkUrl: b.secondaryLinkUrl ?? null,
     imageUrl: b.imageUrl ? resolveMediaUrl(b.imageUrl) : null,
     desktopImageUrl: b.desktopImageUrl ? resolveMediaUrl(b.desktopImageUrl) : null,
     tabletImageUrl: b.tabletImageUrl ? resolveMediaUrl(b.tabletImageUrl) : null,
