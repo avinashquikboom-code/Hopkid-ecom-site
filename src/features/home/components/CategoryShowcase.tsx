@@ -2,6 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { HopkidIcon } from '@/components/ui/HopkidIcon';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { CategoryCard } from '@/features/catalog/components/CategoryCard';
+import { fetchStoreCategories } from '@/features/catalog/api';
+import { useQuery } from '@/hooks/useQuery';
 
 const EDITORIAL_CATEGORIES = [
   {
@@ -48,9 +51,39 @@ const EDITORIAL_CATEGORIES = [
   },
 ];
 
-export const CategoryShowcase: React.FC = () => (
-  <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16">
-    <ScrollReveal animation="fade-up">
+export const CategoryShowcase: React.FC = () => {
+  const { data: liveCategories } = useQuery(fetchStoreCategories, []);
+
+  return (
+    <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:py-16">
+      {liveCategories && liveCategories.length > 0 && (
+        <div className="mb-12">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
+                Browse Store
+              </span>
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                Shop by Category
+              </h2>
+            </div>
+            <Link
+              to="/categories"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-dark hover:text-brand"
+            >
+              View All Categories
+              <HopkidIcon name="arrowRight" className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+            {liveCategories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <ScrollReveal animation="fade-up">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-widest text-brand">
@@ -104,5 +137,6 @@ export const CategoryShowcase: React.FC = () => (
         </Link>
       ))}
     </ScrollReveal>
-  </section>
-);
+    </section>
+  );
+};
