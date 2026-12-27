@@ -86,8 +86,8 @@ export const HeroSection: React.FC = () => {
   const mobileSrc = current.mobileImageUrl || tabletSrc;
 
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
-      {/* Responsive Banner Photography */}
+    <section className="relative overflow-hidden bg-white text-white">
+      {/* Responsive Banner Photography — rendered directly with original colors & brightness */}
       <div className="relative flex min-h-[520px] items-center sm:min-h-[600px] lg:min-h-[660px]">
         <picture className="absolute inset-0 h-full w-full">
           <source media="(max-width: 639px)" srcSet={mobileSrc} />
@@ -99,18 +99,20 @@ export const HeroSection: React.FC = () => {
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = '/images/hero-kids.jpg';
             }}
-            className={`h-full w-full object-cover object-center transition-all duration-[1.0s] ease-out ${
-              loaded ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+            className={`h-full w-full object-cover object-center transition-transform duration-[1.0s] ease-out ${
+              loaded ? 'scale-100' : 'scale-105'
             }`}
           />
         </picture>
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(95deg, rgba(23,19,34,0.82) 0%, rgba(22,143,125,0.52) 52%, rgba(23,19,34,0.22) 100%)',
-          }}
-        />
+        {banners.length === 0 && (
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(95deg, rgba(23,19,34,0.68) 0%, rgba(23,19,34,0.22) 50%, rgba(23,19,34,0) 100%)',
+            }}
+          />
+        )}
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-6 lg:py-24">
           <div className="max-w-2xl">

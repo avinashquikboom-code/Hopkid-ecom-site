@@ -18,7 +18,8 @@ import {
 } from '@/components/ui/UIPrimitives';
 import { useStore } from '@/store/StoreContext';
 import { useQuery } from '@/hooks/useQuery';
-import { fetchStoreProductBySlug } from '@/features/catalog/api';
+import { fetchProductSizeGuide, fetchStoreProductBySlug } from '@/features/catalog/api';
+import { SizeGuideContent, SizeGuideModal } from '@/features/catalog/components/SizeGuideModal';
 import type { StoreProduct } from '@/features/catalog/types';
 
 export const ProductDetailsPage: React.FC = () => {
@@ -88,6 +89,12 @@ const ProductDetails: React.FC<{ product: StoreProduct; related: StoreProduct[] 
   const recentItems = related.filter(
     (p) => recentlyViewed.includes(p.id) && p.id !== product.id
   ).slice(0, 4);
+
+  const { data: sizeGuide, loading: sizeGuideLoading } = useQuery(
+    () => fetchProductSizeGuide(product.id),
+    [product.id]
+  );
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-12 px-4 py-6 pb-24 sm:px-6 lg:pb-10">
@@ -178,9 +185,20 @@ const ProductDetails: React.FC<{ product: StoreProduct; related: StoreProduct[] 
           />
 
           <div>
-            <p className="mb-2 text-xs font-extrabold uppercase text-ink-muted">
-              Select Size
-            </p>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-xs font-extrabold uppercase text-ink-muted">
+                Select Size
+              </p>
+              {sizeGuide && (
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-extrabold text-brand underline underline-offset-4 hover:text-brand-dark"
+                >
+                  Size Guide
+                </button>
+              )}
+            </div>
             <SizeSelector
               sizes={product.sizes}
               selected={selectedSize}
@@ -268,9 +286,15 @@ const ProductDetails: React.FC<{ product: StoreProduct; related: StoreProduct[] 
                 </div>
               )}
               {activeTab === 'size' && (
-                <p>
-                  1–2 Y (Chest 21 in), 3–4 Y (Chest 23 in), 5–6 Y (Chest 25 in), 7–8 Y (Chest 27 in).
-                </p>
+                sizeGuideLoading ? (
+                  <p className="py-4 text-xs text-ink-muted">Loading size guide…</p>
+                ) : sizeGuide ? (
+                  <SizeGuideContent guide={sizeGuide} />
+                ) : (
+                  <p className="py-4 text-xs text-ink-muted">
+                    No size guide is configured for this product yet.
+                  </p>
+                )
               )}
               {activeTab === 'shipping' && (
                 <p>
@@ -304,6 +328,13 @@ const ProductDetails: React.FC<{ product: StoreProduct; related: StoreProduct[] 
           />
         </section>
       )}
+
+      <SizeGuideModal
+        open={sizeGuideOpen}
+        onClose={() => setSizeGuideOpen(false)}
+        guide={sizeGuide ?? null}
+        loading={sizeGuideLoading}
+      />
 
       {/* Mobile Sticky Bottom CTA matching Reference */}
       <div className="fixed right-0 bottom-16 left-0 z-30 flex flex-col gap-2 border-t border-line bg-white px-4 py-2.5 sm:hidden">
