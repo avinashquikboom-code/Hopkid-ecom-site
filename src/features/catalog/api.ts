@@ -91,6 +91,35 @@ export interface StoreBanner {
   priority: number;
 }
 
+export interface StoreSizeGuide {
+  id: string;
+  name: string;
+  description?: string | null;
+  genderAgeGroup?: string | null;
+  measurementUnit: 'INCHES' | 'CM';
+  displayType: 'TABLE' | 'IMAGE' | 'BOTH';
+  imageUrl?: string | null;
+  mobileImageUrl?: string | null;
+  instructions?: string | null;
+  notes?: string | null;
+  columns: { id: string; columnName: string; displayOrder: number }[];
+  rows: { id: string; sizeLabel: string; measurementValues: Record<string, string>; displayOrder: number }[];
+  matchedBy?: 'product' | 'subcategory' | 'category';
+}
+
+export async function fetchProductSizeGuide(idOrSlug: string): Promise<StoreSizeGuide | null> {
+  const res = await apiRequest<{ data?: StoreSizeGuide | null }>(
+    `/storefront/products/${encodeURIComponent(idOrSlug)}/size-guide`
+  );
+  const g = res?.data;
+  if (!g) return null;
+  return {
+    ...g,
+    imageUrl: g.imageUrl ? resolveMediaUrl(g.imageUrl) : null,
+    mobileImageUrl: g.mobileImageUrl ? resolveMediaUrl(g.mobileImageUrl) : null,
+  };
+}
+
 export async function fetchStorefrontBanners(
   channel: 'WEB' | 'APP' = 'WEB',
   placement = 'HOME_HERO'
