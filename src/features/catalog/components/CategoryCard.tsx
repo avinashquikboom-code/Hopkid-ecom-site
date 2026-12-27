@@ -17,22 +17,30 @@ export const CategoryCard: React.FC<{ category: StoreCategory }> = ({
   return (
     <Link
       to={`/shop?category=${encodeURIComponent(category.id)}`}
-      className={`group flex flex-col items-center justify-center gap-3 rounded-2xl border border-line p-5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-sm ${category.bg}`}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-sm"
     >
-      <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-white text-brand shadow-2xs transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24">
+      <div
+        className={`relative flex aspect-square w-full items-center justify-center overflow-hidden ${
+          showImage ? 'bg-white' : category.bg
+        }`}
+      >
         {showImage ? (
           <img
             src={category.image}
             alt={category.name}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <HopkidIcon name={category.icon} className="h-8 w-8" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-brand shadow-2xs transition-transform duration-300 group-hover:scale-105">
+            <HopkidIcon name={category.icon} className="h-7 w-7" />
+          </div>
         )}
       </div>
-      <span className="text-sm font-bold text-ink">{category.name}</span>
+      <div className="px-3 py-3">
+        <span className="line-clamp-2 text-sm font-bold text-ink">{category.name}</span>
+      </div>
     </Link>
   );
 };
