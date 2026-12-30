@@ -4,7 +4,13 @@ import { HopkidIcon, type HopkidWebIconName } from '@/components/ui/HopkidIcon';
 import { EmptyState, PrimaryButton } from '@/components/ui/UIPrimitives';
 import type { DeliveryMethod } from '@/features/orders/types';
 import { toPaise } from '@/features/cart/pricing';
-import { fetchShippingOptions } from '@/features/orders/api';
+import {
+  createRazorpayOrder,
+  fetchShippingOptions,
+  reportRazorpayFailure,
+  verifyRazorpayPayment,
+} from '@/features/orders/api';
+import { loadRazorpayScript } from '@/features/orders/razorpay';
 import { useQuery } from '@/hooks/useQuery';
 import { useStore } from '@/store/StoreContext';
 
@@ -119,7 +125,91 @@ export const CheckoutPage: React.FC = () => {
         paymentMethod,
         deliveryMethod: shipping.code,
       });
-      navigate(`/order-success/${encodeURIComponent(order.id)}`);
+
+      const isCod = paymentMethod.toLowerCase().includes('cash');
+      if (isCod) {
+        navigate(`/order-success/${encodeURIComponent(order.id)}`);
+        return;
+      }
+
+      // Online payment flow via shared backend Razorpay service
+      const loaded = await loadRazorpayScript();
+      if (!loaded || !window.Razorpay) {
+        setOrderError('Unable to load Razorpay Checkout. Your order is saved as pending — please retry payment from your orders.');
+        setPlacing(false);
+        return;
+      }
+
+      const rzp = await createRazorpayOrder(order.id);
+      if (rzp.alreadyPaid) {
+        navigate(`/order-success/${encodeURIComponent(order.id)}`);
+        return;
+      }
+      if (!rzp.keyId || !rzp.razorpayOrderId || !rzp.amountPaise) {
+        setOrderError('Razorpay payment session could not be initialized. Please try again.');
+        setPlacing(false);
+        return;
+      }
+
+      const options = {
+        key: rzp.keyId,
+        amount: rzp.amountPaise,
+        currency: rzp.currency || 'INR',
+        name: 'Hopkid',
+        description: `Order ${rzp.orderNo || order.id}${rzp.isTest ? ' (Test Mode)' : ''}`,
+        order_id: rzp.razorpayOrderId,
+        prefill: {
+          name: rzp.prefill?.name || activeAddress.name || '',
+          email: rzp.prefill?.email || '',
+          contact: rzp.prefill?.contact || activeAddress.phone || '',
+        },
+        theme: { color: '#3C9F89' },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            await verifyRazorpayPayment(order.id, {
+              razorpayOrderId: response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+              razorpaySignature: response.razorpay_signature,
+            });
+            navigate(`/order-success/${encodeURIComponent(order.id)}`);
+          } catch (verifyErr) {
+            setOrderError(
+              verifyErr instanceof Error
+                ? verifyErr.message
+                : 'Payment verification failed. Please contact support with your payment reference.'
+            );
+            setPlacing(false);
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            void reportRazorpayFailure(order.id, {
+              razorpayOrderId: rzp.razorpayOrderId,
+              code: 'PAYMENT_CANCELLED',
+              description: 'Payment cancelled by customer.',
+            }).catch(() => {});
+            setOrderError('Payment was cancelled. Your order is saved as pending and you can retry payment anytime.');
+            setPlacing(false);
+          },
+        },
+      };
+
+      const checkout = new window.Razorpay(options);
+      checkout.on('payment.failed', (resp: any) => {
+        const errInfo = resp?.error || {};
+        void reportRazorpayFailure(order.id, {
+          razorpayOrderId: rzp.razorpayOrderId,
+          code: errInfo.code,
+          description: errInfo.description || 'Payment failed.',
+        }).catch(() => {});
+        setOrderError(errInfo.description || 'Payment failed. Please retry.');
+        setPlacing(false);
+      });
+      checkout.open();
     } catch (err) {
       setOrderError(err instanceof Error ? err.message : 'Unable to place your order.');
       setPlacing(false);
